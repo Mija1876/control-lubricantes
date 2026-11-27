@@ -14,6 +14,21 @@
     .tab-active { background-color: #0f172a; color: #ffffff; }
     .tab-inactive { background-color: #ffffff; color: #475569; }
     .tab-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
+    .sheet-dual-price {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+    .sheet-price-legend {
+      margin: 4px 0 0;
+      font-size: 10px;
+      line-height: 1.25;
+      color: #475569;
+      text-align: left;
+    }
     @page {
       size: A4 portrait;
       margin: 6mm 8mm;
@@ -52,6 +67,11 @@
         line-height: 1.15 !important;
         white-space: nowrap !important;
       }
+      #printableSheet .sheet-price-legend {
+        margin-top: 2px !important;
+        font-size: 8px !important;
+        line-height: 1.2 !important;
+      }
       #printableSheet textarea {
         rows: 1;
         height: 24px !important;
@@ -59,6 +79,20 @@
         font-size: 8.5px !important;
       }
     }
+
+.ai-workspace{display:grid;grid-template-columns:215px minmax(0,1fr);gap:22px;align-items:start}.ai-sidebar{background:#102238;color:#d7e1ec;border-radius:16px;padding:22px 14px;position:sticky;top:140px}.ai-brand{padding:0 10px 22px;border-bottom:1px solid #314157}.ai-brand span,.ai-eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em}.ai-brand span{color:#76d6c7}.ai-brand h2{font-size:21px;color:white;font-weight:800;margin:7px 0}.ai-brand p,.ai-sidebar-note{font-size:11px;line-height:1.6;color:#b2c1d3}.ai-sidebar nav{display:grid;gap:5px;margin-top:18px}.ai-sidebar nav button{display:flex;justify-content:space-between;padding:11px 12px;border-radius:9px;text-align:left;font-size:12px;font-weight:600}.ai-sidebar nav button:hover{background:#1c3650}.ai-sidebar nav button[aria-current=page]{background:#d6f5ee;color:#103a37}.ai-sidebar nav span{opacity:.6;font-size:10px}.ai-sidebar-note{padding:20px 10px 0}.ai-main{min-width:0}.ai-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.ai-heading h2{font-size:25px;font-weight:800;letter-spacing:-.03em;color:#12263f}.ai-heading p:not(.ai-eyebrow){font-size:11px;color:#64748b;margin-top:3px}.ai-eyebrow{color:#0f766e}.ai-btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;background:white;border:1px solid #cbd5e1;color:#334155;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer}.ai-btn:hover{background:#f1f5f9}.ai-primary{background:#146c66;border-color:#146c66;color:white}.ai-primary:hover{background:#115752}.ai-danger{background:#b42334;color:white;border-color:#b42334}.ai-btn:disabled{opacity:.5;cursor:wait}.ai-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 16px}.ai-toolbar label,.ai-modal label{display:block;font-size:11px;color:#475569;font-weight:700;margin-bottom:4px}.ai-toolbar input,.ai-toolbar select,.ai-modal input,.ai-modal textarea,.ai-count-input,.ai-min-input{background:white;border:1px solid #cbd5e1;border-radius:8px;padding:8px 9px;font-size:12px;color:#0f172a;min-height:35px}.ai-toolbar input:focus,.ai-toolbar select:focus,.ai-modal textarea:focus{outline:2px solid #7dd3c8;outline-offset:1px}.ai-grow{flex:1;min-width:180px}.ai-grow input,.ai-grow select{width:100%}.ai-quick{display:flex;gap:4px}.ai-quick button{font-size:11px;background:#e9eef4;padding:8px 9px;border-radius:7px;color:#334155}.ai-toolbar>span{font-size:10px;color:#64748b;align-self:center}.ai-pane{display:grid;gap:16px}.ai-pane.hidden{display:none}.ai-card{padding:19px;background:white;border:1px solid #dce4ec;border-radius:13px;min-width:0;box-shadow:0 2px 4px #1e293b04}.ai-card h3,.ai-modal h3{font-size:14px;font-weight:800;color:#152b45;margin-bottom:9px}.ai-card-title{display:flex;justify-content:space-between;align-items:start;gap:12px}.ai-card-title>span,.ai-card-title>div>span{color:#64748b;font-size:10px}.ai-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ai-kpi{border:1px solid #dae4ec;border-radius:12px;padding:17px;background:white;text-align:left}.ai-kpi small{display:block;color:#607085;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}.ai-kpi strong{display:block;font-size:25px;font-weight:800;color:#163e54;margin:6px 0;letter-spacing:-.04em}.ai-kpi span{font-size:10px;color:#718096}.ai-kpi:hover{border-color:#23958b}.ai-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}.ai-table-wrap{max-height:500px;overflow:auto;border:1px solid #e2e8f0;border-radius:9px}.ai-table{width:100%;border-collapse:collapse;font-size:11px}.ai-table th{background:#f1f5f9;color:#52647a;font-size:9px;text-transform:uppercase;letter-spacing:.04em;padding:11px 10px;position:sticky;top:0;z-index:1;text-align:left;white-space:nowrap;border-bottom:1px solid #dce4ec}.ai-table td{padding:10px;border-bottom:1px solid #edf1f5;vertical-align:middle}.ai-table tr:hover td{background:#f8fafc}.ai-table .ai-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ai-table td small{display:block;font-size:9px;color:#64748b;margin-top:3px}.ai-link{color:#115e74;text-decoration:underline;text-underline-offset:3px;font-weight:700}.ai-tag{display:inline-block;font-size:9px;font-weight:700;padding:3px 6px;border-radius:5px;white-space:nowrap;background:#e9eef5;color:#42546a}.ai-tag.ENTRADA,.ai-tag.ok{background:#e0f4eb;color:#116b42}.ai-tag.VENTA{background:#e4effc;color:#1d4f91}.ai-tag.CORTESIA,.ai-tag.bajo{background:#fff2d8;color:#945e0c}.ai-tag.agotado,.ai-tag.ANULACION_VENTA,.ai-tag.ANULACION_ENTRADA{background:#fee8e8;color:#a42b36}.ai-help{font-size:11px;line-height:1.6;color:#64748b;margin:5px 0 13px}.ai-warning{border:1px solid #ead4a8;background:#fffaed;padding:13px 15px;border-radius:10px;color:#79561b;font-size:12px;line-height:1.6;margin-bottom:14px}.ai-empty{text-align:center;color:#8492a6;padding:30px;font-size:12px}.ai-list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #edf1f5;padding:11px 0;font-size:11px}.ai-list-row:last-child{border-bottom:0}.ai-list-row small{display:block;color:#748196;font-size:10px;margin-top:3px}.ai-chart-row{display:grid;grid-template-columns:65px minmax(0,1fr) 75px;gap:9px;align-items:center;margin:10px 0;font-size:10px}.ai-chart-row i{height:13px;background:#dcefe9;border-radius:4px;overflow:hidden}.ai-chart-row i b{display:block;height:100%;background:#198779;min-width:2px;border-radius:4px}.ai-chart-row strong{text-align:right;font-variant-numeric:tabular-nums}.ai-pager{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#64748b;margin-top:12px}.ai-pager>div{display:flex;gap:7px}.ai-count-input,.ai-min-input{width:78px;text-align:right}.ai-modal{position:fixed;inset:0;z-index:80;background:#0f172a9c;display:flex;align-items:center;justify-content:center;padding:20px}.ai-modal.hidden{display:none}.ai-modal-card{background:white;padding:24px;max-width:900px;width:100%;max-height:88vh;overflow:auto;border-radius:15px;box-shadow:0 20px 90px #0004}.ai-modal textarea{width:100%}.ai-modal .ai-toolbar{margin:18px 0 0}.ai-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.ai-detail-grid>div{background:#f5f8fb;border-radius:8px;padding:13px;font-size:11px}.ai-detail-grid strong{display:block;font-size:20px;margin-top:4px}.ai-json{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;padding:15px;border-radius:9px;font-size:10px;max-height:260px;overflow:auto}.ai-local{color:#a16207!important}#aiPane_reportes>#monthlyReportCard{margin:0}#aiPane_ajustes>div{margin-bottom:16px}
+body.ai-admin-view #kpiStrip{display:none}
+@media(max-width:1050px){.ai-workspace{grid-template-columns:1fr}.ai-sidebar{position:static;padding:15px}.ai-brand{padding:0;border:0}.ai-brand h2{font-size:18px}.ai-brand p,.ai-sidebar-note{display:none}.ai-sidebar nav{display:flex;overflow:auto;gap:6px;margin-top:12px}.ai-sidebar nav button{white-space:nowrap;padding:9px;font-size:11px}.ai-sidebar nav span{display:none}.ai-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.ai-grid{grid-template-columns:1fr}.ai-heading h2{font-size:21px}.ai-card{padding:13px}.ai-detail-grid{grid-template-columns:1fr}.ai-toolbar input[type=date]{max-width:145px}}
+@media print{.ai-workspace,.ai-modal,.ai-warning{display:none!important}body.printing-monthly-report .ai-workspace{display:block!important}body.printing-monthly-report .ai-workspace>.ai-sidebar,body.printing-monthly-report .ai-main>*:not(#aiPane_reportes){display:none!important}body.printing-monthly-report #aiPane_reportes{display:block!important}body.printing-monthly-report .ai-main{display:block!important}body.printing-monthly-report #adminLegacy{display:none!important}}
+
+@media print{body.printing-monthly-report #viewAdmin > #adminWorkspace{display:block!important}body.printing-monthly-report #adminWorkspace .ai-main > #aiPane_reportes{display:block!important}}
+/* One navigation system for the whole application. */
+.app-header{position:sticky;top:0;z-index:35;background:#fff;border-bottom:1px solid #dce4ec}.app-header-inner{max-width:1600px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.app-header-left{display:flex;align-items:center;gap:12px;min-width:0}.app-header-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748b}.app-header h1{font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.025em;color:#142c46;margin-top:3px}.app-session{display:flex;align-items:center;justify-content:flex-end;gap:17px;min-width:0}.app-session-info{text-align:right;min-width:0}.app-status{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-bottom:4px}.app-userline{font-size:11px;color:#64748b;line-height:1.5}.app-userline strong{font-weight:600;color:#334155}#dbStatusBadge,#roleStatusBadge{font-size:10px;line-height:1.4;padding:2px 7px;border-radius:6px;white-space:nowrap}.app-signout{flex:none;border:1px solid #cbd5e1;border-radius:9px;padding:9px 12px;background:white;font-size:11px;font-weight:700;color:#475569;white-space:nowrap}.app-signout:hover{background:#f1f5f9}.app-signout:focus-visible,.app-menu-toggle:focus-visible,.app-nav-button:focus-visible,.app-group-toggle:focus-visible{outline:3px solid #5eead4;outline-offset:2px}.app-signout:disabled{opacity:.5}.app-menu-toggle,.app-menu-close{display:none;align-items:center;justify-content:center;border:1px solid #cbd5e1;border-radius:9px;padding:8px;gap:7px;color:#334155;background:white;font-size:12px;font-weight:700}.app-menu-toggle svg,.app-menu-close svg{width:19px;height:19px}.app-shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:24px;max-width:1600px;margin:0 auto;padding:22px 24px;align-items:start}.app-content,.app-main{min-width:0;width:100%;margin:0;padding:0;max-width:none}.app-sidebar{position:sticky;top:104px;border-radius:15px;background:#102238;color:#dce8f3;overflow-y:auto;max-height:calc(100dvh - 126px);padding:18px 12px 14px;scrollbar-width:thin;scrollbar-color:#476078 transparent}.app-sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:1px 9px 18px;border-bottom:1px solid #30445a}.app-sidebar-brand>span{display:block;font-size:9px;letter-spacing:.14em;font-weight:800;color:#7de0cd}.app-sidebar-brand>strong{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.4;font-weight:800;color:white;margin-top:5px}.app-sidebar-brand>small{display:block;font-size:10px;color:#abc0d3;margin-top:3px}.app-sidebar nav{padding-top:13px}.app-nav-section-label{font-size:9px;letter-spacing:.1em;font-weight:800;color:#8da8c1;padding:8px 12px 10px;text-transform:uppercase}.app-nav-button,.app-group-toggle{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;margin:3px 0;border-radius:9px;text-align:left;color:#d4e1ed;font-size:12px;font-weight:600;line-height:1.3;background:transparent;border:0;transition:background .15s,color .15s}.app-nav-button svg,.app-group-toggle>svg:first-child{width:18px;height:18px;flex:none;opacity:.9}.app-nav-button:hover,.app-group-toggle:hover{background:#1c354d;color:#fff}.app-nav-button[aria-current=page]{background:#d9f5ee;color:#124c43;font-weight:800}.app-group-toggle[data-active=true]{color:#a2f0dc}.app-group-toggle .app-chevron{width:13px;height:13px;margin-left:auto;transition:transform .15s;opacity:.7}.app-group-toggle[aria-expanded=true] .app-chevron{transform:rotate(180deg)}.app-nav-submenu{margin:0 0 10px 20px;padding-left:10px;border-left:1px solid #355169}.app-nav-submenu .app-nav-button{padding:9px 10px;font-size:11px;gap:8px}.app-nav-submenu .app-nav-button:before{content:'';display:block;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55;flex:none}.app-sidebar-note{font-size:10px;line-height:1.6;color:#9db5ca;padding:15px 10px 0;margin-top:13px;border-top:1px solid #30445a}.app-sidebar-profile{color:#d9e5ef;display:block;font-weight:700;margin-bottom:3px}.app-nav-backdrop{display:none}.app-context-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}.app-context-actions:empty{display:none}.app-connection-card{margin-bottom:16px;background:white;border:1px solid #dce4ec;border-radius:12px;padding:18px}.app-connection-card h3{font-size:14px;font-weight:800;color:#152b45;margin-bottom:8px}.app-connection-card p{font-size:11px;color:#64748b;margin-bottom:12px;line-height:1.6}.app-connection-card button{font-size:12px}.app-context-actions button{font-size:12px}.app-context-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.app-context-heading h2{font-size:17px;font-weight:800;color:#142c46}.app-legacy-controls{display:none!important}#adminWorkspace.ai-workspace{display:block}#appContent>#kpiStrip{padding:0;margin:0 0 18px;max-width:none}body.app-admin #kpiStrip{display:none}body.app-operator #kpiStrip>div{grid-template-columns:repeat(3,minmax(0,1fr))}.app-sidebar .hidden{display:none}body.app-drawer-open #appMenuToggle{background:#e4f4ef}
+@media(max-width:1050px){.app-header-inner{padding:12px 18px}.app-menu-toggle,.app-menu-close{display:inline-flex}.app-shell{display:block;padding:18px}.app-sidebar{position:fixed;top:0;left:0;bottom:0;z-index:65;width:274px;max-width:86vw;max-height:100dvh;border-radius:0;padding:22px 14px;transform:translateX(-102%);visibility:hidden;transition:transform .18s ease,visibility .18s}.app-sidebar-head{padding-bottom:20px}.app-menu-close{background:#1c354d;border-color:#36536b;color:white}.app-nav-backdrop{position:fixed;inset:0;background:#0f172a85;z-index:60;border:0}.app-drawer-open{overflow:hidden}.app-drawer-open .app-sidebar{transform:translateX(0);visibility:visible;box-shadow:15px 0 60px #0f172a55}.app-drawer-open .app-nav-backdrop{display:block}.app-header h1{font-size:19px}.app-session{gap:12px}}
+@media(max-width:700px){.app-header-inner{gap:10px;padding:11px 13px;flex-wrap:wrap}.app-header-left{gap:9px;flex:1}.app-header h1{font-size:17px;max-width:210px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.app-header-label{font-size:8px}.app-session{margin-left:auto;gap:9px}.app-session-info{max-width:190px}.app-userline{font-size:10px}.app-userline strong{display:inline-block;max-width:180px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;white-space:nowrap}.app-status{gap:4px}.app-signout{padding:8px;font-size:10px}.app-shell{padding:14px 12px}.app-menu-label{display:none}.app-context-heading{align-items:start}.app-context-heading h2{font-size:15px}.app-context-actions button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.app-sidebar,.app-chevron,.app-nav-button,.app-group-toggle{transition:none}}
+@media print{#appHeader,#appSidebar,#appNavBackdrop,.app-context-actions,.app-context-heading,.app-legacy-controls{display:none!important}#appShell{display:block!important;padding:0!important;margin:0!important;max-width:none!important}#appContent,.app-main{display:block!important;width:100%!important;padding:0!important;margin:0!important}.app-drawer-open{overflow:visible!important}#adminWorkspace.ai-workspace{display:block!important}body:not(.printing-monthly-report) #adminWorkspace{display:none!important}}
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen">
@@ -117,62 +151,67 @@
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Control de Lubricantes, Ofertas y Entradas</h1>
-          <span id="dbStatusBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Modo Local</span>
-          <span id="roleStatusBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">Usuario</span>
-        </div>
-        <p class="text-xs text-slate-500">
-          Activo: <strong id="headerUserBadge" class="text-indigo-700">— Turno Mañana (1)</strong>
-        </p>
-      </div>
-
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="btnOpenSupabase" type="button" class="superadmin-only hidden inline-flex items-center px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+<header id="appHeader" class="app-header no-print">
+  <div class="app-header-inner">
+    <div class="app-header-left">
+      <button id="appMenuToggle" type="button" class="app-menu-toggle" aria-controls="appSidebar" aria-expanded="false" aria-label="Abrir menú de navegación"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="app-menu-label">Menú</span></button>
+      <div><p class="app-header-label">Control de inventario y caja</p><h1 id="appPageTitle" tabindex="-1">Control de inventario</h1></div>
+    </div>
+    <div class="app-session">
+      <div class="app-session-info"><div class="app-status"><span id="dbStatusBadge" class="bg-slate-100 text-slate-600 border border-slate-200">Modo Local</span><span id="roleStatusBadge">Usuario</span></div><p class="app-userline"><strong id="headerUserBadge">Sesión sin iniciar</strong></p></div>
+      <button id="btnSwitchShift" type="button" class="app-signout">Salir / Cambiar</button>
+    </div>
+  </div>
+</header>
+<div id="legacyHeaderControls" class="app-legacy-controls" aria-hidden="true"><button id="btnOpenSupabase" type="button" class="superadmin-only hidden inline-flex items-center px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
           Conectar Supabase
         </button>
-        <button id="btnOpenAddProduct" type="button" class="inline-flex items-center px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+<button id="btnOpenAddProduct" type="button" class="inline-flex items-center px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
           + Agregar Stock
         </button>
-        <button id="btnOpenFixEntry" type="button" class="inline-flex items-center px-3 py-2 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-semibold transition">
+<button id="btnOpenFixEntry" type="button" class="inline-flex items-center px-3 py-2 rounded-lg border border-indigo-300 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs sm:text-sm font-semibold transition">
           Corregir Entrada
         </button>
-        <button id="btnGoCierre" type="button" class="inline-flex items-center px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+<button id="btnGoCierre" type="button" class="inline-flex items-center px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
           Cierre / Excel
         </button>
-        <button id="btnSwitchShift" type="button" class="inline-flex items-center px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition">
-          Salir / Cambiar
-        </button>
-        <button id="btnOpenHistoricalClosing" type="button" class="admin-only hidden inline-flex items-center px-3 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold transition">
+<button id="btnOpenHistoricalClosing" type="button" class="admin-only hidden inline-flex items-center px-3 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold transition">
           Imprimir cierre por fecha
         </button>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 flex items-center gap-2 overflow-x-auto">
-      <button id="tabBtnCatalogo" type="button" class="tab-active px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">
+<button id="tabBtnCatalogo" type="button" class="tab-active px-4 py-2 rounded-lg text-sm font-semibold transition whitespace-nowrap">
         Productos y Venta (<span id="countProducts">35</span>)
       </button>
-      <button id="tabBtnEntradas" type="button" class="admin-only hidden tab-inactive px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 transition whitespace-nowrap">
+<button id="tabBtnEntradas" type="button" class="admin-only hidden tab-inactive px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 transition whitespace-nowrap">
         Entradas / Reposición (<span id="countEntradas">0</span>)
       </button>
-      <button id="tabBtnVentas" type="button" class="admin-only hidden tab-inactive px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 transition whitespace-nowrap">
+<button id="tabBtnVentas" type="button" class="admin-only hidden tab-inactive px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 transition whitespace-nowrap">
         Historial de Ventas (<span id="countVentas">0</span>)
       </button>
-      <button id="tabBtnAdmin" type="button" class="admin-only hidden tab-inactive px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 transition whitespace-nowrap">
-        Auditoría y Resumen Admin (<span id="countAuditoria">0</span>)
+<button id="tabBtnAdmin" type="button" class="admin-only hidden tab-inactive px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 transition whitespace-nowrap">
+        Administración <span id="countAuditoria" class="hidden">0</span>
       </button>
-      <button id="tabBtnCierre" type="button" class="tab-inactive px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 transition whitespace-nowrap">
+<button id="tabBtnCierre" type="button" class="tab-inactive px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 transition whitespace-nowrap">
         Vista Excel / Imprimir Cierre
-      </button>
-    </div>
-  </header>
+      </button></div>
+<button id="appNavBackdrop" type="button" class="app-nav-backdrop no-print" tabindex="-1" aria-label="Cerrar menú"></button>
 
+<div id="appShell" class="app-shell"><aside id="appSidebar" class="app-sidebar no-print" aria-label="Menú principal">
+  <div class="app-sidebar-head"><div class="app-sidebar-brand"><span>CONTROL DE INVENTARIO</span><strong>Lubricantes y ofertas</strong><small>Productos, movimientos y caja</small></div><button id="appMenuClose" type="button" class="app-menu-close" aria-label="Cerrar menú"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <nav id="aiNav" aria-label="Navegación del sistema">
+    <div id="appAdminNav" class="hidden"><p class="app-nav-section-label">Administración</p>
+      <button type="button" class="app-nav-button" data-nav-route="resumen" data-ai-pane="resumen"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 16v-5m5 5V7m5 9v-8"/></svg><span>Resumen</span></button>
+      <div class="app-nav-group"><button type="button" class="app-group-toggle" data-nav-group="productos" aria-controls="appNav_productos" aria-expanded="false"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/></svg><span>Productos</span><svg class="app-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="appNav_productos" class="app-nav-submenu hidden"><button type="button" class="app-nav-button" data-nav-route="catalogo"><span>Catálogo de productos</span></button><button type="button" class="app-nav-button" data-nav-route="productos" data-ai-pane="productos"><span>Stock y mínimos</span></button></div></div>
+      <div class="app-nav-group"><button type="button" class="app-group-toggle" data-nav-group="movimientos" aria-controls="appNav_movimientos" aria-expanded="false"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16m-5-4 5 4-5 4M20 17H4m5-4-5 4 5 4"/></svg><span>Movimientos</span><svg class="app-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="appNav_movimientos" class="app-nav-submenu hidden"><button type="button" class="app-nav-button" data-nav-route="movimientos" data-ai-pane="movimientos"><span>Kardex de productos</span></button><button type="button" class="app-nav-button" data-nav-route="entradas"><span>Entradas / Reposición</span></button><button type="button" class="app-nav-button" data-nav-route="ventas"><span>Historial de ventas</span></button></div></div>
+      <button type="button" class="app-nav-button" data-nav-route="conteos" data-ai-pane="conteos"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l2 2 5-5M8 18h7"/></svg><span>Conteo y cuadre</span></button>
+      <div class="app-nav-group"><button type="button" class="app-group-toggle" data-nav-group="cierres" aria-controls="appNav_cierres" aria-expanded="false"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l3 3v15H6V3ZM9 11h7M9 15h7M9 18h4M15 3v4h4"/></svg><span>Cierres</span><svg class="app-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="appNav_cierres" class="app-nav-submenu hidden"><button type="button" class="app-nav-button" data-open-annual>Cierre anual de ventas</button><button type="button" class="app-nav-button" data-nav-route="cierre"><span>Consultar e imprimir</span></button><button type="button" class="app-nav-button" data-nav-route="cierres" data-ai-pane="cierres"><span>Cierres guardados</span></button></div></div>
+      <button type="button" class="app-nav-button" data-nav-route="reportes" data-ai-pane="reportes"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 16v-5m5 5V7m5 9v-8"/></svg><span>Reportes</span></button>
+      <button type="button" class="app-nav-button" data-nav-route="auditoria" data-ai-pane="auditoria"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6l8-3Zm-4 9 3 3 5-6"/></svg><span>Auditoría</span></button>
+      <button type="button" class="app-nav-button" data-nav-route="ajustes" data-ai-pane="ajustes"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6M10 15v6"/></svg><span>Configuración</span></button>
+    </div>
+    <div id="appOperatorNav" class="hidden"><p class="app-nav-section-label">Mi turno</p><button type="button" class="app-nav-button" data-nav-route="vender"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l3 12h11l2-8H6M9 21h.01M18 21h.01"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Vender</span></button><button type="button" class="app-nav-button" data-nav-action="reponer"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg><span>Reposición</span></button><button type="button" class="app-nav-button" data-nav-route="mi-cierre"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l3 3v15H6V3ZM9 11h7M9 15h7M9 18h4M15 3v4h4"/></svg><span>Cierre de mi turno</span></button></div>
+  </nav>
+  <p class="app-sidebar-note"><strong id="appSidebarProfile" class="app-sidebar-profile">Sesión sin iniciar</strong><span id="appSidebarHint">Consulta y controla los movimientos de tus productos.</span></p>
+</aside><div id="appContent" class="app-content">
   <!-- KPI Summary Strip -->
   <section id="kpiStrip" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -196,9 +235,9 @@
   </section>
 
   <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+  <main class="app-main">
     <!-- TAB 1: PRODUCTOS Y VENTA -->
-    <div id="viewCatalogo" class="space-y-4">
+    <div id="viewCatalogo" class="space-y-4"><div class="app-context-heading no-print"><h2>Productos disponibles</h2><div id="appCatalogActions" class="app-context-actions"></div></div>
       <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
         <input id="searchProduct" type="text" placeholder="Buscar por código (A1, O2) o nombre del producto..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <div class="flex items-center gap-2 flex-wrap">
@@ -231,7 +270,7 @@
                   <th class="py-2.5 px-3 font-semibold text-right">Precio</th>
                   <th class="py-2.5 px-3 font-semibold text-center">Stock</th>
                   <th class="py-2.5 px-3 font-semibold text-center">Oferta</th>
-                  <th class="py-2.5 px-3 font-semibold text-right user-only-col">Acción</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Acción</th>
                 </tr>
               </thead>
               <tbody id="productTableBody" class="divide-y divide-slate-100"></tbody>
@@ -254,7 +293,7 @@
                   <th class="py-2.5 px-3 font-semibold text-right">Precio</th>
                   <th class="py-2.5 px-3 font-semibold text-center">Stock</th>
                   <th class="py-2.5 px-3 font-semibold text-center">Oferta</th>
-                  <th class="py-2.5 px-3 font-semibold text-right user-only-col">Acción</th>
+                  <th class="py-2.5 px-3 font-semibold text-right">Acción</th>
                 </tr>
               </thead>
               <tbody id="offerTableBody" class="divide-y divide-amber-100"></tbody>
@@ -390,12 +429,8 @@
           </div>
         </div>
         <div id="adminSalePaymentWrap" class="hidden rounded-lg border border-indigo-200 bg-white p-3 space-y-2">
-          <label for="adminSalePayment" class="block text-xs font-bold text-indigo-950">Forma de pago del panetón</label>
-          <select id="adminSalePayment" class="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 text-sm">
-            <option value="">Selecciona la forma de pago</option>
-            <option value="YAPE">Yape — S/ 18.90 por unidad</option>
-            <option value="OTRO">Otro medio de pago — S/ 19.90 por unidad</option>
-          </select>
+          <label for="adminSalePayment" class="block text-xs font-bold text-indigo-950">Forma de pago</label>
+          <select id="adminSalePayment" class="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 text-sm"><option value="">Selecciona la forma de pago</option><option value="YAPE">Yape</option><option value="EFECTIVO">Efectivo</option><option value="TARJETA">Tarjeta</option><option value="OTRO">Otro medio</option></select>
           <p id="adminSalePaymentInfo" class="text-xs font-semibold text-indigo-900"></p>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -432,6 +467,24 @@
 
     <!-- TAB 4: AUDITORÍA Y RESUMEN ADMIN (SOLO ADMINISTRADOR) -->
     <div id="viewAdmin" class="hidden space-y-6">
+<div id="adminWorkspace" class="ai-workspace no-print">
+ 
+ <div class="ai-main">
+  <div class="ai-heading"><div><p class="ai-eyebrow">VISTA ADMINISTRATIVA</p><h2 id="aiPaneTitle">Resumen</h2><p id="aiSyncStatus" role="status" aria-live="polite">Preparando información…</p></div><button type="button" id="aiRefresh" class="ai-btn">Actualizar datos</button></div>
+  <div id="aiError" class="ai-warning hidden" role="alert"></div>
+  <form id="aiPeriod" class="ai-toolbar"><div><label for="aiFrom">Desde</label><input id="aiFrom" type="date" required></div><div><label for="aiTo">Hasta</label><input id="aiTo" type="date" required></div><button class="ai-btn ai-primary" type="submit">Consultar</button><div class="ai-quick"><button type="button" data-ai-range="hoy">Hoy</button><button type="button" data-ai-range="ayer">Ayer</button><button type="button" data-ai-range="semana">7 días</button><button type="button" data-ai-range="todo">Todo</button></div><span id="aiPeriodLabel"></span></form>
+  <section id="aiPane_resumen" class="ai-pane"><div id="aiKpis" class="ai-kpis"></div><div class="ai-grid"><article class="ai-card"><div class="ai-card-title"><h3>Ventas por jornada</h3><span>Últimas 14 jornadas con ventas</span></div><div id="aiChart" class="ai-chart"></div></article><article class="ai-card"><div class="ai-card-title"><h3>Medios de pago</h3><span>Importes netos del período</span></div><div id="aiPayments"></div></article></div><div class="ai-grid"><article class="ai-card"><h3>Atención y pendientes</h3><div id="aiAlerts"></div></article><article class="ai-card"><h3>Últimos movimientos del período</h3><div id="aiRecent"></div></article></div></section>
+  <section id="aiPane_movimientos" class="ai-pane hidden"><div class="ai-card"><div class="ai-toolbar"><div class="ai-grow"><label for="aiMoveProduct">Producto</label><select id="aiMoveProduct"></select></div><div><label for="aiMoveType">Movimiento</label><select id="aiMoveType"><option value="">Todos</option><option>VENTA</option><option>CORTESIA</option><option>ENTRADA</option><option>AJUSTE_CONTEO</option><option>CORRECCION_ENTRADA</option><option>ANULACION_VENTA</option><option>ANULACION_CORTESIA</option><option>ANULACION_ENTRADA</option><option>AJUSTE_DIRECTO</option></select></div><div><label for="aiMoveShift">Turno</label><select id="aiMoveShift"><option value="">Todos</option><option value="1">Mañana</option><option value="2">Tarde</option><option value="3">Noche</option></select></div><div><label for="aiMoveSearch">Responsable o comprobante</label><input id="aiMoveSearch" placeholder="Buscar…"></div><button id="aiExportMoves" type="button" class="ai-btn">Exportar CSV</button></div><p class="ai-help">Stock antes/después corresponde al momento de registro. Los movimientos previos a esta actualización tienen saldos reconstruidos, no un conteo físico certificado.</p><div id="aiMovesTable"></div><div id="aiMovesPager" class="ai-pager"></div></div></section>
+  <section id="aiPane_productos" class="ai-pane hidden"><div id="appStockActions" class="app-context-actions no-print"></div><div class="ai-card"><div class="ai-toolbar"><div class="ai-grow"><label for="aiProductSearch">Código o nombre</label><input id="aiProductSearch" placeholder="Buscar producto…"></div><div><label for="aiProductStatus">Estado</label><select id="aiProductStatus"><option value="">Todos</option><option value="agotado">Agotados</option><option value="bajo">Bajo mínimo</option><option value="disponible">Disponibles</option></select></div></div><p class="ai-help">El stock mínimo activa alertas. Configurarlo no cambia las existencias. Pulsa un producto para revisar su ficha y movimientos.</p><div id="aiProductsTable"></div></div></section>
+  <section id="aiPane_conteos" class="ai-pane hidden"><form id="aiCountForm" class="ai-card"><h3>Comparar inventario físico</h3><p class="ai-help">Ingresa solo los productos que contaste. Guardar crea un conteo pendiente; el superadministrador puede autorizar su aplicación. Si el stock cambia, se debe contar nuevamente.</p><div id="aiCountTable"></div><div class="ai-toolbar"><div class="ai-grow"><label for="aiCountReason">Motivo o referencia del conteo</label><input id="aiCountReason" required minlength="5" placeholder="Ej.: conteo al recibir el almacén"></div><button type="submit" class="ai-btn ai-primary">Guardar conteo pendiente</button></div></form><article class="ai-card"><h3>Conteos registrados</h3><div id="aiCountsHistory"></div></article></section>
+  <section id="aiPane_cierres" class="ai-pane hidden"><article class="ai-card"><div class="ai-card-title"><div><h3>Archivo de cierres</h3><p class="ai-help">Cada cierre se conserva como fue confirmado. Las operaciones posteriores quedan en movimientos y auditoría.</p></div><button type="button" id="aiGoClosing" class="ai-btn ai-primary">Consultar fecha y turno</button></div><div id="aiClosingsTable"></div></article></section>
+  <section id="aiPane_auditoria" class="ai-pane hidden"><article class="ai-card"><div class="ai-toolbar"><div class="ai-grow"><label for="aiAuditSearch">Responsable, acción o motivo</label><input id="aiAuditSearch" placeholder="Buscar en auditoría…"></div><div><label for="aiAuditTable">Registro</label><select id="aiAuditTable"><option value="">Todos</option><option value="productos">Productos</option><option value="ventas">Ventas</option><option value="entradas_stock">Reposiciones</option><option value="turnos">Turnos</option><option value="conteos_inventario">Conteos</option></select></div></div><div id="aiAuditEvents"></div><div id="aiAuditPager" class="ai-pager"></div></article></section>
+  <section id="aiPane_reportes" class="ai-pane hidden"><button type="button" class="ai-btn" data-open-annual>Ver cierre anual</button></section><section id="aiPane_ajustes" class="ai-pane hidden"><div class="ai-warning">Los cambios de inventario se realizan desde reposiciones o conteos con motivo; la configuración de perfil está debajo.</div></section>
+ </div>
+</div>
+<div id="aiModal" class="ai-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle"><div class="ai-modal-card"><div class="ai-card-title"><h3 id="aiModalTitle"></h3><button id="aiModalClose" type="button" class="ai-btn" aria-label="Cerrar detalle">Cerrar</button></div><div id="aiModalBody"></div></div></div>
+<div id="aiActionModal" class="ai-modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="aiActionTitle"><form id="aiActionForm" class="ai-modal-card"><h3 id="aiActionTitle"></h3><p id="aiActionDescription" class="ai-help"></p><label for="aiActionReason">Motivo de la operación</label><textarea id="aiActionReason" required minlength="5" rows="3"></textarea><div class="ai-toolbar"><button type="button" id="aiActionCancel" class="ai-btn">Cancelar</button><button type="submit" id="aiActionConfirm" class="ai-btn ai-danger">Confirmar operación</button></div></form></div>
+
       <!-- Ventas por turno -->
       <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div class="bg-white rounded-xl border border-slate-200 p-4">
@@ -862,6 +915,7 @@
               <tbody id="sheetOfertasBody"></tbody>
             </table>
           </div>
+          <p class="sheet-price-legend"><strong>Panetón (O3):</strong> Yape S/ 18.90 · Otros medios S/ 19.90.</p>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
@@ -882,6 +936,7 @@
       </div>
     </div>
   </main>
+</div></div>
 
   <!-- Modal: Confirmar Venta / Oferta -->
   <div id="modalSellConfirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -903,12 +958,8 @@
       </div>
 
       <div id="sellModalPaymentWrap" class="hidden rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2">
-        <label for="sellModalPayment" class="block text-xs font-bold text-indigo-950">Forma de pago del panetón</label>
-        <select id="sellModalPayment" class="w-full px-3 py-2 rounded-lg border border-indigo-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          <option value="">Selecciona la forma de pago</option>
-          <option value="YAPE">Yape — S/ 18.90 por unidad</option>
-          <option value="OTRO">Otro medio de pago — S/ 19.90 por unidad</option>
-        </select>
+        <label for="sellModalPayment" class="block text-xs font-bold text-indigo-950">Forma de pago</label>
+        <select id="sellModalPayment" class="w-full px-3 py-2 rounded-lg border border-indigo-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"><option value="">Selecciona la forma de pago</option><option value="YAPE">Yape</option><option value="EFECTIVO">Efectivo</option><option value="TARJETA">Tarjeta</option><option value="OTRO">Otro medio</option></select>
       </div>
 
       <div id="sellModalOfferChoice" class="hidden space-y-2">
@@ -1088,9 +1139,7 @@
         <button id="btnCancelDeleteSale" type="button" class="py-2 px-3 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100">
           Cancelar
         </button>
-        <button id="btnConfirmDeleteSale" type="button" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">
-          Eliminar
-        </button>
+        <button id="btnConfirmDeleteSale" type="button" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Anular</button>
       </div>
     </div>
   </div>
@@ -1216,12 +1265,13 @@
     }
 
     function getShiftKey(turnoName) {
-      return `${getOperationalDayKey()}::${turnoName || 'Turno Mañana (1)'}`;
+      const jornada=state.session.loggedIn&&state.session.role==='usuario'?(getActiveShiftReportDayKey()||getOperationalDayKey()):getOperationalDayKey();
+      return `${jornada}::${turnoName || 'Turno Mañana (1)'}`;
     }
 
     function computeShiftFinal(c, fallbackStock) {
       if (!c) return fallbackStock;
-      return Math.max(0, (c.inicial || 0) + (c.reposicion || 0) - (c.venta || 0) - (c.oferta || 0));
+      return Math.max(0, (c.inicial || 0) + (c.reposicion || 0) + (c.ajuste || 0) - (c.venta || 0) - (c.oferta || 0));
     }
 
     function getActiveShiftCounters(turnoName = state.session.turno) {
@@ -1337,6 +1387,7 @@
         const { data, error, count } = await supabaseClient
           .from('ventas')
           .select('id, responsable, cliente, total, created_at, turnos(nombre_turno), regalo:productos!ventas_regalo_producto_id_fkey(cd, nombre), venta_detalle(producto_id, cantidad, precio_unitario, productos(cd, nombre))', { count: 'exact' })
+          .is('anulado_en', null)
           .order('created_at', { ascending: false })
           .order('id', { ascending: false })
           .range(offset, offset + 499);
@@ -1378,6 +1429,7 @@
         const { data: ents, error: errE } = await supabaseClient
           .from('entradas_stock')
           .select('id, producto_id, cantidad, stock_antes, stock_despues, responsable, nota, created_at, productos(cd, nombre), turnos(nombre_turno)')
+          .is('anulado_en', null)
           .order('id', { ascending: false })
           .limit(60);
         if (!errE && ents) {
@@ -1466,6 +1518,7 @@
         const { data: dayEnts } = await supabaseClient
           .from('entradas_stock')
           .select('producto_id, cantidad, turnos(nombre_turno)')
+          .is('anulado_en', null)
           .gte('created_at', dayStart);
         (dayEnts || []).forEach(e => {
           const sh = (e.turnos && e.turnos.nombre_turno) ? e.turnos.nombre_turno : 'Turno Mañana (1)';
@@ -1477,6 +1530,7 @@
         const { data: dayVts } = await supabaseClient
           .from('ventas')
           .select('cliente, turnos(nombre_turno), venta_detalle(producto_id, cantidad, precio_unitario)')
+          .is('anulado_en', null)
           .gte('created_at', dayStart);
         (dayVts || []).forEach(v => {
           const sh = (v.turnos && v.turnos.nombre_turno) ? v.turnos.nombre_turno : 'Turno Mañana (1)';
@@ -1542,7 +1596,7 @@
     function saleUnitPrice(product, paymentMethod) {
       if (!isPaneton(product)) return Number(product.precio);
       if (paymentMethod === 'YAPE') return 18.90;
-      if (paymentMethod === 'OTRO') return 19.90;
+      if (['EFECTIVO','TARJETA','OTRO'].includes(paymentMethod)) return 19.90;
       return null;
     }
 
@@ -1553,6 +1607,12 @@
     function productPriceMarkup(product) {
       return isPaneton(product)
         ? '<span class="block">Yape: S/ 18.90</span><span class="block text-xs">Otros: S/ 19.90</span>'
+        : formatMoney(product.precio);
+    }
+
+    function sheetProductPriceMarkup(product) {
+      return isPaneton(product)
+        ? '<span class="sheet-dual-price">S/ 18.90 / 19.90</span>'
         : formatMoney(product.precio);
     }
 
@@ -1591,19 +1651,16 @@
     }
 
     function updateAdminPanetonPayment() {
-      const product = state.products.find(p => p.id === Number(document.getElementById('adminSaleProduct').value));
-      const enabled = isPaneton(product);
-      const select = document.getElementById('adminSalePayment');
-      document.getElementById('adminSalePaymentWrap').classList.toggle('hidden', !enabled);
-      select.required = enabled;
-      select.disabled = !enabled;
-      if (!enabled) select.value = '';
-      const price = enabled ? saleUnitPrice(product, select.value) : null;
-      const quantity = Math.max(1, parseInt(document.getElementById('adminSaleQty').value, 10) || 1);
-      document.getElementById('adminSalePaymentInfo').textContent = price === null
-        ? 'Selecciona el medio de pago que se utilizó en esa venta.'
-        : `${formatMoney(price)} por unidad · Total: ${formatMoney(Math.round(price * 100) * quantity / 100)}`;
+      const p=state.products.find(p=>p.id===Number(document.getElementById('adminSaleProduct').value));
+      const free=p&&['O1','O2'].includes(p.cd)&&document.getElementById('adminSaleIsOffer').checked;
+      const select=document.getElementById('adminSalePayment'),enabled=!!p&&!free;
+      document.getElementById('adminSalePaymentWrap').classList.toggle('hidden',!enabled);
+      select.required=enabled;select.disabled=!enabled;if(!enabled)select.value='';
+      if(p&&window.adminApp)window.adminApp.setPaymentOptions(p,'adminSalePayment');
+      const price=p?saleUnitPrice(p,select.value):null,quantity=Math.max(1,Number(document.getElementById('adminSaleQty').value)||1);
+      document.getElementById('adminSalePaymentInfo').textContent=!select.value?'Selecciona el medio de pago utilizado en esta venta.':formatMoney(price)+' por unidad · Total: '+formatMoney(Math.round(price*100)*quantity/100);
     }
+    document.getElementById('adminSaleIsOffer').addEventListener('change',updateAdminPanetonPayment);
 
     let toastTimer = null;
     function showToast(msg) {
@@ -1751,9 +1808,6 @@
       document.querySelectorAll('.superadmin-only').forEach(el => {
         el.classList.toggle('hidden', !isSuperAdmin);
       });
-      document.querySelectorAll('.user-only-col').forEach(el => {
-        el.classList.toggle('hidden', isAdmin);
-      });
       if (isSuperAdmin) {
         const vp = document.getElementById('superAdminViewPass');
         if (vp) vp.textContent = getAdminPass();
@@ -1806,14 +1860,13 @@
 
     function buildProductRow(p) {
       const remaining = Math.max(0, p.stock);
-      const isAdmin = state.session.role === 'admin' || state.session.role === 'superadmin';
       const stockBadge = p.stock === 0
         ? '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700">0</span>'
         : p.stock <= 3
           ? `<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">${p.stock}</span>`
           : `<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">${p.stock}</span>`;
 
-      const actionCell = isAdmin ? '' : `
+      const actionCell = `
           <td class="py-2.5 px-3 text-right whitespace-nowrap">
             <button data-action="add-cart" data-id="${p.id}" type="button" ${remaining === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-indigo-600 disabled:bg-slate-200 disabled:text-slate-400 text-white text-xs font-semibold transition">
               ${remaining === 0 ? 'Sin stock' : 'Vender'}
@@ -1843,8 +1896,7 @@
       const query = document.getElementById('searchProduct').value.trim().toLowerCase();
       const category = document.getElementById('filterCategory').value;
       const stockFilter = document.getElementById('filterStock').value;
-      const isAdmin = state.session.role === 'admin' || state.session.role === 'superadmin';
-      const colSpanCount = isAdmin ? 6 : 7;
+      const colSpanCount = 7;
 
       const filtered = state.products.filter(p => {
         const matchesQuery = !query || p.nombre.toLowerCase().includes(query) || p.cd.toLowerCase().includes(query);
@@ -1917,7 +1969,7 @@
             <button data-action="fix-entry" data-id="${e.id}" type="button" class="px-2.5 py-1 rounded-md border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold">
               Corregir
             </button>
-            ${state.session.role === 'superadmin' ? `<button data-action="delete-entry" data-id="${e.id}" type="button" class="px-2.5 py-1 rounded-md border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Eliminar</button>` : ''}
+            ${state.session.role === 'superadmin' ? `<button data-action="delete-entry" data-id="${e.id}" type="button" class="px-2.5 py-1 rounded-md border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Anular</button>` : ''}
           </td>
         </tr>
       `).join('');
@@ -2150,7 +2202,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 ${contextBadge}
                 <span class="text-base font-extrabold text-slate-900">${formatMoney(g.total)}</span>
-                ${isSA ? `<button type="button" data-action="edit-boleta" data-id="${primaryId}" data-group-ids="${g.ids.join(',')}" class="px-2.5 py-1 rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-xs font-semibold transition">Boleta</button><button type="button" data-action="delete-sale" data-id="${primaryId}" data-group-ids="${g.ids.join(',')}" class="px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold transition">Eliminar</button>` : ''}
+                ${isSA ? `<button type="button" data-action="edit-boleta" data-id="${primaryId}" data-group-ids="${g.ids.join(',')}" class="px-2.5 py-1 rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-xs font-semibold transition">Boleta</button><button type="button" data-action="delete-sale" data-id="${primaryId}" data-group-ids="${g.ids.join(',')}" class="px-2.5 py-1 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold transition">Anular</button>` : ''}
               </div>
             </div>
             <div class="space-y-1.5">
@@ -2508,7 +2560,7 @@
       if (isAdmin && !report) return;
       const products = report ? report.products : state.products;
       const counters = report ? report.counters : getActiveShiftCounters();
-      const hasAdjustments = !!report && Object.values(counters).some(c => c.ajuste !== 0);
+      const hasAdjustments = Object.values(counters).some(c => Number(c.ajuste || 0) !== 0);
       document.querySelectorAll('.closing-adjustment').forEach(el => el.classList.toggle('hidden', !hasAdjustments));
       const adjustmentCell = c => hasAdjustments ? `<td class="border border-slate-400 py-1 px-2">${c.ajuste > 0 ? '+' : ''}${c.ajuste}</td>` : '';
       const lubBody = document.getElementById('sheetLubricantesBody');
@@ -2531,13 +2583,13 @@
           <tr class="text-center">
             <td class="border border-slate-400 py-1 px-2 font-mono font-bold bg-sky-50">${p.cd}</td>
             <td class="border border-slate-400 py-1 px-2 text-left bg-sky-50 font-medium">${p.nombre}</td>
-            <td class="border border-slate-400 py-1 px-2 text-right bg-sky-50">${productPriceMarkup(p)}</td>
+            <td class="border border-slate-400 py-1 px-2 text-right bg-sky-50">${sheetProductPriceMarkup(p)}</td>
             <td class="border border-slate-400 py-1 px-2 ${zeroCls}">${c.inicial}</td>
             <td class="border border-slate-400 py-1 px-2">${c.reposicion}</td>
             <td class="border border-slate-400 py-1 px-2 ${ventaCls}">${c.venta}</td>
             ${adjustmentCell(c)}
             <td class="border border-slate-400 py-1 px-2 ${finalCls}">${finalStock}</td>
-            <td class="border border-slate-400 py-1 px-2 text-right font-semibold">${imp > 0 ? formatMoney(imp) : 'S/ -'}</td>
+            <td class="border border-slate-400 py-1 px-2 text-right font-semibold">${imp !== 0 ? formatMoney(imp) : 'S/ -'}</td>
           </tr>
         `;
       }).join('') + `
@@ -2562,14 +2614,14 @@
           <tr class="text-center">
             <td class="border border-slate-400 py-1 px-2 font-mono font-bold bg-sky-50">${p.cd}</td>
             <td class="border border-slate-400 py-1 px-2 text-left bg-sky-50 font-medium">${p.nombre}</td>
-            <td class="border border-slate-400 py-1 px-2 text-right bg-sky-50">${productPriceMarkup(p)}</td>
+            <td class="border border-slate-400 py-1 px-2 text-right bg-sky-50">${sheetProductPriceMarkup(p)}</td>
             <td class="border border-slate-400 py-1 px-2 ${zeroCls}">${c.inicial}</td>
             <td class="border border-slate-400 py-1 px-2">${c.reposicion}</td>
             <td class="border border-slate-400 py-1 px-2 ${ventaCls}">${c.venta}</td>
             <td class="border border-slate-400 py-1 px-2 ${ofertaCls}">${c.oferta}</td>
             ${adjustmentCell(c)}
             <td class="border border-slate-400 py-1 px-2 ${finalCls}">${finalStock}</td>
-            <td class="border border-slate-400 py-1 px-2 text-right font-semibold">${imp > 0 ? formatMoney(imp) : 'S/ -'}</td>
+            <td class="border border-slate-400 py-1 px-2 text-right font-semibold">${imp !== 0 ? formatMoney(imp) : 'S/ -'}</td>
           </tr>
         `;
       }).join('') + `
@@ -2974,9 +3026,12 @@
       qtyInput.value = qty;
 
       const payment = document.getElementById('sellModalPayment');
+      const freePayment = sellMode === 'offer' && ['O1','O2'].includes(currentSellProd.cd);
+      document.getElementById('sellModalPaymentWrap').classList.toggle('hidden', freePayment);
+      payment.disabled = freePayment;
       const unitPrice = saleUnitPrice(currentSellProd, payment.value);
       document.getElementById('sellModalUnitPrice').textContent = unitPrice === null ? 'Elige forma de pago' : formatMoney(unitPrice);
-      document.getElementById('btnConfirmSellModal').disabled = isPaneton(currentSellProd) && unitPrice === null;
+      document.getElementById('btnConfirmSellModal').disabled = !freePayment && !payment.value;
       const btnSale = document.getElementById('btnModeSale');
       const btnOffer = document.getElementById('btnModeFreeOffer');
       if (sellMode === 'offer') {
@@ -3002,8 +3057,8 @@
       document.getElementById('sellModalBoleta').value = '';
       const payment = document.getElementById('sellModalPayment');
       payment.value = '';
-      payment.disabled = !isPaneton(prod);
-      document.getElementById('sellModalPaymentWrap').classList.toggle('hidden', !isPaneton(prod));
+      payment.disabled = false;
+      document.getElementById('sellModalPaymentWrap').classList.remove('hidden');
 
       const isOfferEligible = (prod.cd === 'O1' || prod.cd === 'O2');
       document.getElementById('sellModalOfferChoice').classList.toggle('hidden', !isOfferEligible);
@@ -3013,7 +3068,7 @@
 
     document.getElementById('tablesWrapper').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action="add-cart"]');
-      if (!btn) return;
+      if (!btn || !state.session.loggedIn) return;
       const id = Number(btn.dataset.id);
       const prod = state.products.find(p => p.id === id);
       if (!prod || prod.stock <= 0) return;
@@ -3808,12 +3863,14 @@
             supabaseClient
               .from('ventas')
               .select('id, responsable, cliente, total, created_at, turnos(nombre_turno), regalo:productos!ventas_regalo_producto_id_fkey(cd, nombre), venta_detalle(producto_id, cantidad, precio_unitario, subtotal_linea, productos(cd, nombre))')
+          .is('anulado_en', null)
               .gte('created_at', startISO)
               .lt('created_at', endISO)
               .order('id', { ascending: true }),
             supabaseClient
               .from('entradas_stock')
               .select('id, producto_id, cantidad, responsable, created_at, productos(cd, nombre)')
+          .is('anulado_en', null)
               .gte('created_at', startISO)
               .lt('created_at', endISO)
               .order('id', { ascending: true })
@@ -4463,6 +4520,323 @@
       showToast(`Operación regularizada (${shiftVal})`);
     });
 
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const isAdmin=()=>state.session.loggedIn&&['admin','superadmin'].includes(state.session.role), isSuper=()=>state.session.role==='superadmin';
+ const names=['','Turno Mañana (1)','Turno Tarde (2)','Turno Noche (3)'], title={resumen:'Resumen del inventario',movimientos:'Movimientos por producto',productos:'Productos y stock mínimo',conteos:'Conteo físico y cuadre',cierres:'Archivo de cierres',auditoria:'Auditoría de operaciones',reportes:'Reporte mensual',ajustes:'Configuración de perfil'};
+ const key='inventario_admin_integral_v1';let local={base:null,movimientos:[],auditoria:[],cierres:[],conteos:[]};try{local={...local,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+ let data=null,loading=null,lastLoad=0,pane='resumen',movePage=0,auditPage=0,sessionKey='',action=null,busy=false,countDraft={},loadError='';
+ const persist=()=>{saveState();try{localStorage.setItem(key,JSON.stringify(local))}catch(e){throw new Error('No se pudo guardar en este dispositivo. Exporta una copia y libera espacio.')}};
+ const day=d=>getSalesHistoryDayKey({rawDate:d}), today=()=>day(new Date().toISOString()), round=n=>Math.round(Number(n)*100)/100;
+ const dateLabel=d=>d?new Date(d+'T12:00:00-05:00').toLocaleDateString('es-PE',{timeZone:'America/Lima'}):'—';
+ const timeLabel=d=>d?new Date(d).toLocaleString('es-PE',{timeZone:'America/Lima',dateStyle:'short',timeStyle:'short'}):'—';
+ const numTurn=t=>Number(t?.numero_turno)||closingShiftNumber(t?.nombre_turno||t?.turno||'');
+ function timestamp(o){if(o.created_at||o.rawDate)return o.created_at||o.rawDate;const m=String(o.fecha||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:.*?(\d{1,2}):(\d{2}))?/);if(!m)return new Date().toISOString();let h=Number(m[4]||12),s=String(o.fecha).toLowerCase().replace(/[.\s]/g,'');if(s.includes('pm')&&h<12)h+=12;if(s.includes('am')&&h===12)h=0;return `${m[3].length===2?'20':''}${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}T${String(h).padStart(2,'0')}:${m[5]||'00'}:00-05:00`;}
+ function shiftAt(date){const h=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'America/Lima',hour:'2-digit',hourCycle:'h23'}).format(new Date(date)));return h>=6&&h<14?1:h>=14&&h<22?2:3}
+ function payment(v){if(v?.medio_pago)return v.medio_pago;const t=String(v?.cliente||'');if(t.startsWith('OFERTA GRATIS'))return 'CORTESIA';const m=t.match(/Pago:\s*(Yape|Efectivo|Tarjeta|Otro medio)/i);return m?({yape:'YAPE',efectivo:'EFECTIVO',tarjeta:'TARJETA','otro medio':'OTRO'}[m[1].toLowerCase()]):'NO INFORMADO'}
+ function localRaw(){const detalles=[];const ventas=[...new Map([...state.ventas,...(local.cancelledSales||[])].map(v=>[v.id,v])).values()].map(v=>{(v.items||[]).forEach((i,n)=>detalles.push({id:`${v.id}-${n}`,venta_id:v.id,producto_id:i.id,cantidad:i.cantidad,precio_unitario:i.precio}));return {...v,created_at:timestamp(v),medio_pago:payment(v)}});return {auditoria:JSON.parse(JSON.stringify(state.auditoria||[])),productos:JSON.parse(JSON.stringify(state.products)),ventas,detalles,entradas:[...new Map([...state.entradas,...(local.cancelledEntries||[])].map(e=>[e.id,e])).values()].map(e=>({...e,producto_id:e.productoId,created_at:timestamp(e)})),turnos:[]};}
+ function localSnapshot(){const r=localRaw();if(!local.base){local.base=JSON.parse(JSON.stringify(r));local.instalado_en=new Date().toISOString();persist()}return {...r,revision:local.auditoria.length,control:{instalado_en:local.instalado_en,base:local.base},movimientos:local.movimientos,auditoria:local.auditoria,cierres:local.cierres.map(c=>({...c,snapshot:undefined})),conteos:local.conteos,local:true};}
+ function localAudit(tabla,id,accion,antes,despues,motivo){local.auditoria.unshift({id:(local.nextId=Math.max(Date.now(),local.nextId||0)+1),creado_en:new Date().toISOString(),tabla,registro_id:id,accion,responsable:state.session.responsable,rol:state.session.role,motivo,antes:JSON.parse(JSON.stringify(antes??null)),despues:JSON.parse(JSON.stringify(despues??null))});}
+ function localMove(p,delta,tipo,ref,reason,amount=0,price=null,effective=null,turno=null){const old=p.stock,date=effective||new Date().toISOString();if(old+delta<0)throw Error('El stock quedaría negativo');p.stock+=delta;const m={id:(local.nextId=Math.max(Date.now(),local.nextId||0)+1),producto_id:p.id,registrado_en:new Date().toISOString(),fecha_efectiva:date,fecha_jornada:day(date),numero_turno:turno||closingShiftNumber(state.session.turno)||shiftAt(date),tipo,cantidad:delta,saldo_antes:old,saldo_despues:p.stock,importe:amount,precio_unitario:price,responsable:state.session.responsable,rol:state.session.role,motivo:reason,referencia_tabla:ref.tabla,referencia_id:ref.id};local.movimientos.push(m);localAudit('productos',p.id,'UPDATE',{stock:old},{stock:p.stock},reason);return m;}
+ async function api(name,args={}){if(supabaseClient){const r=await supabaseClient.rpc(name,args);if(r.error){if(['PGRST202','42P01','42703','42883'].includes(r.error.code))throw Error('Ejecuta Configurar_Administracion_Integral_Supabase.sql para habilitar la administración integral.');throw Error(r.error.message||'No se pudo completar la operación')}return r.data}return localApi(name,args);}
+ async function load(force=false){if(loading)return loading;if(!force&&data&&Date.now()-lastLoad<12000)return data;loading=(async()=>{await Promise.resolve();try{const d=supabaseClient?await api('admin_obtener_panel'):localSnapshot();if(!d?.control?.base)throw Error('No se encontró la configuración del panel');data=d;lastLoad=Date.now();loadError='';hydrate(d);return d}catch(e){loadError=e.message;throw e}finally{loading=null;render()}})();return loading;}
+ function hydrate(d){const ps=new Map(d.productos.map(p=>[String(p.id),p]));state.products=d.productos.map(p=>({...p,id:Number(p.id),stock:Number(p.stock),precio:Number(p.precio),esOferta:!!(p.es_oferta_gratis??p.esOferta)}));state.ventas=d.ventas.filter(v=>!v.anulado_en).map(v=>({...v,rawDate:timestamp(v),fecha:timeLabel(timestamp(v)),turno:v.turno||d.turnos.find(t=>t.id===v.turno_id)?.nombre_turno||names[shiftAt(timestamp(v))],total:Number(v.total),boleta:String(v.cliente||'').includes('Boleta:')?v.cliente.split('Boleta:').pop().trim():'',items:d.detalles.filter(x=>x.venta_id===v.id).map(i=>({id:Number(i.producto_id),cd:ps.get(String(i.producto_id))?.cd||'',nombre:ps.get(String(i.producto_id))?.nombre||'',cantidad:Number(i.cantidad),precio:Number(i.precio_unitario)})),regalo:v.regalo_producto_id?`${ps.get(String(v.regalo_producto_id))?.cd} - ${ps.get(String(v.regalo_producto_id))?.nombre}`:v.regalo||null}));state.entradas=d.entradas.filter(e=>!e.anulado_en).map(e=>({...e,productoId:Number(e.producto_id),rawDate:timestamp(e),fecha:timeLabel(timestamp(e)),productoNombre:`${ps.get(String(e.producto_id))?.cd} — ${ps.get(String(e.producto_id))?.nombre}`,stockAntes:e.stock_antes??e.stockAntes,stockDespues:e.stock_despues??e.stockDespues,turno:e.turno||d.turnos.find(t=>t.id===e.turno_id)?.nombre_turno||names[shiftAt(timestamp(e))]}));saveState();}
+ function historicalMoves(){if(!data)return [];const b=data.control.base,out=[],turns=b.turnos||[];let seq=0;const push=(p,o,delta,type,ref,amount=0,price=null)=>{const fecha=timestamp(o),t=turns.find(t=>t.id===o.turno_id);out.push({id:`h-${++seq}`,producto_id:Number(p),fecha_efectiva:fecha,registrado_en:fecha,fecha_jornada:day(fecha),numero_turno:numTurn(t)||closingShiftNumber(o.turno)||shiftAt(fecha),tipo:type,cantidad:delta,importe:amount,precio_unitario:price,responsable:o.responsable||'NO CONSIGNADO',referencia_tabla:ref.tabla,referencia_id:ref.id,historico:true,motivo:'Registro anterior a la actualización; saldo reconstruido'})};
+  (b.entradas||[]).forEach(e=>{if(!e.anulado_en)push(e.producto_id,e,Number(e.cantidad),'ENTRADA',{tabla:'entradas_stock',id:e.id})});
+  (b.ventas||[]).forEach(v=>{if(v.anulado_en)return;(b.detalles||[]).filter(d=>d.venta_id===v.id).forEach(d=>push(d.producto_id,v,-Number(d.cantidad),'VENTA',{tabla:'ventas',id:v.id},round(Number(d.cantidad)*Number(d.precio_unitario)),Number(d.precio_unitario)));let id=v.regalo_producto_id,q=1;const m=String(v.cliente||'').match(/^OFERTA GRATIS\s*\((O\d+)\s*x(\d+)\)/i);if(m){id=(b.productos||[]).find(p=>p.cd===m[1].toUpperCase())?.id;q=Number(m[2])}if(!id&&v.regalo&&!m){const cd=v.regalo.split(' - ')[0];id=b.productos.find(p=>p.cd===cd)?.id;q=Number(v.regalo.match(/\(x(\d+)\)/i)?.[1]||1)}if(id)push(id,v,-q,'CORTESIA',{tabla:'ventas',id:v.id});});
+  for(const p of b.productos||[]){const list=out.filter(m=>m.producto_id===Number(p.id)).sort((a,b)=>new Date(a.fecha_efectiva)-new Date(b.fecha_efectiva)||String(a.id).localeCompare(String(b.id)));let stock=Number(p.stock)-list.reduce((n,m)=>n+m.cantidad,0);for(const m of list){m.saldo_antes=stock;stock+=m.cantidad;m.saldo_despues=stock;}}
+  return out;
+ }
+ function moves(){return data?[...historicalMoves(),...data.movimientos].map(m=>({...m,registrado_por:m.responsable,responsable:m.datos?.responsable_operacion||m.responsable,cantidad:Number(m.cantidad),importe:Number(m.importe),producto_id:Number(m.producto_id)})):[]}
+ function within(m){const d=m.fecha_jornada||day(m.creado_en||m.created_at||m.registrado_en);return d>=$('aiFrom').value&&d<=$('aiTo').value}
+ function filteredMoves(){const p=$('aiMoveProduct').value,t=$('aiMoveType').value,n=$('aiMoveShift').value,q=$('aiMoveSearch').value.toLowerCase();return moves().filter(m=>within(m)&&(!p||String(m.producto_id)===p)&&(!t||m.tipo===t)&&(!n||String(m.numero_turno)===n)&&(!q||`${m.responsable} ${m.registrado_por||''} ${m.motivo||''} ${refLabel(m)}`.toLowerCase().includes(q))).sort((a,b)=>new Date(b.fecha_efectiva)-new Date(a.fecha_efectiva)||String(b.id).localeCompare(String(a.id)));}
+ function refLabel(m){const row=m.referencia_tabla==='ventas'?data?.ventas.find(v=>v.id===m.referencia_id):data?.entradas.find(e=>e.id===m.referencia_id);return row?.cliente?.match(/Boleta:\s*(.*)$/)?.[1]||`${m.referencia_tabla||'stock'} #${m.referencia_id||'—'}`}
+ function table(head,rows){return `<div class="ai-table-wrap"><table class="ai-table"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${head.length}" class="ai-empty">No hay registros para los filtros seleccionados.</td></tr>`}</tbody></table></div>`}
+ const tag=(text,cls=text)=>`<span class="ai-tag ${esc(cls)}">${esc(text.replaceAll('_',' '))}</span>`;
+ function pager(id,total,page,type){$(id).innerHTML=`<span>${total} registros · Página ${page+1} de ${Math.max(1,Math.ceil(total/40))}</span><div><button class="ai-btn" data-ai-page="${type}" data-step="-1" ${page===0?'disabled':''}>Anterior</button><button class="ai-btn" data-ai-page="${type}" data-step="1" ${(page+1)*40>=total?'disabled':''}>Siguiente</button></div>`}
+ function render(){if(!$('adminWorkspace'))return;$('aiPaneTitle').textContent=title[pane];$('aiError').textContent=loadError;$('aiError').classList.toggle('hidden',!loadError);$('aiSyncStatus').textContent=data?`${data.local?'Guardado en este dispositivo':'Supabase sincronizado'} · ${timeLabel(new Date(lastLoad).toISOString())}`:'Sin información cargada';$('aiSyncStatus').classList.toggle('ai-local',!!data?.local);$('aiPeriodLabel').textContent=`${dateLabel($('aiFrom').value)} – ${dateLabel($('aiTo').value)}`;if(!data){$('aiKpis').innerHTML='<div class="ai-empty">Actualiza los datos para consultar el panel.</div>';return;}
+  const current=$('aiMoveProduct').value;$('aiMoveProduct').innerHTML='<option value="">Todos los productos</option>'+data.productos.map(p=>`<option value="${p.id}">${esc(p.cd+' — '+p.nombre)}</option>`).join('');$('aiMoveProduct').value=current;
+  renderSummary();renderMoves();renderProductsAdmin();renderCounts();renderClosings();renderEvents();
+ }
+ function renderSummary(){const ms=moves().filter(within),net=ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo)).reduce((n,m)=>n+m.importe,0),entradas=ms.filter(m=>['ENTRADA','ANULACION_ENTRADA'].includes(m.tipo)).reduce((n,m)=>n+m.cantidad,0),units=ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo)).reduce((n,m)=>n-m.cantidad,0),free=ms.filter(m=>['CORTESIA','ANULACION_CORTESIA'].includes(m.tipo)).reduce((n,m)=>n-m.cantidad,0);
+  $('aiKpis').innerHTML=[['Ventas netas',formatMoney(net),'VENTA','Importes reales del período'],['Reposiciones',entradas+' und.','ENTRADA','Entradas menos anulaciones'],['Unidades vendidas',units+' und.','VENTA','Ventas menos anulaciones'],['Cortesías',free+' und.','CORTESIA','Entregas menos anulaciones']].map(([a,b,c,d])=>`<button type="button" class="ai-kpi" data-ai-drill="${c}"><small>${a}</small><strong>${b}</strong><span>${d}</span></button>`).join('');
+  const daily={},payments={};for(const m of ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo))){daily[m.fecha_jornada]=(daily[m.fecha_jornada]||0)+m.importe;const v=data.ventas.find(v=>v.id===m.referencia_id),pm=payment(v);payments[pm]=(payments[pm]||0)+m.importe}
+  const days=Object.keys(daily).sort().slice(-14),max=Math.max(1,...days.map(d=>Math.abs(daily[d])));$('aiChart').innerHTML=days.length?days.map(d=>`<div class="ai-chart-row"><span>${dateLabel(d)}</span><i><b style="width:${Math.abs(daily[d])/max*100}%;${daily[d]<0?'background:#b42334':''}"></b></i><strong>${formatMoney(daily[d])}</strong></div>`).join(''):'<p class="ai-empty">Sin ventas en el período.</p>';
+  $('aiPayments').innerHTML=Object.entries(payments).map(([k,v])=>`<div class="ai-list-row"><span>${esc(k==='OTRO'?'OTROS MEDIOS':k)}${k==='NO INFORMADO'?'<small>El registro anterior no identifica el pago.</small>':''}</span><strong>${formatMoney(v)}</strong></div>`).join('')||'<p class="ai-empty">Sin cobros registrados.</p>';
+  const zero=data.productos.filter(p=>Number(p.stock)===0),low=data.productos.filter(p=>p.stock>0&&p.stock_minimo>0&&p.stock<=p.stock_minimo),pending=data.ventas.filter(v=>!v.anulado_en&&!String(v.cliente||'').includes('Boleta:')),open=data.turnos.filter(t=>t.estado==='abierto');
+  $('aiAlerts').innerHTML=[['agotado',zero.length,'Productos agotados','Existencias actuales'],['bajo',low.length,'Productos en mínimo','Límite configurado por producto'],['boletas',pending.length,'Boletas pendientes','Ventas activas; todo el historial'],['turnos',open.length,'Sesiones de turno abiertas','Incluye sesiones antiguas; revisar responsables']].map(([a,b,c,d])=>`<div class="ai-list-row"><div><strong>${b}</strong> ${c}<small>${d}</small></div><button class="ai-btn" data-ai-alert="${a}">Revisar</button></div>`).join('');
+  $('aiRecent').innerHTML=ms.sort((a,b)=>new Date(b.registrado_en)-new Date(a.registrado_en)).slice(0,7).map(m=>{const p=data.productos.find(p=>p.id===m.producto_id);return `<div class="ai-list-row"><div>${tag(m.tipo)} <strong>${esc(p?.cd||'')}</strong><small>${esc(m.responsable)} · ${timeLabel(m.fecha_efectiva)}</small></div><button class="ai-link" data-ai-move="${esc(m.id)}">${m.cantidad>0?'+':''}${m.cantidad}</button></div>`}).join('')||'<p class="ai-empty">Sin movimientos en el período.</p>';
+ }
+ function renderMoves(){const all=filteredMoves();movePage=Math.min(movePage,Math.max(0,Math.ceil(all.length/40)-1));$('aiMovesTable').innerHTML=table(['Fecha / turno','Producto','Movimiento','Entrada','Salida','Stock antes','Stock después','Responsable / referencia'],all.slice(movePage*40,movePage*40+40).map(m=>{const p=data.productos.find(p=>p.id===m.producto_id);return `<tr><td>${timeLabel(m.fecha_efectiva)}<small>Jornada ${dateLabel(m.fecha_jornada)} · T${m.numero_turno}</small></td><td><button class="ai-link" data-ai-product="${m.producto_id}">${esc(p?.cd)} — ${esc(p?.nombre)}</button></td><td>${tag(m.tipo)}${m.historico?'<small>Saldo reconstruido</small>':''}</td><td class="ai-num">${m.cantidad>0?'+'+m.cantidad:'—'}</td><td class="ai-num">${m.cantidad<0?m.cantidad:'—'}</td><td class="ai-num">${m.saldo_antes}</td><td class="ai-num">${m.saldo_despues}</td><td>${esc(m.responsable)}<small><button class="ai-link" data-ai-move="${esc(m.id)}">${esc(refLabel(m))}</button></small></td></tr>`}).join(''));pager('aiMovesPager',all.length,movePage,'moves')}
+ function status(p){return Number(p.stock)===0?'agotado':p.stock_minimo>0&&p.stock<=p.stock_minimo?'bajo':'disponible'}
+ function renderProductsAdmin(){const q=$('aiProductSearch').value.toLowerCase(),st=$('aiProductStatus').value;const ps=data.productos.filter(p=>(!q||`${p.cd} ${p.nombre}`.toLowerCase().includes(q))&&(!st||status(p)===st));$('aiProductsTable').innerHTML=table(['Código / producto','Precio de venta','Stock actual','Estado','Stock mínimo','Acciones'],ps.map(p=>`<tr><td><button class="ai-link" data-ai-product="${p.id}">${esc(p.cd)} — ${esc(p.nombre)}</button></td><td>${esc(productPriceLabel(p))}</td><td class="ai-num"><strong>${p.stock}</strong></td><td>${tag(status(p),status(p))}</td><td><input class="ai-min-input" type="number" min="0" step="1" id="aiMin_${p.id}" value="${p.stock_minimo||0}" aria-label="Stock mínimo ${esc(p.cd)}"><button class="ai-link" data-ai-min="${p.id}">Guardar</button></td><td><button class="ai-btn" data-ai-product="${p.id}">Ver ficha</button></td></tr>`).join(''))}
+ function renderCounts(){const ps=data.productos;$('aiCountTable').innerHTML=table(['Producto','Stock al contar','Conteo físico','Diferencia'],ps.map(p=>{const d=countDraft[p.id],n=d?d.esperado:p.stock;return `<tr><td>${esc(p.cd+' — '+p.nombre)}</td><td class="ai-num">${n}${d&&p.stock!==d.esperado?'<small>El stock cambió: '+p.stock+'</small>':''}</td><td><input class="ai-count-input" data-ai-count="${p.id}" type="number" min="0" step="1" value="${d?.contado??''}" placeholder="—" aria-label="Conteo ${esc(p.cd)}"></td><td class="ai-num" id="aiDiff_${p.id}">${d?Number(d.contado)-n:'—'}</td></tr>`}).join(''));$('aiCountsHistory').innerHTML=table(['Fecha','Responsable / motivo','Estado','Productos','Acciones'],data.conteos.map(c=>`<tr><td>${timeLabel(c.creado_en)}</td><td>${esc(c.responsable)}<small>${esc(c.motivo)}</small></td><td>${tag(c.estado,c.estado==='APLICADO'?'ok':'bajo')}</td><td class="ai-num">${c.detalles.length}</td><td><button class="ai-link" data-ai-count-detail="${c.id}">Ver detalle</button> ${c.estado==='PENDIENTE'&&isSuper()?`<button class="ai-btn" data-ai-apply="${c.id}">Autorizar ajuste</button>`:''}</td></tr>`).join(''))}
+ function renderClosings(){$('aiClosingsTable').innerHTML=table(['Jornada','Turno','Guardado por','Fecha de confirmación','Acciones'],data.cierres.filter(c=>within(c)).map(c=>`<tr><td>${dateLabel(c.fecha_jornada)}</td><td>${names[c.numero_turno]}</td><td>${esc(c.responsable)}</td><td>${timeLabel(c.creado_en)}</td><td><button class="ai-btn" data-ai-close-view="${c.id}">Ver / imprimir</button></td></tr>`).join(''))}
+ function renderEvents(){const q=$('aiAuditSearch').value.toLowerCase(),t=$('aiAuditTable').value,all=events().filter(a=>within(a)&&(!t||a.tabla===t)&&(!q||`${a.responsable} ${a.accion} ${a.tabla} ${a.motivo||''}`.toLowerCase().includes(q))).sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));auditPage=Math.min(auditPage,Math.max(0,Math.ceil(all.length/40)-1));$('aiAuditEvents').innerHTML=table(['Fecha','Registro','Acción','Responsable','Motivo','Detalle'],all.slice(auditPage*40,auditPage*40+40).map(a=>`<tr><td>${timeLabel(a.creado_en)}</td><td>${esc(a.tabla)} #${a.registro_id}</td><td>${tag(a.accion)}</td><td>${esc(a.responsable)}<small>${esc(a.rol||'No informado')}</small></td><td>${esc(a.motivo||'Sin motivo consignado')}</td><td><button class="ai-link" data-ai-event="${a.id}">Antes / después</button></td></tr>`).join(''));pager('aiAuditPager',all.length,auditPage,'audit')}
+
+ function events(){return [...(data?.auditoria||[]),...(data?.control?.base?.auditoria||[]).map(a=>({id:'hist-'+a.id,creado_en:timestamp(a),tabla:'entradas_stock',registro_id:a.entrada_id||a.producto_id||a.id,accion:'CORRECCION_HISTORICA',responsable:a.modificado_por||a.modificadoPor||'NO IDENTIFICADO',rol:a.rol,motivo:a.motivo,antes:{cantidad:a.cantidad_anterior??a.cantidadAnterior},despues:{cantidad:a.cantidad_nueva??a.cantidadNueva,producto_id:a.producto_id||a.productoNombre}}))]}
+ function go(next){if(!isAdmin())return;pane=next;setTab('admin');document.querySelectorAll('[data-ai-pane]').forEach(b=>b.setAttribute('aria-current',b.dataset.aiPane===pane?'page':'false'));document.querySelectorAll('.ai-pane').forEach(p=>p.classList.toggle('hidden',p.id!==`aiPane_${pane}`));$('aiPeriod').classList.toggle('hidden',['productos','conteos','ajustes','reportes'].includes(pane));render();if(pane==='reportes')generateMonthlyReport();}
+ function range(kind){let a=today(),b=a;if(kind==='ayer')a=b=new Date(new Date(a+'T12:00:00Z').getTime()-86400000).toISOString().slice(0,10);if(kind==='semana')a=new Date(new Date(a+'T12:00:00Z').getTime()-6*86400000).toISOString().slice(0,10);if(kind==='todo')a=moves().map(m=>m.fecha_jornada).sort()[0]||'2000-01-01';$('aiFrom').value=a;$('aiTo').value=b;movePage=auditPage=0;render();}
+ function modal(name,body){$('aiModalTitle').textContent=name;$('aiModalBody').innerHTML=body;$('aiModal').classList.remove('hidden');$('aiModalClose').focus()}
+ function detailMove(id){const m=moves().find(x=>String(x.id)===String(id));if(!m)return;const p=data.productos.find(p=>p.id===m.producto_id);modal(`${p?.cd} · ${p?.nombre}`,`<div class="ai-detail-grid"><div>Movimiento<strong>${esc(m.tipo.replaceAll('_',' '))}</strong></div><div>Stock antes / después<strong>${m.saldo_antes} → ${m.saldo_despues}</strong></div><div>Importe<strong>${formatMoney(m.importe)}</strong></div></div><p class="ai-help">Jornada ${dateLabel(m.fecha_jornada)}, turno ${m.numero_turno}. Registro: ${timeLabel(m.registrado_en)}. ${m.historico?'Saldo anterior a la actualización: reconstruido.':''}</p><p>Responsable de registro: <strong>${esc(m.registrado_por||m.responsable)}</strong></p><p>Responsable de operación: <strong>${esc(m.datos?.responsable_operacion||m.responsable)}</strong></p><p class="ai-help">${esc(refLabel(m))} · ${esc(m.motivo||'Sin motivo adicional')}</p>${['ventas','entradas_stock'].includes(m.referencia_tabla)&&isSuper()?`<button class="ai-btn ai-danger" data-ai-annul="${esc(m.referencia_tabla)}" data-id="${m.referencia_id}">Revisar anulación</button>`:''}`)}
+ function detailProduct(id){const p=data.productos.find(p=>String(p.id)===String(id));if(!p)return;const ms=moves().filter(m=>m.producto_id===p.id).sort((a,b)=>new Date(b.registrado_en)-new Date(a.registrado_en));modal(`${p.cd} — ${p.nombre}`,`<div class="ai-detail-grid"><div>Stock actual<strong>${p.stock}</strong></div><div>Stock mínimo<strong>${p.stock_minimo||0}</strong></div><div>Precio<strong style="font-size:14px">${esc(productPriceLabel(p))}</strong></div></div><div class="ai-toolbar"><button class="ai-btn ai-primary" data-ai-product-moves="${p.id}">Ver Kardex completo</button><button class="ai-btn" data-ai-product-count="${p.id}">Registrar conteo</button><button class="ai-btn" data-ai-product-entry="${p.id}">Agregar reposición</button></div>${table(['Fecha','Tipo','Cantidad','Saldo'],ms.slice(0,8).map(m=>`<tr><td>${timeLabel(m.fecha_efectiva)}</td><td>${tag(m.tipo)}</td><td class="ai-num">${m.cantidad>0?'+':''}${m.cantidad}</td><td class="ai-num">${m.saldo_despues}${m.historico?'<small>Reconstruido</small>':''}</td></tr>`).join(''))}`)}
+ function ask(name,description,fn){action=fn;$('aiActionTitle').textContent=name;$('aiActionDescription').textContent=description;$('aiActionReason').value='';$('aiActionModal').classList.remove('hidden');$('aiActionReason').focus()}
+ function reasonCheck(s){if(String(s||'').trim().length<5)throw Error('Escribe un motivo de al menos cinco caracteres')}
+ async function transact(fn,button){if(busy)return;busy=true;if(button)button.disabled=true;try{await fn();lastLoad=0;await load(true);refreshCounters();baseRenderAll();render();showToast('Operación guardada; movimientos actualizados')}catch(e){showToast(e.message)}finally{busy=false;if(button)button.disabled=false;render()}}
+ function annul(tabla,ids){if(!isSuper())return showToast('Solo el superadministrador puede anular');if(!data)return showToast('Actualiza los datos primero');if(!['ventas','entradas_stock'].includes(tabla))return;const rows=tabla==='ventas'?data.ventas:data.entradas,active=[...new Set(ids.map(Number))].filter(id=>rows.some(x=>x.id===id&&!x.anulado_en));if(!active.length)return showToast('No hay operaciones activas seleccionadas');ask('Anular operación',`Se conservarán ${active.length} registro(s), su motivo y la reversión de stock. La operación quedará en el Kardex y la auditoría.`,async reason=>{await api('admin_anular',{p_tabla:tabla,p_ids:active,p_motivo:reason,p_actor:state.session.responsable,p_rol:state.session.role});$('aiModal').classList.add('hidden');$('modalDeleteSale').classList.add('hidden')})}
+ function buildReport(date,shift,allowEmpty=false){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()||!names[shift])throw Error('Selecciona fecha y turno válidos');const all=moves(),target=`${date}::${shift}`,counters={};if(!allowEmpty&&!all.some(m=>m.fecha_jornada===date&&m.numero_turno===shift)&&!data.turnos.some(t=>day(t.fecha_inicio)===date&&numTurn(t)===shift))throw Error('No hay registros para esa jornada y turno');let total=0,operations=0;const people=new Set();for(const p of data.productos){const own=all.filter(m=>m.producto_id===p.id),sel=own.filter(m=>`${m.fecha_jornada}::${m.numero_turno}`===target),later=own.filter(m=>`${m.fecha_jornada}::${m.numero_turno}`>target);const c={reposicion:0,venta:0,oferta:0,ajuste:0,importe:0,final:Number(p.stock)-later.reduce((s,m)=>s+m.cantidad,0)};for(const m of sel){operations++;people.add(m.datos?.responsable_operacion||m.responsable);if(m.tipo==='ENTRADA')c.reposicion+=m.cantidad;else if(m.tipo==='VENTA')c.venta-=m.cantidad;else if(m.tipo==='CORTESIA')c.oferta-=m.cantidad;else c.ajuste+=m.cantidad;c.importe+=m.importe;total+=m.importe;}c.inicial=c.final-c.reposicion+c.venta+c.oferta-c.ajuste;c.importe=round(c.importe);if(!allowEmpty&&(c.inicial<0||c.final<0))throw Error(`Saldo de ${p.cd} no conciliado; revisa su Kardex`);counters[p.id]=c;}
+  return {date,shift,products:JSON.parse(JSON.stringify(state.products)),counters,total:round(total),responsable:[...people].filter(p=>p&&!p.includes('NO CONSIGNADO')).join(' / ')||'No consignado',observations:'',operations,status:'Resumen de movimientos registrados',generatedAt:timeLabel(new Date().toISOString()),estimated:all.some(m=>m.fecha_jornada===date&&m.numero_turno===shift&&m.historico),local:!!data.local,adminRevision:data.revision};}
+ function refreshCounters(){if(!data||!state.session.loggedIn)return;const date=getActiveShiftReportDayKey()||today();for(let n=1;n<=3;n++){const r=buildReport(date,n,true);state.shiftCountersByShift[`${date}::${names[n]}`]=Object.fromEntries(Object.entries(r.counters).map(([id,c])=>[id,{...c,importeVenta:c.importe}]))}const closed=data.turnos.filter(t=>t.estado==='cerrado'&&day(t.fecha_inicio)===today()&&t.observaciones!=='Regularización Admin').map(t=>t.nombre_turno);state.closedShiftsByDay[today()]=[...new Set(closed)];saveState()}
+ async function consultClosing(){await load(true);const date=$('closingDate').value,shift=Number($('closingShift').value);if(!date||!shift)throw Error('Selecciona fecha y turno');const archived=data.cierres.find(c=>c.fecha_jornada===date&&c.numero_turno===shift);if(archived)return viewClosing(archived.id);historicalClosingReport=buildReport(date,shift);renderCierreSheet();$('historicalClosingStatus').textContent='Resumen consultado. Puedes imprimirlo o guardar su copia confirmada.';}
+ async function viewClosing(id){const c=await api('admin_obtener_cierre',{p_id:Number(id)});if(!c)throw Error('Cierre no encontrado');historicalClosingReport=JSON.parse(JSON.stringify(c.snapshot));historicalClosingReport.status=`Cierre guardado #${c.id} · ${timeLabel(c.creado_en)} · ${c.responsable}`;historicalClosingReport.archivedId=c.id;$('closingDate').value=c.fecha_jornada;$('closingShift').value=String(c.numero_turno);setTab('cierre');renderCierreSheet();$('historicalClosingStatus').textContent='Copia guardada: los movimientos posteriores no cambian esta hoja.';}
+ async function saveClosing(){if(!isAdmin())throw Error('Acceso de administrador requerido');if(!historicalClosingReport)throw Error('Consulta primero fecha y turno');if(historicalClosingReport.archivedId)return showToast('Este cierre ya está archivado');const r=historicalClosingReport,id=await api('admin_guardar_cierre',{p_fecha:r.date,p_turno:r.shift,p_actor:state.session.responsable,p_rol:state.session.role,p_snapshot:r,p_revision:r.adminRevision,p_observaciones:$('sheetObservaciones').value||null,p_turno_id:null});await load(true);await viewClosing(id);}
+ function exportMoves(){const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"',rows=[['Fecha efectiva','Registrado en','Jornada','Turno','Producto','Tipo','Cantidad','Stock antes (registro)','Stock despues (registro)','Responsable','Referencia','Importe','Saldo reconstruido']];for(const m of filteredMoves()){const p=data.productos.find(p=>p.id===m.producto_id);rows.push([m.fecha_efectiva,m.registrado_en,m.fecha_jornada,m.numero_turno,p?.cd,m.tipo,m.cantidad,m.saldo_antes,m.saldo_despues,m.responsable,refLabel(m),m.importe,m.historico?'SI':'NO'])}const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download=`Kardex_${$('aiFrom').value}_${$('aiTo').value}.csv`;a.click();URL.revokeObjectURL(url)}
+ async function localApi(name,a){localSnapshot();const product=id=>{const p=state.products.find(p=>p.id===Number(id));if(!p)throw Error('Producto no encontrado');return p},id=()=>{local.nextId=Math.max(Date.now(),local.nextId||0)+1;return local.nextId};
+  if(name==='admin_obtener_panel')return localSnapshot();if(name==='admin_obtener_cierre')return local.cierres.find(c=>c.id===a.p_id);
+  if(name==='admin_registrar_venta'){const p=product(a.p_producto_id),qty=Number(a.p_cantidad),free=!!a.p_cortesia;if(!Number.isInteger(qty)||qty<=0||qty>p.stock)throw Error('Cantidad o stock no válido');if(free&&!['O1','O2'].includes(p.cd))throw Error('Producto no elegible para cortesía');if(!free&&!['YAPE','EFECTIVO','TARJETA','OTRO'].includes(a.p_medio_pago))throw Error('Selecciona el medio de pago');const price=free?0:(isPaneton(p)?(a.p_medio_pago==='YAPE'?18.9:19.9):p.precio),ref=id(),n=a.p_turno||closingShiftNumber(state.session.turno)||shiftAt(new Date().toISOString()),date=a.p_fecha?`${a.p_fecha}T${({1:'06',2:'14',3:'22'})[n]}:00:00-05:00`:new Date().toISOString(),label=free?`OFERTA GRATIS (${p.cd} x${qty})`:`Pago: ${{YAPE:'Yape',EFECTIVO:'Efectivo',TARJETA:'Tarjeta',OTRO:'Otro medio'}[a.p_medio_pago]}`,v={id:ref,rawDate:date,fecha:timeLabel(date),responsable:a.p_responsable,turno:names[n],cliente:label+(a.p_cliente?' | '+a.p_cliente:''),boleta:a.p_cliente?.match(/Boleta:\s*(.*)/)?.[1]||'',medio_pago:free?'CORTESIA':a.p_medio_pago,total:round(qty*price),items:free?[]:[{id:p.id,cd:p.cd,nombre:p.nombre,cantidad:qty,precio:price}],regalo:null};state.ventas.unshift(v);const m=localMove(p,-qty,free?'CORTESIA':'VENTA',{tabla:'ventas',id:ref},a.p_fecha?'Regularización histórica':'Venta registrada',v.total,price,date,n);m.datos={responsable_operacion:a.p_responsable};localAudit('ventas',ref,'INSERT',null,v,'Registro de venta');persist();return ref;}
+  if(name==='admin_registrar_entrada'){const p=product(a.p_producto_id),qty=Number(a.p_cantidad);if(!Number.isInteger(qty)||qty<=0)throw Error('Cantidad no válida');const ref=id(),e={id:ref,productoId:p.id,productoNombre:p.cd+' — '+p.nombre,cantidad:qty,stockAntes:p.stock,stockDespues:p.stock+qty,responsable:a.p_responsable,rawDate:new Date().toISOString(),fecha:timeLabel(new Date().toISOString()),turno:state.session.turno,nota:a.p_nota};state.entradas.unshift(e);const m=localMove(p,qty,'ENTRADA',{tabla:'entradas_stock',id:ref},a.p_nota||'Reposición');m.datos={responsable_operacion:a.p_responsable};localAudit('entradas_stock',ref,'INSERT',null,e,'Reposición');persist();return ref;}
+  if(name==='admin_stock_minimo'){const p=product(a.p_producto_id);if(!isAdmin()||!Number.isInteger(a.p_minimo)||a.p_minimo<0)throw Error('Mínimo o perfil no válido');localAudit('productos',p.id,'UPDATE',{stock_minimo:p.stock_minimo||0},{stock_minimo:a.p_minimo},'Configuración de mínimo');p.stock_minimo=a.p_minimo;persist();return;}
+  if(name==='admin_guardar_conteo'){if(!isAdmin())throw Error('Acceso no permitido');reasonCheck(a.p_motivo);const ds=a.p_items.map(i=>{const p=product(i.producto_id);if(!Number.isInteger(i.contado)||i.contado<0||p.stock!==i.esperado)throw Error('El stock cambió o el conteo no es válido');return {producto_id:p.id,codigo:p.cd,producto:p.nombre,sistema:p.stock,contado:i.contado,diferencia:i.contado-p.stock}});if(!ds.length)throw Error('Ingresa un conteo');const c={id:id(),creado_en:new Date().toISOString(),responsable:a.p_actor,motivo:a.p_motivo,estado:'PENDIENTE',detalles:ds};local.conteos.unshift(c);localAudit('conteos_inventario',c.id,'INSERT',null,c,c.motivo);persist();return c.id;}
+  if(name==='admin_aplicar_conteo'){if(!isSuper())throw Error('Solo superadministrador');reasonCheck(a.p_motivo);const c=local.conteos.find(c=>c.id===a.p_id);if(!c||c.estado!=='PENDIENTE')throw Error('Conteo inexistente o ya aplicado');for(const i of c.detalles)if(product(i.producto_id).stock!==i.sistema)throw Error('El stock cambió. Registra un nuevo conteo');for(const i of c.detalles)if(i.diferencia)localMove(product(i.producto_id),i.diferencia,'AJUSTE_CONTEO',{tabla:'conteos_inventario',id:c.id},a.p_motivo);const before=JSON.parse(JSON.stringify(c));c.estado='APLICADO';c.aplicado_en=new Date().toISOString();c.aplicado_por=a.p_actor;localAudit('conteos_inventario',c.id,'UPDATE',before,c,a.p_motivo);persist();return;}
+  if(name==='admin_anular'){if(!isSuper())throw Error('Solo superadministrador');reasonCheck(a.p_motivo);const ops=[...new Set(a.p_ids)].map(id=>(a.p_tabla==='ventas'?state.ventas:state.entradas).find(v=>v.id===id)).filter(v=>v&&!v.anulado_en);for(const v of ops)if(a.p_tabla==='entradas_stock'&&product(v.productoId).stock<v.cantidad)throw Error('Stock insuficiente para anular la reposición');for(const v of ops){const before=JSON.parse(JSON.stringify(v));if(a.p_tabla==='ventas'){for(const i of v.items||[])localMove(product(i.id),Number(i.cantidad),'ANULACION_VENTA',{tabla:'ventas',id:v.id},a.p_motivo,-Number(i.cantidad)*Number(i.precio));const o=String(v.cliente).match(/^OFERTA GRATIS\s*\((O\d+)\s*x(\d+)\)/i);if(o)localMove(state.products.find(p=>p.cd===o[1]),Number(o[2]),'ANULACION_CORTESIA',{tabla:'ventas',id:v.id},a.p_motivo);}else localMove(product(v.productoId),-v.cantidad,'ANULACION_ENTRADA',{tabla:'entradas_stock',id:v.id},a.p_motivo);v.anulado_en=new Date().toISOString();v.anulado_por=a.p_actor;v.motivo_anulacion=a.p_motivo;localAudit(a.p_tabla,v.id,'ANULACION',before,v,a.p_motivo);const k=a.p_tabla==='ventas'?'cancelledSales':'cancelledEntries';local[k]??=[];if(!local[k].some(x=>x.id===v.id))local[k].push(JSON.parse(JSON.stringify(v)));}persist();return ops.length;}
+  if(name==='admin_corregir_entrada'){reasonCheck(a.p_motivo);const e=state.entradas.find(e=>e.id===a.p_id);if(!isAdmin()||!e||e.anulado_en||!Number.isInteger(a.p_cantidad)||a.p_cantidad<=0)throw Error('Entrada o cantidad no válida');const diff=a.p_cantidad-e.cantidad,p=product(e.productoId);if(p.stock+diff<0)throw Error('El stock quedaría negativo');const before={...e};localMove(p,diff,'CORRECCION_ENTRADA',{tabla:'entradas_stock',id:e.id},a.p_motivo);e.cantidad=a.p_cantidad;e.stockDespues=e.stockAntes+a.p_cantidad;localAudit('entradas_stock',e.id,'UPDATE',before,e,a.p_motivo);persist();return e.id;}
+  if(name==='admin_guardar_cierre'){const old=local.cierres.find(c=>c.fecha_jornada===a.p_fecha&&c.numero_turno===a.p_turno);if(old)return old.id;if(local.auditoria.length!==a.p_revision)throw Error('Hubo movimientos nuevos. Consulta nuevamente');const c={id:id(),fecha_jornada:a.p_fecha,numero_turno:a.p_turno,creado_en:new Date().toISOString(),responsable:a.p_actor,snapshot:JSON.parse(JSON.stringify(a.p_snapshot)),observaciones:a.p_observaciones,huella:'copia-local'};local.cierres.unshift(c);persist();return c.id;}
+  if(name==='admin_actualizar_boletas'){if(!isSuper())throw Error('Solo superadministrador');for(const id of a.p_ids){const v=state.ventas.find(v=>v.id===id);if(!v||v.anulado_en)continue;const before={...v};v.cliente=String(v.cliente||'').replace(/\s*\|?\s*Boleta:.*$/,'').trim()+(a.p_boleta?' | Boleta: '+a.p_boleta:'');v.boleta=a.p_boleta;localAudit('ventas',id,'UPDATE',before,v,'Corrección de boleta')}persist();return;}
+  throw Error('Operación no disponible');
+ }
+ async function saleFromForm(admin){await load();const p=state.products.find(p=>p.id===Number(admin?$('adminSaleProduct').value:currentSellProd?.id));if(!p)throw Error('Selecciona un producto');const qty=Number(admin?$('adminSaleQty').value:$('sellModalQty').value),free=admin?$('adminSaleIsOffer').checked&&['O1','O2'].includes(p.cd):sellMode==='offer'&&['O1','O2'].includes(p.cd),pay=(admin?$('adminSalePayment'):$('sellModalPayment')).value,receipt=(admin?$('adminSaleBoleta'):$('sellModalBoleta')).value.trim().toUpperCase();if(!Number.isInteger(qty)||qty<1)throw Error('Cantidad no válida');if(!free&&!['YAPE','EFECTIVO','TARJETA','OTRO'].includes(pay))throw Error('Selecciona la forma de pago');const catalogAdmin = !admin && isAdmin();
+ const now = new Date().toISOString();
+ const n = admin ? closingShiftNumber($('adminSaleShift').value)
+   : catalogAdmin ? shiftAt(now) : closingShiftNumber(state.session.turno);
+ const dt = admin ? $('adminSaleDate').value : null;
+ let turnoId = admin ? null : state.session.turnoId;
+ if (catalogAdmin) {
+   const openShift = (data.turnos || []).find(t => t.estado === 'abierto' && numTurn(t) === n && day(t.fecha_inicio) === day(now));
+   turnoId = openShift?.id ?? null;
+ }
+ if(admin&&(!isAdmin()||!dt||dt>today()))throw Error('Fecha o perfil no válido');const ref=await api('admin_registrar_venta',{p_producto_id:p.id,p_cantidad:qty,p_responsable:admin?$('adminSaleResp').value.trim().toUpperCase():state.session.responsable,p_actor:state.session.responsable,p_rol:state.session.role,p_turno_id:turnoId,p_cliente:receipt?'Boleta: '+receipt:null,p_medio_pago:free?'CORTESIA':pay,p_cortesia:free,p_fecha:dt,p_turno:n});if(!admin){if (!catalogAdmin) {state.shiftSaleIds??=[];state.shiftSaleIds.push(Number(ref));}$('modalSellConfirm').classList.add('hidden')}else{$('adminSaleQty').value='1';$('adminSaleBoleta').value='';}persistCore();}
+ function persistCore(){saveState()}
+ async function entryFromForm(modal){await load();const id=Number($(modal?'modalProdSelect':'entradaProducto').value),qty=Number($(modal?'modalProdQty':'entradaCantidad').value),actor=$(modal?'modalProdResp':'entradaResponsable').value.trim().toUpperCase();if(!Number.isInteger(qty)||qty<=0||!actor)throw Error('Indica cantidad y responsable');await api('admin_registrar_entrada',{p_producto_id:id,p_cantidad:qty,p_responsable:actor,p_actor:state.session.responsable,p_rol:state.session.role,p_turno_id:state.session.turnoId,p_nota:modal?'Ingreso de stock':$('entradaNota').value.trim()||null});if(modal){$('modalProduct').classList.add('hidden');$('modalProdQty').value=''}else{$('entradaCantidad').value='';$('entradaNota').value=''}}
+ async function fixEntry(){if(!isAdmin())throw Error('Acceso no permitido');await api('admin_corregir_entrada',{p_id:Number($('fixEntrySelect').value),p_cantidad:Number($('fixEntryNewQty').value),p_actor:state.session.responsable,p_rol:state.session.role,p_motivo:$('fixEntryReason').value.trim()});$('modalFixEntry').classList.add('hidden');$('fixEntryReason').value=''}
+ async function updateReceipts(ids,value){await api('admin_actualizar_boletas',{p_ids:ids.map(Number),p_boleta:value.trim().toUpperCase(),p_actor:state.session.responsable,p_rol:state.session.role});}
+ async function closeShift(){if(state.session.role!=='usuario')return;try{await ensureActiveShiftReportDate();await load(true);const date=getActiveShiftReportDayKey(),n=closingShiftNumber(state.session.turno),report=buildReport(date,n,true);report.observations=$('sheetObservaciones').value.trim();await api('admin_guardar_cierre',{p_fecha:date,p_turno:n,p_actor:state.session.responsable,p_rol:'usuario',p_snapshot:report,p_revision:data.revision,p_observaciones:report.observations||null,p_turno_id:state.session.turnoId});state.closedShiftsByDay[date]??=[];if(!state.closedShiftsByDay[date].includes(state.session.turno))state.closedShiftsByDay[date].push(state.session.turno);state.shiftSaleIds=[];state.session.loggedIn=false;state.session.responsable='';state.session.turnoId=null;$('loginResponsable').value='';saveState();renderAll();showToast('Cierre guardado; sesión de turno finalizada')}catch(e){showToast(e.message)}}
+ function paymentOptions(product,id){const el=$(id),prev=el.value;el.innerHTML='<option value="">Selecciona la forma de pago</option>'+[['YAPE','Yape'],['EFECTIVO','Efectivo'],['TARJETA','Tarjeta'],['OTRO','Otro medio']].map(([v,t])=>`<option value="${v}">${t}${isPaneton(product)?' — S/ '+(v==='YAPE'?'18.90':'19.90'):''}</option>`).join('');el.value=prev;}
+ async function adminClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset;try{
+  if(d.aiPane){go(d.aiPane);return}if(d.aiRange){range(d.aiRange);return}
+  if(d.aiDrill){$('aiMoveType').value=d.aiDrill;$('aiMoveProduct').value='';movePage=0;go('movimientos');return}
+  if(d.aiProduct){detailProduct(d.aiProduct);return}if(d.aiMove){detailMove(d.aiMove);return}
+  if(d.aiMin){await transact(async()=>api('admin_stock_minimo',{p_producto_id:Number(d.aiMin),p_minimo:Number($('aiMin_'+d.aiMin).value),p_actor:state.session.responsable,p_rol:state.session.role}),b);return}
+  if(d.aiProductMoves){range('todo');$('aiMoveProduct').value=d.aiProductMoves;$('aiMoveType').value='';$('aiModal').classList.add('hidden');go('movimientos');return}
+  if(d.aiProductCount){$('aiModal').classList.add('hidden');go('conteos');document.querySelector(`[data-ai-count="${d.aiProductCount}"]`)?.focus();return}
+  if(d.aiProductEntry){$('aiModal').classList.add('hidden');setTab('entradas');$('entradaProducto').value=d.aiProductEntry;$('entradaCantidad').focus();return}
+  if(d.aiPage){if(d.aiPage==='moves')movePage+=Number(d.step);else auditPage+=Number(d.step);render();return}
+  if(d.aiCloseView){await viewClosing(d.aiCloseView);return}
+  if(d.aiApply){const c=data.conteos.find(c=>c.id===Number(d.aiApply));ask('Autorizar ajuste de inventario',`Conteo #${c.id}: ${c.detalles.filter(i=>i.diferencia!==0).length} producto(s) con diferencia. Se comprobará que el stock no haya cambiado.`,reason=>api('admin_aplicar_conteo',{p_id:c.id,p_actor:state.session.responsable,p_rol:state.session.role,p_motivo:reason}));return}
+  if(d.aiCountDetail){const c=data.conteos.find(c=>c.id===Number(d.aiCountDetail));modal('Conteo #'+c.id,`<p class="ai-help">${esc(c.responsable)} · ${esc(c.motivo)} · ${c.estado}</p>`+table(['Producto','Sistema','Contado','Diferencia'],c.detalles.map(i=>`<tr><td>${esc(i.codigo+' — '+i.producto)}</td><td class="ai-num">${i.sistema}</td><td class="ai-num">${i.contado}</td><td class="ai-num">${i.diferencia>0?'+':''}${i.diferencia}</td></tr>`).join('')));return}
+  if(d.aiEvent){const a=events().find(a=>String(a.id)===d.aiEvent);modal(`Auditoría · ${a.tabla} #${a.registro_id}`,`<p class="ai-help">${esc(a.responsable)} · ${esc(a.motivo||'Sin motivo consignado')}</p><div class="ai-grid"><div><h3>Antes</h3><pre class="ai-json">${esc(JSON.stringify(a.antes,null,2))}</pre></div><div><h3>Después</h3><pre class="ai-json">${esc(JSON.stringify(a.despues,null,2))}</pre></div></div>`);return}
+  if(d.aiAnnul){annul(d.aiAnnul,[Number(d.id)]);return}
+  if(d.aiAlert){if(['agotado','bajo'].includes(d.aiAlert)){$('aiProductStatus').value=d.aiAlert;go('productos')}else if(d.aiAlert==='boletas'){const rows=data.ventas.filter(v=>!v.anulado_en&&!String(v.cliente||'').includes('Boleta:'));modal('Boletas pendientes',table(['Fecha','Responsable','Importe','Ver jornada'],rows.map(v=>`<tr><td>${timeLabel(timestamp(v))}</td><td>${esc(v.responsable)}</td><td>${formatMoney(v.total)}</td><td><button class="ai-link" data-ai-sale-day="${day(timestamp(v))}">Ver historial</button></td></tr>`).join('')))}else{modal('Sesiones de turno abiertas',table(['Inicio','Turno','Responsable'],data.turnos.filter(t=>t.estado==='abierto').map(t=>`<tr><td>${timeLabel(t.fecha_inicio)}</td><td>${esc(t.nombre_turno)}</td><td>${esc(t.responsable)}</td></tr>`).join('')))}return}
+  if(d.aiSaleDay){$('aiModal').classList.add('hidden');setTab('ventas');$('filterVentasFecha').value=d.aiSaleDay;renderVentas();return}
+ }catch(err){showToast(err.message)}}
+ const baseRenderAll=renderAll,baseSync=syncFromSupabase,baseSetTab=setTab;
+ setTab=function(tab){baseSetTab(tab);document.body.classList.toggle('ai-admin-view',state.activeTab==='admin')};
+ function mount(){const host=$('viewAdmin'),workspace=$('adminWorkspace'),legacy=document.createElement('div');legacy.id='adminLegacy';legacy.className='hidden';[...host.children].forEach(n=>{if(n!==workspace)legacy.appendChild(n)});host.appendChild(legacy);$('aiPane_reportes').appendChild($('monthlyReportCard'));const profile=$('formChangeAdminPass').closest('.bg-white');if(profile)$('aiPane_ajustes').appendChild(profile);$('aiPane_ajustes').appendChild($('superAdminPanel'));$('aiFrom').value=$('aiTo').value=today();$('aiFrom').max=$('aiTo').max=today();
+  const archive=document.createElement('button');archive.id='aiSaveViewedClosing';archive.type='button';archive.className='admin-only hidden px-3 py-2 rounded-lg bg-indigo-700 text-white text-xs font-semibold';archive.textContent='Guardar cierre confirmado';$('btnPrintSheet').parentElement.appendChild(archive);archive.addEventListener('click',()=>transact(saveClosing,archive));
+  $('aiNav').addEventListener('click',adminClick);$('adminWorkspace').addEventListener('click',e=>{if(!e.target.closest('#aiNav'))adminClick(e)});$('aiModal').addEventListener('click',adminClick);
+  $('aiRefresh').addEventListener('click',()=>transact(async()=>{},$('aiRefresh')));$('aiGoClosing').addEventListener('click',()=>$('btnOpenHistoricalClosing').click());$('aiExportMoves').addEventListener('click',exportMoves);$('aiModalClose').addEventListener('click',()=>$('aiModal').classList.add('hidden'));$('aiActionCancel').addEventListener('click',()=>{$('aiActionModal').classList.add('hidden');action=null});
+  $('aiActionForm').addEventListener('submit',e=>{e.preventDefault();transact(async()=>{reasonCheck($('aiActionReason').value);await action?.($('aiActionReason').value.trim());$('aiActionModal').classList.add('hidden');action=null},$('aiActionConfirm'))});
+  $('aiPeriod').addEventListener('submit',e=>{e.preventDefault();if(!$('aiFrom').value||!$('aiTo').value||$('aiFrom').value>$('aiTo').value||$('aiTo').value>today())return showToast('Selecciona un rango válido');movePage=auditPage=0;render()});
+  ['aiMoveProduct','aiMoveType','aiMoveShift','aiProductStatus','aiAuditTable'].forEach(id=>$(id).addEventListener('change',()=>{movePage=auditPage=0;render()}));['aiMoveSearch','aiProductSearch','aiAuditSearch'].forEach(id=>$(id).addEventListener('input',()=>{movePage=auditPage=0;render()}));
+  $('aiCountTable').addEventListener('input',e=>{const id=e.target.dataset.aiCount;if(!id)return;const p=data.productos.find(p=>String(p.id)===id);if(e.target.value==='')delete countDraft[id];else countDraft[id]={contado:Number(e.target.value),esperado:countDraft[id]?.esperado??p.stock};$('aiDiff_'+id).textContent=countDraft[id]?countDraft[id].contado-countDraft[id].esperado:'—'});
+  $('aiCountForm').addEventListener('submit',e=>{e.preventDefault();transact(async()=>{const items=Object.entries(countDraft).map(([id,d])=>({producto_id:Number(id),...d}));if(!items.length)throw Error('Ingresa al menos un conteo físico');reasonCheck($('aiCountReason').value);await api('admin_guardar_conteo',{p_items:items,p_actor:state.session.responsable,p_rol:state.session.role,p_motivo:$('aiCountReason').value.trim()});countDraft={};$('aiCountReason').value=''},e.submitter)});
+  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action;if(b.id==='btnConfirmSellModal'){e.preventDefault();e.stopImmediatePropagation();transact(()=>saleFromForm(false),b)}else if(a==='delete-entry'||a==='delete-sale'){e.preventDefault();e.stopImmediatePropagation();load().then(()=>annul(a==='delete-sale'?'ventas':'entradas_stock',(b.dataset.groupIds||b.dataset.id).split(',').map(Number))).catch(err=>showToast(err.message))}else if(['btnZeroAllStock','btnSaveAllAdminStock'].includes(b.id)||a==='save-admin-stock'){e.preventDefault();e.stopImmediatePropagation();go('conteos');showToast('Utiliza el conteo físico con motivo para ajustar inventario')}else if(b.id==='btnAssignBulkBoleta'){e.preventDefault();e.stopImmediatePropagation();transact(async()=>{if(!isSuper()||!selectedSaleIdsForBoleta.size)throw Error('Selecciona ventas como superadministrador');if(!$('bulkBoletaInput').value.trim())throw Error('Indica la boleta');await updateReceipts([...selectedSaleIdsForBoleta],$('bulkBoletaInput').value);selectedSaleIdsForBoleta.clear();$('bulkBoletaInput').value=''},b)}},true);
+  document.addEventListener('submit',e=>{const id=e.target.id,handlers={formAdminAddSale:()=>saleFromForm(true),formEntrada:()=>entryFromForm(false),formAddProduct:()=>entryFromForm(true),formFixEntry:fixEntry,formHistoricalClosing:consultClosing,formEditBoleta:async()=>{if(!isSuper())throw Error('Acceso no permitido');await updateReceipts(saleIdsEditingBoleta,$('editBoletaInput').value);$('modalEditBoleta').classList.add('hidden')}};if(!handlers[id])return;e.preventDefault();e.stopImmediatePropagation();transact(handlers[id],e.submitter)},true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('aiModal').classList.add('hidden');if(!busy)$('aiActionModal').classList.add('hidden')}});
+  const oldOpen=openSellModal;openSellModal=function(p){oldOpen(p);paymentOptions(p,'sellModalPayment');updateSellModalUI()};
+  renderAll=function(){baseRenderAll();const session=isAdmin()?state.session.responsable+'::'+state.session.role:'';if(session&&sessionKey!==session){sessionKey=session;go('resumen');void load(true).then(()=>{refreshCounters();baseRenderAll();render()}).catch(()=>render())}else if(!session){sessionKey=''}render()};
+  syncFromSupabase=async function(){if(!supabaseClient)return;try{await ensureActiveShiftReportDate();await load(true);refreshCounters();baseRenderAll();render()}catch(err){await baseSync();loadError=err.message;render();showToast(err.message)}};
+  executeCloseShift=closeShift;
+  getPendingShiftSales=function(){const ids=new Set(state.shiftSaleIds||[]),date=getActiveShiftReportDayKey();return state.ventas.filter(v=>!v.boleta&&(ids.has(v.id)||(data?.ventas.find(x=>x.id===v.id)?.turno_id&&data.ventas.find(x=>x.id===v.id).turno_id===state.session.turnoId)||(day(v.rawDate)===date&&v.turno===state.session.turno&&v.responsable===state.session.responsable)))};
+ }
+ window.adminApp={load,render,go,moves,buildReport,api,getData:()=>data,setPaymentOptions:paymentOptions,refreshCounters,consultClosing,saveClosing,viewClosing,isBusy:()=>busy,pending:()=>loading};document.body.appendChild($('aiModal'));document.body.appendChild($('aiActionModal'));mount();
+})();
+
+    // Global navigation changes presentation only; original actions retain their handlers.
+    (() => {
+      const $ = id => document.getElementById(id);
+      const nav = $('aiNav');
+      const sidebar = $('appSidebar');
+      const title = $('appPageTitle');
+      const paneTitles = {
+        resumen: 'Resumen', productos: 'Stock y mínimos', movimientos: 'Kardex de productos',
+        conteos: 'Conteo y cuadre', cierres: 'Cierres guardados', reportes: 'Reportes',
+        auditoria: 'Auditoría', ajustes: 'Configuración', catalogo: 'Catálogo de productos',
+        entradas: 'Entradas y reposiciones', ventas: 'Historial de ventas',
+        cierre: 'Consultar e imprimir cierre', vender: 'Productos y venta', 'mi-cierre': 'Cierre de mi turno'
+      };
+      const paneRoutes = new Set(['resumen', 'productos', 'movimientos', 'conteos', 'cierres', 'reportes', 'auditoria', 'ajustes']);
+      const compact = () => window.matchMedia ? window.matchMedia('(max-width:1050px)').matches : window.innerWidth <= 1050;
+      let drawerOpen = false;
+      let syncing = false;
+
+      function closeDrawer(restoreFocus = true) {
+        const wasOpen = drawerOpen;
+        drawerOpen = false;
+        document.body.classList.remove('app-drawer-open');
+        $('appMenuToggle').setAttribute('aria-expanded', 'false');
+        sidebar.setAttribute('role', 'complementary');
+        sidebar.setAttribute('aria-modal', 'false');
+        $('appContent').inert = false;
+        $('appHeader').inert = false;
+        if (wasOpen && restoreFocus && compact()) $('appMenuToggle').focus();
+      }
+
+      function drawerButtons() {
+        return Array.from(sidebar.querySelectorAll('button')).filter(button => {
+          if (button.disabled) return false;
+          let node = button;
+          while (node && node !== sidebar) {
+            if (node.classList.contains('hidden')) return false;
+            node = node.parentElement;
+          }
+          return true;
+        });
+      }
+
+      function openDrawer() {
+        if (!compact() || !state.session.loggedIn) return;
+        drawerOpen = true;
+        document.body.classList.add('app-drawer-open');
+        $('appMenuToggle').setAttribute('aria-expanded', 'true');
+        sidebar.setAttribute('role', 'dialog');
+        sidebar.setAttribute('aria-modal', 'true');
+        $('appContent').inert = true;
+        $('appHeader').inert = true;
+        $('appMenuClose').focus();
+      }
+
+      function syncNavigation() {
+        if (syncing) return;
+        syncing = true;
+        try {
+          const signedIn = !!state.session.loggedIn;
+          const admin = signedIn && ['admin', 'superadmin'].includes(state.session.role);
+          document.body.classList.toggle('app-admin', admin);
+          document.body.classList.toggle('app-operator', signedIn && !admin);
+          $('appAdminNav').classList.toggle('hidden', !admin);
+          $('appOperatorNav').classList.toggle('hidden', !signedIn || admin);
+          $('appSidebarProfile').textContent = !signedIn ? 'Sesión sin iniciar'
+            : state.session.role === 'superadmin' ? 'Administrador principal'
+            : admin ? 'Administrador' : 'Personal de turno';
+          $('appSidebarHint').textContent = admin ? 'Consulta y controla los movimientos de tus productos.' : 'Registra tu trabajo y revisa el cierre de tu turno.';
+          let current = state.activeTab;
+          if (current === 'admin') {
+            const pane = Array.from(document.querySelectorAll('.ai-pane')).find(el => !el.classList.contains('hidden'));
+            current = pane ? pane.id.replace('aiPane_', '') : 'resumen';
+          } else if (!admin) {
+            current = current === 'cierre' ? 'mi-cierre' : 'vender';
+          }
+          title.textContent = signedIn ? (paneTitles[current] || 'Control de inventario') : 'Control de inventario';
+          nav.querySelectorAll('[data-nav-route]').forEach(button => {
+            button.setAttribute('aria-current', button.dataset.navRoute === current ? 'page' : 'false');
+          });
+          nav.querySelectorAll('[data-nav-group]').forEach(button => {
+            const menu = $(button.getAttribute('aria-controls'));
+            const active = Array.from(menu.querySelectorAll('[data-nav-route]')).some(item => item.dataset.navRoute === current);
+            button.setAttribute('data-active', String(active));
+            if (active) {
+              menu.classList.remove('hidden');
+              button.setAttribute('aria-expanded', 'true');
+            }
+          });
+          const stockSlot = admin && current === 'catalogo' ? $('appCatalogActions')
+            : admin && current === 'productos' ? $('appStockActions') : $('legacyHeaderControls');
+          if ($('btnOpenAddProduct').parentElement !== stockSlot) stockSlot.appendChild($('btnOpenAddProduct'));
+          $('btnOpenAddProduct').textContent = '+ Registrar reposición';
+          if (!signedIn) closeDrawer(false);
+        } finally {
+          syncing = false;
+        }
+      }
+
+      nav.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button || (!button.dataset.navRoute && !button.dataset.navAction && !button.dataset.navGroup)) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (!state.session.loggedIn) return;
+        const admin = ['admin', 'superadmin'].includes(state.session.role);
+        if (button.closest('#appAdminNav') && !admin) return;
+        if (button.closest('#appOperatorNav') && admin) return;
+        if (button.dataset.navGroup) {
+          const menu = $(button.getAttribute('aria-controls'));
+          const expanded = button.getAttribute('aria-expanded') !== 'true';
+          button.setAttribute('aria-expanded', String(expanded));
+          menu.classList.toggle('hidden', !expanded);
+          return;
+        }
+        const wasOpen = drawerOpen;
+        closeDrawer(false);
+        if (button.dataset.navAction === 'reponer') {
+          $('btnOpenAddProduct').click();
+          $('modalProduct').querySelector('select,input')?.focus();
+          return;
+        }
+        const route = button.dataset.navRoute;
+        if (paneRoutes.has(route) && admin) window.adminApp.go(route);
+        else if (route === 'cierre' && admin) $('btnOpenHistoricalClosing').click();
+        else {
+          const controls = {catalogo: 'tabBtnCatalogo', entradas: 'tabBtnEntradas', ventas: 'tabBtnVentas', vender: 'tabBtnCatalogo', 'mi-cierre': 'tabBtnCierre'};
+          if (controls[route]) $(controls[route]).click();
+        }
+        syncNavigation();
+        if (wasOpen && route !== 'cierre') title.focus();
+      }, true);
+
+      $('appMenuToggle').addEventListener('click', () => drawerOpen ? closeDrawer() : openDrawer());
+      $('appMenuClose').addEventListener('click', () => closeDrawer());
+      $('appNavBackdrop').addEventListener('click', () => closeDrawer());
+      document.addEventListener('keydown', event => {
+        if (!drawerOpen) return;
+        if (event.key === 'Escape') { event.preventDefault(); closeDrawer(); }
+        if (event.key === 'Tab') {
+          const buttons = drawerButtons();
+          const first = buttons[0], last = buttons[buttons.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        }
+      });
+      window.addEventListener('resize', () => { if (!compact()) closeDrawer(false); });
+      $('btnSwitchShift').addEventListener('click', () => closeDrawer(false));
+      ['btnCloseModal', 'btnCancelModal'].forEach(id => $(id).addEventListener('click', () => {
+        if (compact()) $('appMenuToggle').focus();
+      }));
+
+      const connectionCard = document.createElement('section');
+      connectionCard.className = 'app-connection-card superadmin-only hidden';
+      connectionCard.id = 'appConnectionSettings';
+      connectionCard.innerHTML = '<h3>Conexión con Supabase</h3><p>Revisa o configura la conexión del sistema con la base de datos.</p>';
+      connectionCard.appendChild($('btnOpenSupabase'));
+      $('aiPane_ajustes').appendChild(connectionCard);
+
+      const previousSetTab = setTab;
+      setTab = function(tab) {
+        const result = previousSetTab(tab);
+        syncNavigation();
+        Promise.resolve().then(syncNavigation);
+        return result;
+      };
+      const previousSession = renderSession;
+      renderSession = function() { const result = previousSession(); syncNavigation(); return result; };
+      const previousRenderAll = renderAll;
+      renderAll = function() { const result = previousRenderAll(); syncNavigation(); return result; };
+      const previousGo = window.adminApp.go;
+      window.adminApp.go = function(pane) { const result = previousGo(pane); syncNavigation(); return result; };
+      window.appNavigation = Object.freeze({closeDrawer});
+      syncNavigation();
+    })();
+
     loadState();
     renderAll();
     initSupabaseFromStorage();
@@ -4480,5 +4854,118 @@
       if (supabaseClient) syncFromSupabase();
     });
   </script>
+<dialog id="annualDialog" aria-labelledby="annualTitle" style="width:min(1050px,96vw);height:94vh;max-height:94vh;margin:auto;padding:16px;border:1px solid #999;border-radius:10px">
+<style>#annualDialog[open]{display:flex;flex-direction:column;gap:10px}#annualDialog::backdrop{background:#1119}#annualDialog button,#annualDialog input{padding:6px 10px;border:1px solid #aaa;border-radius:5px;background:white}#annualDialog button:disabled{opacity:.45}#annualDialog .annualBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#annualDialog iframe{flex:1;width:100%;min-height:180px;border:1px solid #ccc}</style>
+<div class="annualBar"><h2 id="annualTitle" style="font-size:21px;font-weight:700;margin-right:auto">Cierre anual de ventas</h2><button id="annualExit" type="button">Volver</button></div>
+<div class="annualBar"><label>Año <input id="annualYear" type="number" min="2000" step="1" style="width:90px"></label><label>Clave privada <input id="annualKey" type="password" autocomplete="off" placeholder="Clave del reporte anual" style="width:220px" aria-describedby="annualAccessHelp"></label><button id="annualView">Ver reporte</button><button id="annualPrint" disabled>Imprimir / guardar PDF</button><button id="annualExcel" disabled>Detalle para Excel</button><button id="annualBackup" disabled>Descargar datos del reporte</button><button id="annualClose" disabled>Confirmar cierre…</button></div>
+<p id="annualStatus" role="status" style="font-size:13px"></p>
+<p id="annualAccessHelp" style="font-size:12px;color:#64748b">La clave privada se muestra al ejecutar el SQL de instalación. Se usa para consultar y confirmar el cierre anual.</p><form id="annualApproval" hidden><p style="font-size:13px;margin-bottom:8px">Se archivará una copia del reporte revisado para este ejercicio. Confirma después de comprobar sus cifras.</p><button>Archivar el reporte de este año</button> <button id="annualCancel" type="button">Cancelar</button></form>
+<iframe title="Vista previa del reporte anual en A4" id="annualPreview"></iframe></dialog>
+
+<script>
+function annualReport(year, result) {
+  const money = cents => 'S/ ' + (cents / 100).toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const months = Array.from({length:12}, () => ({seen:false,count:0,units:0,total:0}));
+  const products = new Map(), payments = new Map();
+  let count=0,total=0,units=0,voids=0,voidAmount=0,gifts=0;
+  for (const sale of result.rows) {
+    const month=months[Number(sale.day.slice(5,7))-1], amount=Math.round(Number(sale.total)*100);
+    month.seen=true;
+    if(sale.void){voids++;voidAmount+=amount;continue}
+    if(sale.pay!=='CORTESIA'||amount!==0){count++;month.count++;payments.set(sale.pay,(payments.get(sale.pay)||0)+amount)}
+    total+=amount;month.total+=amount;
+    for(const [code,name,qty,price,line,free] of sale.items){
+      const item=products.get(code)||{code,name,units:0,gifts:0,total:0};
+      if(free){item.gifts+=qty;gifts+=qty}else{item.units+=qty;units+=qty;month.units+=qty;item.total+=Math.round(Number(line)*100)}
+      products.set(code,item);
+    }
+  }
+  const fmtDate=d=>d.split('-').reverse().join('/');
+  const dates=result.rows.map(v=>v.day).sort();
+  const period=dates.length?fmtDate(dates[0])+' – '+fmtDate(dates[dates.length-1]):'Sin registros disponibles';
+  const status=result.demo?'MUESTRA · DATOS FICTICIOS':result.archived?'CIERRE ARCHIVADO':'VISTA PREVIA · SIN CONFIRMAR';
+  const emitted=new Date(result.at).toLocaleString('es-PE',{timeZone:'America/Lima',dateStyle:'short',timeStyle:'short'});
+  function head(title){return '<header><div>CONTROL DE INVENTARIO Y VENTAS</div><div>'+status+'</div></header><h1>'+title+'</h1><div class="meta">Ejercicio '+year+' &nbsp; | &nbsp; '+(result.archived?'Confirmado':'Emitido')+' el '+escape(emitted)+'</div>'}
+  function table(headers,rows,foot){const row=v=>'<tr>'+v.map(x=>'<td>'+escape(x)+'</td>').join('')+'</tr>';return '<table><thead><tr>'+headers.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row).join('')+'</tbody></table>'+(foot?'<div class="total">'+foot.map(escape).join(' · ')+'</div>':'')}
+  const monthly=months.map((m,i)=>[new Intl.DateTimeFormat('es-PE',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(year,i,15))),...(m.seen?[m.count,m.units,money(m.total)]:['—','—','Sin registros'])]);
+  const sorted=[...products.values()].sort((a,b)=>b.total-a.total||a.code.localeCompare(b.code));
+  const diff=total-sorted.reduce((sum,p)=>sum+p.total,0);
+  return '<!doctype html><html lang="es"><meta charset="utf-8"><title>Reporte anual '+year+'</title><style>@page{size:A4;margin:16mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:9pt Arial}}*{box-sizing:border-box}body{margin:0;background:#eee;color:#171717;font:13px Arial,sans-serif}section{background:white;max-width:210mm;margin:16px auto;padding:14mm 16mm}header,.meta,.small{font-size:11px}header{display:flex;justify-content:space-between;border-bottom:1px solid;padding-bottom:10px;font-weight:bold}h1{font: bold 32px Georgia,serif;margin:20px 0 5px}h2{font-size:16px;margin:20px 0 6px}.kpis{display:flex;gap:36px;margin:18px 0}.kpis strong{display:block;font-size:21px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:5px 4px}td:first-child,th:first-child{text-align:left}thead{display:table-header-group;border-bottom:1px solid}tr{break-inside:avoid}tbody tr+tr{border-top:1px solid #ddd}.total{border-top:1px solid;text-align:right;padding:8px 0;font-weight:bold}.signature{margin-top:40px;border-top:1px solid;width:230px;padding-top:5px}@media print{body{background:#fff}section{padding:0;margin:0;max-width:none}section+section{break-before:page}}</style><section>'+head('Reporte anual de ventas')+'<p>Jornadas con operaciones desde '+escape(period)+'. Importes en soles.</p><div class="kpis"><div>Total vendido<strong>'+money(total)+'</strong></div><div>Ventas válidas<strong>'+count+'</strong></div><div>Unidades vendidas<strong>'+units+'</strong></div></div><h2>Ventas por mes</h2>'+table(['Mes','Ventas','Unidades','Importe'],monthly,['Total del ejercicio',money(total)])+'<h2>Medios de pago</h2>'+table(['Medio de pago','Importe'],[...payments].sort().map(([k,v])=>[k,money(v)]))+'</section><section>'+head('Ventas por producto')+'<p>Ordenadas por importe vendido. Las cortesías se muestran en unidades.</p>'+table(['Producto','Vendidas','Cortesías','Importe'],sorted.map(p=>[p.code+' · '+p.name,p.units,p.gifts,money(p.total)]),[units+' unidades vendidas',gifts+' cortesías',money(total-diff)])+(diff?'<p><b>Diferencia entre cabeceras y detalle: '+money(diff)+'. Revisar las operaciones históricas.</b></p>':'')+'<h2>Control de anulaciones</h2><p>'+voids+' operaciones anuladas · '+money(voidAmount)+' excluidos del total vendido.</p><div class="signature">'+(result.by?escape(result.by)+' · ':'')+'Responsable de revisión</div></section></html>';
+}
+
+(() => {
+ const el=id=>document.getElementById(id);
+ const dialog=el('annualDialog'),frame=el('annualPreview'),input=el('annualYear'),approval=el('annualApproval');
+ let report=null, version=0, saving=false;
+ const admin=()=>state.session.loggedIn && ['admin','superadmin'].includes(state.session.role);
+ const status=t=>{el('annualStatus').textContent=t};
+ const activeYear=()=>Number(getSalesHistoryDayKey({rawDate:new Date().toISOString()}).slice(0,4));
+ function reset(){
+   version++;report=null;approval.hidden=true;frame.srcdoc='';
+   for(const id of ['annualPrint','annualExcel','annualClose','annualBackup'])el(id).disabled=true;
+ }
+ function download(blob,name){const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+ function detail(){
+   const headers=['Jornada','Fecha y hora (Perú)','Turno','Operación','Boleta','Producto','Descripción','Cantidad','Precio unitario S/','Importe línea S/','Medio de pago','Responsable','Estado','Tipo'];
+   const rows=[headers];
+   for(const v of report.rows){
+     const items=v.items.length?v.items:[['','Sin detalle disponible',null,null,null,false]];
+     for(const [code,name,qty,price,sum,free] of items)rows.push([v.day,new Date(v.time).toLocaleString('es-PE',{timeZone:'America/Lima'}),v.shift,v.id,v.receipt,code,name,qty,price,sum,v.pay,v.who,v.void?'Anulada':'Vigente',free?'Cortesía':'Venta']);
+   }
+   const esc=v=>String(v??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+   const xml=rows.map(r=>'<Row>'+r.map(v=>'<Cell><Data ss:Type="'+(typeof v==='number'?'Number':'String')+'">'+esc(v)+'</Data></Cell>').join('')+'</Row>').join('');
+   download(new Blob(['<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Ventas"><Table>'+xml+'</Table></Worksheet></Workbook>'],{type:'application/xml'}),'Ventas_'+input.value+'_Excel.xml')
+ }
+ async function request(confirming=false){
+   if(!admin()||saving)return;
+   const year=Number(input.value);
+   if(!Number.isInteger(year)||year<2000||year>activeYear()){status('Selecciona un año válido.');return}
+   if(confirming&&(!report?.canClose||!el('annualKey').value))return;
+   const key=el('annualKey').value.trim();
+   if(!key){reset();status('Ingresa la clave privada y pulsa Ver reporte.');el('annualKey').focus();return}
+   const args={p_anio:year,p_clave:key};
+   if(confirming){args.p_revision=report.revision;args.p_responsable=state.session.responsable;saving=true;input.disabled=true;el('annualView').disabled=true}
+   else reset();
+   const ticket=++version;
+   try{
+     if(!supabaseClient)throw Error('Conecta el sistema a Supabase para consultar y archivar el reporte anual.');
+     status(confirming?'Archivando el reporte revisado…':'Consultando operaciones…');
+     const {data,error}=await supabaseClient.rpc('reporte_anual_grifo',args);
+     if(error)throw Error(error.code==='PGRST202'?'Ejecuta el SQL de instalación completa en Supabase para habilitar el reporte.':error.message);
+     if(ticket!==version||!dialog.open||!admin())return;
+     report=data;approval.hidden=true;
+     frame.srcdoc=annualReport(year,data);
+     for(const id of ['annualPrint','annualExcel','annualBackup'])el(id).disabled=false;
+     el('annualClose').disabled=!data.canClose;
+     status(data.archived?'Cierre archivado. Se muestra la copia confirmada.':data.canClose?'Revisa las cifras antes de confirmar. El cierre conserva las operaciones y el stock.':year===activeYear()?'Ejercicio en curso. Puedes imprimir el avance; el cierre se habilita al finalizar el año operativo.':'Para cerrar se requieren operaciones y todos los turnos del ejercicio cerrados.');
+   }catch(e){if(ticket===version){status(e.message);if(confirming){reset();status(e.message+' Vuelve a consultar la vista previa.')}}}
+   finally{saving=false;input.disabled=false;el('annualView').disabled=false}
+ }
+ let returnTo=null;
+ document.querySelectorAll('[data-open-annual]').forEach(b=>{
+   b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','annualDialog');
+   b.addEventListener('click',()=>{
+     if(!admin())return;
+     returnTo=b.closest('#appSidebar') && (window.matchMedia?window.matchMedia('(max-width:1050px)').matches:window.innerWidth<=1050)?el('appMenuToggle'):b;
+     window.appNavigation?.closeDrawer(false);
+     reset();el('annualKey').value='';input.max=input.value=activeYear();
+     dialog.showModal();status('Ingresa la clave privada y pulsa Ver reporte.');el('annualKey').focus();
+   });
+ });
+ el('annualExit').onclick=()=>{if(!saving)dialog.close()};dialog.addEventListener('cancel',e=>{if(saving)e.preventDefault()});dialog.addEventListener('close',()=>{reset();el('annualKey').value='';if(admin())returnTo?.focus()});
+ input.oninput=()=>{reset();status('Pulsa Ver reporte para consultar el año seleccionado.')};
+ el('annualKey').oninput=()=>{reset();status('Pulsa Ver reporte para consultar con esta clave.')};
+ el('annualView').onclick=()=>request();el('annualPrint').onclick=()=>{if(report&&admin()){frame.contentWindow.focus();frame.contentWindow.print()}};
+ el('annualExcel').onclick=()=>{if(report&&admin())detail()};
+ el('annualBackup').onclick=()=>{if(report&&admin())download(new Blob([JSON.stringify({ejercicio:Number(input.value),...report})],{type:'application/json'}),'Reporte_anual_'+input.value+'.json')};
+ el('annualClose').onclick=()=>{if(report?.canClose&&admin()){approval.hidden=false;approval.querySelector('button').focus()}};
+ el('annualCancel').onclick=()=>{approval.hidden=true};
+ approval.onsubmit=e=>{e.preventDefault();request(true)};
+ const previousRenderSession=renderSession;
+ renderSession=function(){const result=previousRenderSession();if(!admin()){reset();el('annualKey').value='';if(dialog.open)dialog.close()}return result};
+})();
+
+</script>
 </body>
 </html>
