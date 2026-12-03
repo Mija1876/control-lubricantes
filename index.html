@@ -205,7 +205,7 @@ body.ai-admin-view #kpiStrip{display:none}
       <button type="button" class="app-nav-button" data-nav-route="conteos" data-ai-pane="conteos"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 13l2 2 5-5M8 18h7"/></svg><span>Conteo y cuadre</span></button>
       <div class="app-nav-group"><button type="button" class="app-group-toggle" data-nav-group="cierres" aria-controls="appNav_cierres" aria-expanded="false"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l3 3v15H6V3ZM9 11h7M9 15h7M9 18h4M15 3v4h4"/></svg><span>Cierres</span><svg class="app-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="appNav_cierres" class="app-nav-submenu hidden"><button type="button" class="app-nav-button" data-open-annual>Cierre anual de ventas</button><button type="button" class="app-nav-button" data-nav-route="cierre"><span>Consultar e imprimir</span></button><button type="button" class="app-nav-button" data-nav-route="cierres" data-ai-pane="cierres"><span>Cierres guardados</span></button></div></div>
       <button type="button" class="app-nav-button" data-nav-route="reportes" data-ai-pane="reportes"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 16v-5m5 5V7m5 9v-8"/></svg><span>Reportes</span></button>
-      <button type="button" class="app-nav-button" data-nav-route="auditoria" data-ai-pane="auditoria"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6l8-3Zm-4 9 3 3 5-6"/></svg><span>Auditoría</span></button>
+      
       <button type="button" class="app-nav-button" data-nav-route="ajustes" data-ai-pane="ajustes"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6M10 15v6"/></svg><span>Configuración</span></button>
     </div>
     <div id="appOperatorNav" class="hidden"><p class="app-nav-section-label">Mi turno</p><button type="button" class="app-nav-button" data-nav-route="vender"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l3 12h11l2-8H6M9 21h.01M18 21h.01"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Vender</span></button><button type="button" class="app-nav-button" data-nav-action="reponer"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg><span>Reposición</span></button><button type="button" class="app-nav-button" data-nav-route="mi-cierre"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l3 3v15H6V3ZM9 11h7M9 15h7M9 18h4M15 3v4h4"/></svg><span>Cierre de mi turno</span></button></div>
@@ -475,9 +475,9 @@ body.ai-admin-view #kpiStrip{display:none}
   <form id="aiPeriod" class="ai-toolbar"><div><label for="aiFrom">Desde</label><input id="aiFrom" type="date" required></div><div><label for="aiTo">Hasta</label><input id="aiTo" type="date" required></div><button class="ai-btn ai-primary" type="submit">Consultar</button><div class="ai-quick"><button type="button" data-ai-range="hoy">Hoy</button><button type="button" data-ai-range="ayer">Ayer</button><button type="button" data-ai-range="semana">7 días</button><button type="button" data-ai-range="todo">Todo</button></div><span id="aiPeriodLabel"></span></form>
   <section id="aiPane_resumen" class="ai-pane"><div id="aiKpis" class="ai-kpis"></div><div class="ai-grid"><article class="ai-card"><div class="ai-card-title"><h3>Ventas por jornada</h3><span>Últimas 14 jornadas con ventas</span></div><div id="aiChart" class="ai-chart"></div></article><article class="ai-card"><div class="ai-card-title"><h3>Medios de pago</h3><span>Importes netos del período</span></div><div id="aiPayments"></div></article></div><div class="ai-grid"><article class="ai-card"><h3>Atención y pendientes</h3><div id="aiAlerts"></div></article><article class="ai-card"><h3>Últimos movimientos del período</h3><div id="aiRecent"></div></article></div></section>
   <section id="aiPane_movimientos" class="ai-pane hidden"><div class="ai-card"><div class="ai-toolbar"><div class="ai-grow"><label for="aiMoveProduct">Producto</label><select id="aiMoveProduct"></select></div><div><label for="aiMoveType">Movimiento</label><select id="aiMoveType"><option value="">Todos</option><option>VENTA</option><option>CORTESIA</option><option>ENTRADA</option><option>AJUSTE_CONTEO</option><option>CORRECCION_ENTRADA</option><option>ANULACION_VENTA</option><option>ANULACION_CORTESIA</option><option>ANULACION_ENTRADA</option><option>AJUSTE_DIRECTO</option></select></div><div><label for="aiMoveShift">Turno</label><select id="aiMoveShift"><option value="">Todos</option><option value="1">Mañana</option><option value="2">Tarde</option><option value="3">Noche</option></select></div><div><label for="aiMoveSearch">Responsable o comprobante</label><input id="aiMoveSearch" placeholder="Buscar…"></div><button id="aiExportMoves" type="button" class="ai-btn">Exportar CSV</button></div><p class="ai-help">Stock antes/después corresponde al momento de registro. Los movimientos previos a esta actualización tienen saldos reconstruidos, no un conteo físico certificado.</p><div id="aiMovesTable"></div><div id="aiMovesPager" class="ai-pager"></div></div></section>
-  <section id="aiPane_conteos" class="ai-pane hidden"><form id="aiCountForm" class="ai-card"><h3>Comparar inventario físico</h3><p class="ai-help">Ingresa solo los productos que contaste. Guardar crea un conteo pendiente; el superadministrador puede autorizar su aplicación. Si el stock cambia, se debe contar nuevamente.</p><div id="aiCountTable"></div><div class="ai-toolbar"><div class="ai-grow"><label for="aiCountReason">Motivo o referencia del conteo</label><input id="aiCountReason" required minlength="5" placeholder="Ej.: conteo al recibir el almacén"></div><button type="submit" class="ai-btn ai-primary">Guardar conteo pendiente</button></div></form><article class="ai-card"><h3>Conteos registrados</h3><div id="aiCountsHistory"></div></article></section>
+  <section id="aiPane_conteos" class="ai-pane hidden"><form id="aiCountForm" class="ai-card"><h3>Comparar inventario físico</h3><p class="ai-help">Ingresa solo los productos que contaste. Guardar crea un conteo pendiente para revisión y autorización. Si el stock cambia, se debe contar nuevamente.</p><div id="aiCountTable"></div><div class="ai-toolbar"><div class="ai-grow"><label for="aiCountReason">Motivo o referencia del conteo</label><input id="aiCountReason" required minlength="5" placeholder="Ej.: conteo al recibir el almacén"></div><button type="submit" class="ai-btn ai-primary">Guardar conteo pendiente</button></div></form><article class="ai-card"><h3>Conteos registrados</h3><div id="aiCountsHistory"></div></article></section>
   <section id="aiPane_cierres" class="ai-pane hidden"><article class="ai-card"><div class="ai-card-title"><div><h3>Archivo de cierres</h3><p class="ai-help">Cada cierre se conserva como fue confirmado. Las operaciones posteriores quedan en movimientos y auditoría.</p></div><button type="button" id="aiGoClosing" class="ai-btn ai-primary">Consultar fecha y turno</button></div><div id="aiClosingsTable"></div></article></section>
-  <section id="aiPane_auditoria" class="ai-pane hidden"><article class="ai-card"><div class="ai-toolbar"><div class="ai-grow"><label for="aiAuditSearch">Responsable, acción o motivo</label><input id="aiAuditSearch" placeholder="Buscar en auditoría…"></div><div><label for="aiAuditTable">Registro</label><select id="aiAuditTable"><option value="">Todos</option><option value="productos">Productos</option><option value="ventas">Ventas</option><option value="entradas_stock">Reposiciones</option><option value="turnos">Turnos</option><option value="conteos_inventario">Conteos</option></select></div></div><div id="aiAuditEvents"></div><div id="aiAuditPager" class="ai-pager"></div></article></section>
+  
   <section id="aiPane_reportes" class="ai-pane hidden"><button type="button" class="ai-btn" data-open-annual>Ver cierre anual</button></section><section id="aiPane_ajustes" class="ai-pane hidden"><div class="ai-warning">Los cambios de inventario se realizan desde reposiciones o conteos con motivo; la configuración de perfil está debajo.</div></section>
  </div>
 </div>
@@ -771,11 +771,11 @@ body.ai-admin-view #kpiStrip{display:none}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="adminNewPass" class="block text-xs font-semibold text-slate-700 mb-1">Nueva contraseña</label>
-              <input id="adminNewPass" type="password" minlength="4" required placeholder="Mínimo 4 caracteres" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <input id="adminNewPass" type="password" minlength="6" required placeholder="Mínimo 6 caracteres" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
             <div>
               <label for="adminConfirmPass" class="block text-xs font-semibold text-slate-700 mb-1">Confirmar nueva</label>
-              <input id="adminConfirmPass" type="password" minlength="4" required placeholder="Repite la nueva clave" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <input id="adminConfirmPass" type="password" minlength="6" required placeholder="Repite la nueva clave" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
             </div>
           </div>
           <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold transition">
@@ -791,11 +791,11 @@ body.ai-admin-view #kpiStrip{display:none}
           <h2 class="text-base font-bold">Control de Contraseña de Administradores</h2>
         </div>
         <div class="rounded-lg bg-slate-800 border border-slate-700 px-3.5 py-2.5 flex items-center justify-between text-xs">
-          <span class="text-slate-300">Contraseña actual de Admin:</span>
+          <span class="text-slate-300">Contraseña del administrador:</span>
           <strong id="superAdminViewPass" class="font-mono text-sm text-amber-300"></strong>
         </div>
-        <button id="btnResetNormalAdminPass" type="button" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">
-          Restablecer clave de Admin a admin123
+        <label for="superNewAdminPass" class="block text-xs">Nueva contraseña del administrador</label><input id="superNewAdminPass" type="password" minlength="6" autocomplete="new-password" class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-600" /><button id="btnResetNormalAdminPass" type="button" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold transition">
+          Actualizar clave del administrador
         </button>
         <div class="pt-2 border-t border-slate-700 flex flex-wrap items-center gap-2">
           <select id="selectUnlockShift" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-white text-xs focus:outline-none">
@@ -1183,19 +1183,10 @@ body.ai-admin-view #kpiStrip{display:none}
     const SB_CONFIG_KEY = 'tienda_supabase_cfg_v3';
     const DEFAULT_SB_URL = 'https://lpivjskjemfxfxanfwul.supabase.co';
     const DEFAULT_SB_KEY = 'sb_publishable__CO5RkgQsqYE-_OWm5_pLg_4pBhW8en';
-    const SUPER_ADMIN_USER = 'ADMIN';
-    const SUPER_ADMIN_PASS = '135760';
     const STANDARD_ADMIN_USER = 'LUIS';
-    const ADMIN_PASS_DEFAULT = 'admin123';
     const ADMIN_PASS_KEY = 'tienda_admin_pass_v1';
 
-    function getAdminPass() {
-      try {
-        return localStorage.getItem(ADMIN_PASS_KEY) || ADMIN_PASS_DEFAULT;
-      } catch (e) {
-        return ADMIN_PASS_DEFAULT;
-      }
-    }
+    function getAdminPass(){return 'Gestionada en Supabase'}
     const PROMO_THRESHOLD = 200;
 
     const DEFAULT_PRODUCTS = [
@@ -1328,22 +1319,7 @@ body.ai-admin-view #kpiStrip{display:none}
       state = cloneDefaults();
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          session: state.session,
-          products: state.products,
-          cart: state.cart,
-          selectedFreeOfferId: state.selectedFreeOfferId,
-          entradas: state.entradas,
-          ventas: state.ventas,
-          auditoria: state.auditoria,
-          closedShiftsByDay: state.closedShiftsByDay,
-          shiftSaleIds: state.shiftSaleIds,
-          shiftCountersByShift: state.shiftCountersByShift
-        }));
-      } catch (e) {}
-    }
+    function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({products:state.products,closedShiftsByDay:state.closedShiftsByDay,shiftCountersByShift:state.shiftCountersByShift,session:{loggedIn:false,role:'usuario',responsable:'',turno:'',turnoId:null},ventas:[],entradas:[],auditoria:[],cart:[],shiftSaleIds:[]}))}catch{}}
 
     function updateDbStatusBadge() {
       const badge = document.getElementById('dbStatusBadge');
@@ -2702,77 +2678,10 @@ body.ai-admin-view #kpiStrip{display:none}
       renderShiftButtons();
     });
 
-    document.getElementById('formLogin').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const resp = document.getElementById('loginResponsable').value.trim().toUpperCase();
-      if (!resp) {
-        showToast('Ingresa el nombre del responsable');
-        return;
-      }
-
-      if (loginRoleMode === 'admin') {
-        const pass = document.getElementById('loginAdminPass').value.trim();
-        const isSuper = (resp === SUPER_ADMIN_USER && pass === SUPER_ADMIN_PASS);
-        const isLuisAdmin = (resp === STANDARD_ADMIN_USER && pass === getAdminPass());
-        if (!isSuper && !isLuisAdmin) {
-          document.getElementById('loginAdminError').classList.remove('hidden');
-          return;
-        }
-        document.getElementById('loginAdminError').classList.add('hidden');
-        state.session = {
-          loggedIn: true,
-          role: isSuper ? 'superadmin' : 'admin',
-          responsable: resp,
-          turno: 'Administrador',
-          turnoId: null
-        };
-        resetVentasFilters(true);
-        invalidateHistoricalClosing(true);
-        document.getElementById('loginAdminPass').value = '';
-        saveState();
-        renderAll();
-        showToast(`Sesión iniciada: ${resp}`);
-        return;
-      }
-
-      const closedToday = getClosedShiftsToday();
-      if (!selectedLoginShift || closedToday.includes(selectedLoginShift)) {
-        showToast('Este turno ya fue cerrado hoy. Selecciona el siguiente turno disponible.');
-        return;
-      }
-      const numTurno = selectedLoginShift.includes('1') ? 1 : selectedLoginShift.includes('2') ? 2 : 3;
-      let turnoId = null;
-      let fechaInicio = new Date().toISOString();
-
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient
-            .from('turnos')
-            .insert({ numero_turno: numTurno, nombre_turno: selectedLoginShift, responsable: resp, estado: 'abierto' })
-            .select('id, fecha_inicio')
-            .single();
-          if (error) throw error;
-          turnoId = data.id;
-          if (getSalesHistoryDayKey({ rawDate: data.fecha_inicio })) fechaInicio = data.fecha_inicio;
-        } catch (err) {
-          showToast('No se pudo abrir turno en Supabase: ' + err.message);
-        }
-      }
-
-      state.session = {
-        loggedIn: true, role: 'usuario', responsable: resp, turno: selectedLoginShift, turnoId,
-        fechaInicio, fechaJornada: getSalesHistoryDayKey({ rawDate: fechaInicio })
-      };
-      getActiveShiftCounters(selectedLoginShift);
-      document.getElementById('entradaResponsable').value = resp;
-      saveState();
-      renderAll();
-      showToast(`Sesión iniciada: ${resp} (${selectedLoginShift})`);
-    });
+    document.getElementById('formLogin').addEventListener('submit',loginInventario);
 
     document.getElementById('btnSwitchShift').addEventListener('click', () => {
-      state.session.loggedIn = false;
-      state.session.responsable = '';
+      clearInventarioSession(true);
       document.getElementById('loginResponsable').value = '';
       resetVentasFilters(true);
       invalidateHistoricalClosing(true);
@@ -3483,26 +3392,7 @@ body.ai-admin-view #kpiStrip{display:none}
       showToast(`Entrada corregida (${oldQty} → ${newQty})`);
     });
 
-    document.getElementById('formChangeAdminPass').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const cur = document.getElementById('adminCurrentPass').value.trim();
-      const nw = document.getElementById('adminNewPass').value.trim();
-      const cf = document.getElementById('adminConfirmPass').value.trim();
-
-      if (cur !== getAdminPass()) {
-        showToast('La contraseña actual no coincide');
-        return;
-      }
-      if (nw.length < 4 || nw !== cf) {
-        showToast('La nueva contraseña debe coincidir y tener al menos 4 caracteres');
-        return;
-      }
-      try {
-        localStorage.setItem(ADMIN_PASS_KEY, nw);
-      } catch (err) {}
-      e.target.reset();
-      showToast('Contraseña actualizada correctamente');
-    });
+    document.getElementById('formChangeAdminPass').addEventListener('submit',cambiarClaveInventario);
 
     document.getElementById('searchAdminStock').addEventListener('input', renderAdminStockTable);
 
@@ -3589,33 +3479,9 @@ body.ai-admin-view #kpiStrip{display:none}
       }
     });
 
-    document.getElementById('btnUnlockShiftsToday').addEventListener('click', async () => {
-      const targetShift = document.getElementById('selectUnlockShift').value;
-      const dayKey = getOperationalDayKey();
-      if (state.closedShiftsByDay && Array.isArray(state.closedShiftsByDay[dayKey])) {
-        state.closedShiftsByDay[dayKey] = state.closedShiftsByDay[dayKey].filter(sh => sh !== targetShift);
-      }
-      if (supabaseClient) {
-        try {
-          const dayStart = getOperationalDayStartISO();
-          await supabaseClient
-            .from('turnos')
-            .update({ estado: 'abierto', fecha_cierre: null })
-            .eq('estado', 'cerrado')
-            .eq('nombre_turno', targetShift)
-            .gte('fecha_inicio', dayStart);
-        } catch (err) {}
-      }
-      saveState();
-      renderShiftButtons();
-      showToast(`${targetShift} reabierto correctamente`);
-    });
+    document.getElementById('btnUnlockShiftsToday').addEventListener('click',async()=>{try{await inventarioRpc('reabrir_turno',{p_turno:closingShiftNumber(document.getElementById('selectUnlockShift').value)});await syncFromSupabase();showToast('Turno reabierto')}catch(error){showToast(error.message)}});
 
-    document.getElementById('btnResetNormalAdminPass').addEventListener('click', () => {
-      try { localStorage.removeItem(ADMIN_PASS_KEY); } catch (err) {}
-      renderSession();
-      showToast('Contraseña restablecida a admin123');
-    });
+    document.getElementById('btnResetNormalAdminPass').addEventListener('click',resetClaveInventario);
 
     const selectedSaleIdsForBoleta = new Set();
     const modalEditBoleta = document.getElementById('modalEditBoleta');
@@ -3846,490 +3712,49 @@ body.ai-admin-view #kpiStrip{display:none}
 
     let lastMonthlyReportData = null;
 
-    async function generateMonthlyReport() {
-      const monthVal = document.getElementById('adminReportMonth').value;
-      if (!monthVal) return;
-      const [yearStr, monthStr] = monthVal.split('-');
-      const year = parseInt(yearStr, 10);
-      const month = parseInt(monthStr, 10);
-      const monthNames = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-      const periodLabel = `${monthNames[month - 1]} ${year}`;
-      document.getElementById('monthlyReportTitle').textContent = `Reporte Mensual — ${periodLabel}`;
-      const tsEl = document.getElementById('monthlyReportTimestamp');
-      if (tsEl) tsEl.textContent = `Generado: ${new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' })}`;
-
-      let salesForMonth = [];
-      let entriesForMonth = [];
-
-      if (supabaseClient) {
-        try {
-          const startISO = new Date(year, month - 1, 1, 0, 0, 0).toISOString();
-          const endISO = new Date(year, month, 1, 0, 0, 0).toISOString();
-          const [vRes, eRes] = await Promise.all([
-            supabaseClient
-              .from('ventas')
-              .select('id, responsable, cliente, total, created_at, turnos(nombre_turno), regalo:productos!ventas_regalo_producto_id_fkey(cd, nombre), venta_detalle(producto_id, cantidad, precio_unitario, subtotal_linea, productos(cd, nombre))')
-          .is('anulado_en', null)
-              .gte('created_at', startISO)
-              .lt('created_at', endISO)
-              .order('id', { ascending: true }),
-            supabaseClient
-              .from('entradas_stock')
-              .select('id, producto_id, cantidad, responsable, created_at, productos(cd, nombre)')
-          .is('anulado_en', null)
-              .gte('created_at', startISO)
-              .lt('created_at', endISO)
-              .order('id', { ascending: true })
-          ]);
-          if (vRes.error) throw vRes.error;
-
-          salesForMonth = (vRes.data || []).map(v => ({
-            id: v.id,
-            rawDate: v.created_at,
-            fecha: new Date(v.created_at).toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' }),
-            dayKey: new Date(v.created_at).toLocaleDateString('es-PE', { year: 'numeric', month: '2-digit', day: '2-digit' }),
-            responsable: v.responsable || 'SIN NOMBRE',
-            cliente: v.cliente || '',
-            boleta: (v.cliente && v.cliente.includes('Boleta:')) ? v.cliente.split('Boleta:').pop().trim().toUpperCase() : '',
-            total: Number(v.total || 0),
-            turno: v.turnos ? v.turnos.nombre_turno : 'Sin turno',
-            regalo: v.regalo ? `${v.regalo.cd} - ${v.regalo.nombre}` : null,
-            items: (v.venta_detalle || []).map(d => ({
-              cd: d.productos ? d.productos.cd : '',
-              nombre: d.productos ? d.productos.nombre : '',
-              cantidad: Number(d.cantidad || 0),
-              precio: Number(d.precio_unitario || 0),
-              subtotal: Number(d.subtotal_linea !== null && d.subtotal_linea !== undefined ? d.subtotal_linea : (Number(d.precio_unitario || 0) * Number(d.cantidad || 0)))
-            }))
-          }));
-
-          entriesForMonth = (eRes.data || []).map(e => ({
-            id: e.id,
-            productoId: Number(e.producto_id),
-            cd: e.productos ? e.productos.cd : '',
-            cantidad: Number(e.cantidad || 0)
-          }));
-        } catch (err) {
-          showToast('Error al cargar reporte mensual de Supabase: ' + err.message);
-          return;
-        }
-      } else {
-        salesForMonth = state.ventas.filter(v => {
-          if (!v.rawDate) return true;
-          const d = new Date(v.rawDate);
-          return d.getFullYear() === year && (d.getMonth() + 1) === month;
-        }).map(v => ({
-          ...v,
-          dayKey: v.rawDate ? new Date(v.rawDate).toLocaleDateString('es-PE', { year: 'numeric', month: '2-digit', day: '2-digit' }) : (v.fecha || '').split(',')[0]
-        }));
-        entriesForMonth = state.entradas;
-      }
-
-      // Inicializar mapa con los 35 productos del catálogo
-      const byProd = {};
-      state.products.forEach(p => {
-        byProd[p.cd] = {
-          id: p.id,
-          cd: p.cd,
-          nombre: p.nombre,
-          categoria: p.categoria,
-          precio: Number(p.precio || 0),
-          stockActual: Number(p.stock || 0),
-          entradas: 0,
-          units: 0,
-          offers: 0,
-          soles: 0
-        };
-      });
-
-      let totalEnteredUnits = 0;
-      entriesForMonth.forEach(e => {
-        const prod = state.products.find(p => p.id === Number(e.productoId) || p.cd === e.cd);
-        const cd = prod ? prod.cd : e.cd;
-        const qty = Number(e.cantidad || 0);
-        totalEnteredUnits += qty;
-        if (cd && byProd[cd]) {
-          byProd[cd].entradas += qty;
-        }
-      });
-
-      let totalSoles = 0, lubSoles = 0, offerCatSoles = 0;
-      let totalUnits = 0, totalOffers = 0, totalOffersValorized = 0;
-      let opsWithBoleta = 0, opsWithoutBoleta = 0, paidOperationsCount = 0;
-      const distinctBoletasSet = new Set();
-
-      const shiftStats = {
-        'Turno Mañana (1)': { ops: 0, units: 0, offers: 0, soles: 0 },
-        'Turno Tarde (2)': { ops: 0, units: 0, offers: 0, soles: 0 },
-        'Turno Noche (3)': { ops: 0, units: 0, offers: 0, soles: 0 }
-      };
-      const respStats = {};
-      const dailyStats = {};
-
-      salesForMonth.forEach(v => {
-        const amt = Number(v.total || 0);
-        totalSoles += amt;
-        if (amt > 0) paidOperationsCount++;
-
-        const cleanBol = (v.boleta || '').trim().toUpperCase();
-        if (cleanBol) {
-          opsWithBoleta++;
-          distinctBoletasSet.add(cleanBol);
-        } else {
-          opsWithoutBoleta++;
-        }
-
-        const shName = shiftStats[v.turno] ? v.turno : 'Turno Mañana (1)';
-        shiftStats[shName].ops += 1;
-        shiftStats[shName].soles += amt;
-
-        const rName = (v.responsable || 'SIN NOMBRE').trim().toUpperCase();
-        if (!respStats[rName]) respStats[rName] = { responsable: rName, ops: 0, units: 0, offers: 0, soles: 0 };
-        respStats[rName].ops += 1;
-        respStats[rName].soles += amt;
-
-        const dKey = v.dayKey || 'Sin fecha';
-        if (!dailyStats[dKey]) {
-          dailyStats[dKey] = { fecha: dKey, ops: 0, s1: 0, s2: 0, s3: 0, units: 0, offers: 0, total: 0 };
-        }
-        dailyStats[dKey].ops += 1;
-        dailyStats[dKey].total += amt;
-        if (shName === 'Turno Mañana (1)') dailyStats[dKey].s1 += amt;
-        else if (shName === 'Turno Tarde (2)') dailyStats[dKey].s2 += amt;
-        else dailyStats[dKey].s3 += amt;
-
-        // Ofertas gratis en la operación
-        const freeItems = parseFreeOfferItemsFromSale(v);
-        freeItems.forEach(f => {
-          const cd = f.cd.toUpperCase();
-          const q = Number(f.cantidad || 1);
-          totalOffers += q;
-          shiftStats[shName].offers += q;
-          respStats[rName].offers += q;
-          dailyStats[dKey].offers += q;
-
-          const pObj = state.products.find(p => p.cd === cd);
-          const refPrice = pObj ? Number(pObj.precio || 1) : 1;
-          totalOffersValorized += (q * refPrice);
-
-          if (!byProd[cd]) {
-            byProd[cd] = { id: 999, cd, nombre: pObj ? pObj.nombre : cd, categoria: 'Ofertas', precio: refPrice, stockActual: pObj ? pObj.stock : 0, entradas: 0, units: 0, offers: 0, soles: 0 };
-          }
-          byProd[cd].offers += q;
+    async function generateMonthlyReport(){
+      const $=id=>document.getElementById(id),month=$('adminReportMonth').value;if(!month||!inventarioToken())return;
+      try{
+        const response=await inventarioRpc('reporte_mensual',{p_mes:month}),summary=response.summary;
+        const moves=(window.adminApp.getData()?.reporting||[]).filter(m=>m.fecha_jornada.startsWith(month));
+        const names=['','Turno Mañana (1)','Turno Tarde (2)','Turno Noche (3)'];
+        const title=new Date(month+'-15T12:00:00-05:00').toLocaleDateString('es-PE',{month:'long',year:'numeric'});
+        $('monthlyReportTitle').textContent='Reporte mensual - '+title;$('monthlyReportTimestamp').textContent='Generado: '+new Date().toLocaleString('es-PE');
+        const byProd=state.products.map(p=>{
+          const values=summary.products.find(r=>r.codigo===p.cd),own=moves.filter(m=>Number(m.producto_id)===Number(p.id));
+          return {...p,stockActual:p.stock,units:Number(values?.units||0),offers:Number(values?.gifts||0),soles:Number(values?.total||0),salePrices:(values?.precios||[]).map(Number),entradas:own.filter(m=>m.tipo==='ENTRADA').reduce((s,m)=>s+Number(m.cantidad),0)};
         });
-
-        // Ítems vendidos pagados
-        (v.items || []).forEach(it => {
-          const q = Number(it.cantidad || 0);
-          const lineTotal = it.subtotal !== undefined ? Number(it.subtotal) : (Number(it.precio || 0) * q);
-          totalUnits += q;
-          shiftStats[shName].units += q;
-          respStats[rName].units += q;
-          dailyStats[dKey].units += q;
-
-          const cd = (it.cd || '').toUpperCase();
-          const pObj = state.products.find(p => p.cd === cd);
-          const isOfferCat = /^O\d+$/i.test(cd) || (pObj && pObj.categoria === 'Ofertas');
-          if (isOfferCat) offerCatSoles += lineTotal;
-          else lubSoles += lineTotal;
-
-          if (cd) {
-            if (!byProd[cd]) {
-              byProd[cd] = { id: 999, cd, nombre: it.nombre || cd, categoria: isOfferCat ? 'Ofertas' : 'Lubricantes y Aditivos', precio: Number(it.precio || 0), stockActual: pObj ? pObj.stock : 0, entradas: 0, units: 0, offers: 0, soles: 0 };
-            }
-            byProd[cd].units += q;
-            byProd[cd].soles += lineTotal;
-            if (!byProd[cd].salePrices) byProd[cd].salePrices = [];
-            const recordedPrice = Number(it.precio);
-            if (Number.isFinite(recordedPrice) && !byProd[cd].salePrices.includes(recordedPrice)) byProd[cd].salePrices.push(recordedPrice);
-          }
-        });
-      });
-
-      // Actualizar 6 KPI Cards Ejecutivos
-      document.getElementById('monthlyReportCount').textContent = `${salesForMonth.length} operación(es)`;
-      document.getElementById('mrTotalSoles').textContent = formatMoney(totalSoles);
-      document.getElementById('mrSubBreakdown').textContent = `Lubricantes: ${formatMoney(lubSoles)} | Ofertas/Otros: ${formatMoney(offerCatSoles)}`;
-
-      document.getElementById('mrTotalUnits').textContent = `${totalUnits} vendidas`;
-      document.getElementById('mrUnitsEntered').textContent = `Ingresos / Reposición del mes: +${totalEnteredUnits} und.`;
-
-      document.getElementById('mrTotalOffers').textContent = `${totalOffers} und.`;
-      document.getElementById('mrOffersValorized').textContent = `Valor referencial bonificado: ${formatMoney(totalOffersValorized)}`;
-
-      document.getElementById('mrBoletasStatus').textContent = `${opsWithBoleta} con boleta / ${opsWithoutBoleta} sin boleta`;
-      document.getElementById('mrDistinctBoletas').textContent = `${distinctBoletasSet.size} comprobantes únicos registrados`;
-
-      const avgTicket = paidOperationsCount > 0 ? (totalSoles / paidOperationsCount) : 0;
-      document.getElementById('mrAvgTicket').textContent = `Ticket Prom.: ${formatMoney(avgTicket)}`;
-
-      const dailyList = Object.values(dailyStats);
-      const bestDayObj = dailyList.length > 0 ? [...dailyList].sort((a, b) => b.total - a.total)[0] : null;
-      document.getElementById('mrBestDay').textContent = bestDayObj && bestDayObj.total > 0
-        ? `Mejor día: ${bestDayObj.fecha} (${formatMoney(bestDayObj.total)})`
-        : 'Mejor día: Sin ventas aún';
-
-      const allProdArr = Object.values(byProd);
-      const topBySoles = [...allProdArr].sort((a, b) => b.soles - a.soles)[0];
-      const topByUnits = [...allProdArr].sort((a, b) => b.units - a.units)[0];
-      document.getElementById('mrTopProdSoles').textContent = (topBySoles && topBySoles.soles > 0)
-        ? `Ingresos: [${topBySoles.cd}] ${topBySoles.nombre} (${formatMoney(topBySoles.soles)})`
-        : 'Por ingresos: Sin ventas';
-      document.getElementById('mrTopProdUnits').textContent = (topByUnits && topByUnits.units > 0)
-        ? `Volumen: [${topByUnits.cd}] ${topByUnits.nombre} (${topByUnits.units} und.)`
-        : 'Por volumen: Sin ventas';
-
-      const mSoles = shiftStats['Turno Mañana (1)'].soles;
-      const tSoles = shiftStats['Turno Tarde (2)'].soles;
-      const nSoles = shiftStats['Turno Noche (3)'].soles;
-      document.getElementById('mrByShift').textContent = `M: ${formatMoney(mSoles)} | T: ${formatMoney(tSoles)} | N: ${formatMoney(nSoles)}`;
-
-      // Tabla 1A: Rendimiento por Turno
-      const shiftOrder = ['Turno Mañana (1)', 'Turno Tarde (2)', 'Turno Noche (3)'];
-      document.getElementById('mrShiftTableBody').innerHTML = shiftOrder.map(sh => {
-        const st = shiftStats[sh];
-        const pct = totalSoles > 0 ? ((st.soles / totalSoles) * 100).toFixed(1) + '%' : '0.0%';
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2 px-3 font-semibold text-slate-900">${sh}</td>
-            <td class="py-2 px-2.5 text-center font-medium">${st.ops}</td>
-            <td class="py-2 px-2.5 text-center font-semibold text-indigo-700">${st.units}</td>
-            <td class="py-2 px-2.5 text-center font-semibold text-amber-700">${st.offers}</td>
-            <td class="py-2 px-3 text-right font-bold text-slate-900">${formatMoney(st.soles)}</td>
-            <td class="py-2 px-2.5 text-right text-slate-500 font-semibold">${pct}</td>
-          </tr>
-        `;
-      }).join('') + `
-        <tr class="bg-slate-100 font-extrabold border-t border-slate-300">
-          <td class="py-2 px-3">TOTAL TURNOS</td>
-          <td class="py-2 px-2.5 text-center">${salesForMonth.length}</td>
-          <td class="py-2 px-2.5 text-center text-indigo-700">${totalUnits}</td>
-          <td class="py-2 px-2.5 text-center text-amber-800">${totalOffers}</td>
-          <td class="py-2 px-3 text-right text-indigo-700">${formatMoney(totalSoles)}</td>
-          <td class="py-2 px-2.5 text-right">100%</td>
-        </tr>
-      `;
-
-      // Tabla 1B: Rendimiento por Responsable
-      const respRows = Object.values(respStats).sort((a, b) => b.soles - a.soles);
-      const respTbody = document.getElementById('mrRespTableBody');
-      if (respRows.length === 0) {
-        respTbody.innerHTML = '<tr><td colspan="6" class="py-5 text-center text-slate-400">Sin registros en este mes.</td></tr>';
-      } else {
-        respTbody.innerHTML = respRows.map(r => {
-          const pct = totalSoles > 0 ? ((r.soles / totalSoles) * 100).toFixed(1) + '%' : '0.0%';
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2 px-3 font-bold text-indigo-700">${r.responsable}</td>
-              <td class="py-2 px-2.5 text-center">${r.ops}</td>
-              <td class="py-2 px-2.5 text-center font-semibold">${r.units}</td>
-              <td class="py-2 px-2.5 text-center font-semibold text-amber-700">${r.offers}</td>
-              <td class="py-2 px-3 text-right font-bold text-slate-900">${formatMoney(r.soles)}</td>
-              <td class="py-2 px-2.5 text-right text-slate-500 font-semibold">${pct}</td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      // Tabla 2: Detalle de los 35 Productos (con filtro Todo vs Con movimiento)
-      const filterMode = document.getElementById('mrProductFilter')?.value || 'all';
-      const filteredProds = allProdArr.filter(r => {
-        if (filterMode === 'active') return (r.entradas > 0 || r.units > 0 || r.offers > 0 || r.soles > 0);
-        return true;
-      });
-
-      const lubRows = filteredProds.filter(r => !/^O\d+$/i.test(r.cd) && r.categoria !== 'Ofertas');
-      const offRows = filteredProds.filter(r => /^O\d+$/i.test(r.cd) || r.categoria === 'Ofertas');
-
-      const buildProdRowHtml = (r) => {
-        const pct = totalSoles > 0 ? ((r.soles / totalSoles) * 100).toFixed(1) + '%' : '0.0%';
-        const hasActivity = r.units > 0 || r.offers > 0 || r.entradas > 0;
-        return `
-          <tr class="hover:bg-slate-50 ${hasActivity ? '' : 'text-slate-400'}">
-            <td class="py-1.5 px-2.5 font-mono text-xs font-bold text-slate-700">${r.cd}</td>
-            <td class="py-1.5 px-3 font-medium text-slate-900">${r.nombre}</td>
-            <td class="py-1.5 px-2.5 text-[11px] text-slate-500">${r.categoria}</td>
-            <td class="py-1.5 px-2.5 text-right">${recordedPriceLabel(r)}</td>
-            <td class="py-1.5 px-2.5 text-center font-semibold ${r.entradas > 0 ? 'text-emerald-700' : ''}">${r.entradas > 0 ? '+' + r.entradas : '0'}</td>
-            <td class="py-1.5 px-2.5 text-center font-bold ${r.units > 0 ? 'text-indigo-700 bg-indigo-50/60' : ''}">${r.units}</td>
-            <td class="py-1.5 px-2.5 text-center font-bold ${r.offers > 0 ? 'text-amber-800 bg-amber-50' : ''}">${r.offers}</td>
-            <td class="py-1.5 px-2.5 text-center font-semibold ${r.stockActual === 0 ? 'text-rose-600' : 'text-slate-700'}">${r.stockActual}</td>
-            <td class="py-1.5 px-3 text-right font-bold text-slate-900">${formatMoney(r.soles)}</td>
-            <td class="py-1.5 px-2.5 text-right text-[11px] font-semibold text-slate-500">${pct}</td>
-          </tr>
-        `;
-      };
-
-      const lubEnt = lubRows.reduce((a, b) => a + b.entradas, 0);
-      const lubUni = lubRows.reduce((a, b) => a + b.units, 0);
-      const lubSol = lubRows.reduce((a, b) => a + b.soles, 0);
-
-      const offEnt = offRows.reduce((a, b) => a + b.entradas, 0);
-      const offUni = offRows.reduce((a, b) => a + b.units, 0);
-      const offOf = offRows.reduce((a, b) => a + b.offers, 0);
-      const offSol = offRows.reduce((a, b) => a + b.soles, 0);
-
-      const prodTbody = document.getElementById('monthlyReportTableBody');
-      if (filteredProds.length === 0) {
-        prodTbody.innerHTML = '<tr><td colspan="10" class="py-6 text-center text-slate-400">No hay productos con movimiento en este mes.</td></tr>';
-      } else {
-        prodTbody.innerHTML =
-          (lubRows.length > 0 ? `
-            <tr class="bg-slate-200/70 text-[11px] font-extrabold uppercase text-slate-800">
-              <td colspan="10" class="py-1.5 px-3">Sección A: Lubricantes y Aditivos (A1 – A27)</td>
-            </tr>
-            ${lubRows.map(buildProdRowHtml).join('')}
-            <tr class="bg-slate-100 font-bold border-t border-slate-300 text-slate-800">
-              <td colspan="4" class="py-1.5 px-3 text-right">SUBTOTAL LUBRICANTES</td>
-              <td class="py-1.5 px-2.5 text-center text-emerald-700">+${lubEnt}</td>
-              <td class="py-1.5 px-2.5 text-center text-indigo-700">${lubUni}</td>
-              <td class="py-1.5 px-2.5 text-center">0</td>
-              <td class="py-1.5 px-2.5 text-center">—</td>
-              <td class="py-1.5 px-3 text-right">${formatMoney(lubSol)}</td>
-              <td class="py-1.5 px-2.5 text-right">${totalSoles > 0 ? ((lubSol / totalSoles) * 100).toFixed(1) + '%' : '0.0%'}</td>
-            </tr>
-          ` : '') +
-          (offRows.length > 0 ? `
-            <tr class="bg-amber-100/80 text-[11px] font-extrabold uppercase text-amber-950">
-              <td colspan="10" class="py-1.5 px-3">Sección B: Aguas, Gaseosas, Ofertas y Otros (O1 – O8)</td>
-            </tr>
-            ${offRows.map(buildProdRowHtml).join('')}
-            <tr class="bg-amber-50/90 font-bold border-t border-amber-200 text-amber-950">
-              <td colspan="4" class="py-1.5 px-3 text-right">SUBTOTAL OFERTAS Y BEBIDAS</td>
-              <td class="py-1.5 px-2.5 text-center text-emerald-700">+${offEnt}</td>
-              <td class="py-1.5 px-2.5 text-center text-indigo-700">${offUni}</td>
-              <td class="py-1.5 px-2.5 text-center text-amber-800">${offOf}</td>
-              <td class="py-1.5 px-2.5 text-center">—</td>
-              <td class="py-1.5 px-3 text-right">${formatMoney(offSol)}</td>
-              <td class="py-1.5 px-2.5 text-right">${totalSoles > 0 ? ((offSol / totalSoles) * 100).toFixed(1) + '%' : '0.0%'}</td>
-            </tr>
-          ` : '') +
-          `
-            <tr class="bg-slate-900 text-white font-extrabold text-xs">
-              <td colspan="4" class="py-2.5 px-3 text-right">TOTAL GENERAL DEL MES (${periodLabel.toUpperCase()})</td>
-              <td class="py-2.5 px-2.5 text-center text-emerald-300">+${totalEnteredUnits}</td>
-              <td class="py-2.5 px-2.5 text-center text-amber-300">${totalUnits}</td>
-              <td class="py-2.5 px-2.5 text-center text-amber-300">${totalOffers}</td>
-              <td class="py-2.5 px-2.5 text-center">${state.products.reduce((a, p) => a + p.stock, 0)}</td>
-              <td class="py-2.5 px-3 text-right text-amber-300">${formatMoney(totalSoles)}</td>
-              <td class="py-2.5 px-2.5 text-right">100%</td>
-            </tr>
-          `;
-      }
-
-      // Tabla 3: Resumen Cronológico Diario
-      const dailyTbody = document.getElementById('mrDailyTableBody');
-      if (dailyList.length === 0) {
-        dailyTbody.innerHTML = '<tr><td colspan="8" class="py-6 text-center text-slate-400">No hay días con actividad en este mes.</td></tr>';
-      } else {
-        dailyTbody.innerHTML = dailyList.map(d => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2 px-3 font-mono font-bold text-slate-800">${d.fecha}</td>
-            <td class="py-2 px-2.5 text-center font-medium">${d.ops}</td>
-            <td class="py-2 px-2.5 text-right text-slate-700">${formatMoney(d.s1)}</td>
-            <td class="py-2 px-2.5 text-right text-slate-700">${formatMoney(d.s2)}</td>
-            <td class="py-2 px-2.5 text-right text-slate-700">${formatMoney(d.s3)}</td>
-            <td class="py-2 px-2.5 text-center font-semibold text-indigo-700">${d.units}</td>
-            <td class="py-2 px-2.5 text-center font-semibold text-amber-700">${d.offers}</td>
-            <td class="py-2 px-3 text-right font-extrabold text-slate-900 bg-slate-50">${formatMoney(d.total)}</td>
-          </tr>
-        `).join('');
-      }
-
-      // Tabla 4: Relación Agrupada de Comprobantes / Boletas del Mes
-      const groupedBoletas = [];
-      const bMap = new Map();
-      salesForMonth.forEach(v => {
-        const cleanBol = (v.boleta || '').trim().toUpperCase();
-        const bKey = cleanBol ? `${v.dayKey}__${cleanBol}` : `SINGLE_${v.id}`;
-        const paidItems = (v.items || []).map(i => ({ ...i }));
-        const offerItems = parseFreeOfferItemsFromSale(v);
-
-        if (cleanBol && bMap.has(bKey)) {
-          const g = bMap.get(bKey);
-          g.ids.push(v.id);
-          g.total += Number(v.total || 0);
-          g.paidItems.push(...paidItems);
-          g.offerItems.push(...offerItems);
-        } else {
-          const g = {
-            ids: [v.id],
-            fecha: v.fecha,
-            turno: v.turno,
-            responsable: v.responsable,
-            boleta: cleanBol,
-            total: Number(v.total || 0),
-            paidItems,
-            offerItems
-          };
-          groupedBoletas.push(g);
-          if (cleanBol) bMap.set(bKey, g);
+        const totalSoles=Number(summary.total),totalUnits=Number(summary.units),totalOffers=Number(summary.gifts),totalEnteredUnits=byProd.reduce((s,p)=>s+p.entradas,0),lubSoles=byProd.filter(p=>p.categoria!=='Ofertas').reduce((s,p)=>s+p.soles,0),offerCatSoles=totalSoles-lubSoles,totalOffersValorized=byProd.reduce((s,p)=>s+p.offers*Number(p.precio),0);
+        $('monthlyReportCount').textContent=summary.operations+' operación(es)';$('mrTotalSoles').textContent=formatMoney(totalSoles);$('mrSubBreakdown').textContent='Lubricantes: '+formatMoney(lubSoles)+' | Ofertas/Otros: '+formatMoney(offerCatSoles);
+        $('mrTotalUnits').textContent=totalUnits+' vendidas';$('mrUnitsEntered').textContent='Ingresos / Reposición del mes: +'+totalEnteredUnits+' und.';
+        $('mrTotalOffers').textContent=totalOffers+' und.';$('mrOffersValorized').textContent='Valor referencial bonificado: '+formatMoney(totalOffersValorized);
+        $('mrBoletasStatus').textContent=summary.withReceipt+' con boleta / '+summary.withoutReceipt+' sin boleta';$('mrDistinctBoletas').textContent=summary.distinctReceipts+' comprobantes únicos registrados';
+        $('mrAvgTicket').textContent='Ticket Prom.: '+formatMoney(summary.count?totalSoles/summary.count:0);
+        const shiftStats=Object.fromEntries(names.slice(1).map((name,i)=>[name,{ops:0,units:0,offers:0,soles:0}]));
+        const daily={};for(const m of moves){const n=Number(m.numero_turno),s=shiftStats[names[n]],date=m.fecha_jornada;daily[date]??={fecha:date,ops:0,s1:0,s2:0,s3:0,units:0,offers:0,total:0};
+          if(m.tipo==='VENTA'){s.units-=Number(m.cantidad);s.soles+=Number(m.importe);daily[date].units-=Number(m.cantidad);daily[date].total+=Number(m.importe);daily[date]['s'+n]+=Number(m.importe)}
+          if(m.tipo==='CORTESIA'){s.offers-=Number(m.cantidad);daily[date].offers-=Number(m.cantidad)}
         }
-      });
-
-      document.getElementById('mrBoletasTableCount').textContent = `${groupedBoletas.length} comprobante(s) / registro(s)`;
-      const boletasTbody = document.getElementById('mrBoletasTableBody');
-      if (groupedBoletas.length === 0) {
-        boletasTbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin comprobantes registrados en este periodo.</td></tr>';
-      } else {
-        boletasTbody.innerHTML = groupedBoletas.slice().reverse().map(g => {
-          const itemCounts = new Map();
-          g.paidItems.forEach(i => {
-            const k = `[${i.cd}] ${i.nombre}`;
-            itemCounts.set(k, (itemCounts.get(k) || 0) + Number(i.cantidad || 1));
-          });
-          const offCounts = new Map();
-          g.offerItems.forEach(o => {
-            const k = `[${o.cd}] ${o.nombre} (GRATIS)`;
-            offCounts.set(k, (offCounts.get(k) || 0) + Number(o.cantidad || 1));
-          });
-
-          const detailsArr = [
-            ...[...itemCounts.entries()].map(([k, q]) => `${k} x${q}`),
-            ...[...offCounts.entries()].map(([k, q]) => `<span class="text-amber-800 font-semibold">${k} x${q}</span>`)
-          ];
-
-          const hasPaid = g.paidItems.length > 0;
-          const hasOff = g.offerItems.length > 0;
-          const modBadge = (hasPaid && hasOff)
-            ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">Venta + Cortesía</span>'
-            : (!hasPaid && hasOff)
-              ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Solo Cortesía</span>'
-              : '<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold text-[10px]">Venta Normal</span>';
-
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="py-2 px-3 text-slate-600 whitespace-nowrap">${g.fecha}</td>
-              <td class="py-2 px-2.5 text-slate-700 font-medium">${g.turno}</td>
-              <td class="py-2 px-2.5 font-semibold text-indigo-700">${g.responsable}</td>
-              <td class="py-2 px-2.5 font-mono font-bold ${g.boleta ? 'text-emerald-700' : 'text-rose-600'}">${g.boleta || 'SIN BOLETA'}</td>
-              <td class="py-2 px-3 text-slate-800">${detailsArr.join(', ') || '—'}</td>
-              <td class="py-2 px-2.5 text-center">${modBadge}</td>
-              <td class="py-2 px-3 text-right font-bold text-slate-900 whitespace-nowrap">${formatMoney(g.total)}</td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      lastMonthlyReportData = {
-        periodLabel,
-        monthVal,
-        totalSoles,
-        lubSoles,
-        offerCatSoles,
-        totalUnits,
-        totalEnteredUnits,
-        totalOffers,
-        totalOffersValorized,
-        opsWithBoleta,
-        opsWithoutBoleta,
-        allProdArr,
-        shiftOrder,
-        shiftStats,
-        respRows,
-        dailyList,
-        groupedBoletas
-      };
+        // Counts are financial aggregates; detailed rows are already filtered by the server.
+        const rows=response.rows.filter(v=>!v.void),resp={};
+        for(const v of rows){const name=v.who||'No consignado';resp[name]??={responsable:name,ops:0,units:0,offers:0,soles:0};resp[name].ops++;resp[name].soles+=Number(v.total);for(const item of v.items)resp[name][item[5]?'offers':'units']+=Number(item[2])}
+        const allRows=response.counts||[];for(const c of allRows){if(shiftStats[names[c.turno]])shiftStats[names[c.turno]].ops=Number(c.ops);if(daily[c.day])daily[c.day].ops+=Number(c.ops)}
+        const dailyList=Object.values(daily).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+        const best=[...dailyList].sort((a,b)=>b.total-a.total)[0];$('mrBestDay').textContent=best?'Mejor día: '+best.fecha+' ('+formatMoney(best.total)+')':'Mejor día: Sin ventas';
+        const top=[...byProd].sort((a,b)=>b.soles-a.soles)[0],volume=[...byProd].sort((a,b)=>b.units-a.units)[0];
+        $('mrTopProdSoles').textContent=top&&top.soles?'Ingresos: ['+top.cd+'] '+top.nombre+' ('+formatMoney(top.soles)+')':'Por ingresos: Sin ventas';$('mrTopProdUnits').textContent=volume&&volume.units?'Volumen: ['+volume.cd+'] '+volume.nombre+' ('+volume.units+' und.)':'Por volumen: Sin ventas';
+        $('mrByShift').textContent='M: '+formatMoney(shiftStats[names[1]].soles)+' | T: '+formatMoney(shiftStats[names[2]].soles)+' | N: '+formatMoney(shiftStats[names[3]].soles);
+        const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const tableRow=values=>'<tr>'+values.map(value=>'<td class="py-2 px-3">'+esc(value)+'</td>').join('')+'</tr>',pct=v=>totalSoles?(v/totalSoles*100).toFixed(1)+'%':'0%';
+        $('mrShiftTableBody').innerHTML=names.slice(1).map(name=>{const s=shiftStats[name];return tableRow([name,s.ops,s.units,s.offers,formatMoney(s.soles),pct(s.soles)])}).join('')+tableRow(['TOTAL TURNOS',summary.operations,totalUnits,totalOffers,formatMoney(totalSoles),'100%']);
+        const respRows=Object.values(resp).sort((a,b)=>b.soles-a.soles);$('mrRespTableBody').innerHTML=respRows.map(r=>tableRow([r.responsable,r.ops,r.units,r.offers,formatMoney(r.soles),pct(r.soles)])).join('');
+        const filter=$('mrProductFilter').value;const displayed=byProd.filter(p=>filter!=='active'||p.entradas||p.units||p.offers||p.soles);
+        $('monthlyReportTableBody').innerHTML=displayed.map(p=>tableRow([p.cd,p.nombre,p.categoria,recordedPriceLabel(p),p.entradas,p.units,p.offers,p.stockActual,formatMoney(p.soles),pct(p.soles)])).join('');
+        $('mrDailyTableBody').innerHTML=dailyList.map(d=>tableRow([d.fecha,d.ops,formatMoney(d.s1),formatMoney(d.s2),formatMoney(d.s3),d.units,d.offers,formatMoney(d.total)])).join('');
+        const detail=$('mrBoletaDetailsBody')||$('mrBoletasTableBody');if(detail)detail.innerHTML=rows.map(v=>tableRow([v.day,names[v.shift],v.who||'No consignado',v.receipt||'Sin boleta',v.items.map(i=>i[0]+' x'+i[2]).join(', '),v.pay,formatMoney(v.total)])).join('');
+        const groupedBoletas=rows.map(v=>({fecha:v.day,turno:names[v.shift],responsable:v.who||'',boleta:v.receipt||'',paidItems:v.items.filter(i=>!i[5]).map(i=>({cd:i[0],nombre:i[1],cantidad:i[2],precio:i[3],subtotal:i[4]})),offerItems:v.items.filter(i=>i[5]).map(i=>({cd:i[0],cantidad:i[2]})),total:Number(v.total)}));
+        lastMonthlyReportData={periodLabel:title,monthVal:month,totalSoles,lubSoles,offerCatSoles,totalUnits,totalEnteredUnits,totalOffers,totalOffersValorized,opsWithBoleta:summary.withReceipt,opsWithoutBoleta:summary.withoutReceipt,allProdArr:byProd,shiftOrder:names.slice(1),shiftStats,respRows,dailyList,groupedBoletas};
+      }catch(error){showToast(error.message)}
     }
 
     function exportMonthlyReportCSV() {
@@ -4526,11 +3951,77 @@ body.ai-admin-view #kpiStrip{display:none}
       showToast(`Operación regularizada (${shiftVal})`);
     });
 
+    // Account identity is validated by Supabase; browser state grants no privileges.
+    const INVENTARIO_ACCESS_KEY='inventario_session_v2';
+    let inventarioAccess=null;
+    try{const value=JSON.parse(sessionStorage.getItem(INVENTARIO_ACCESS_KEY)||'null');if(value?.token&&new Date(value.session?.vence).getTime()>Date.now())inventarioAccess=value}catch{}
+    function inventarioToken(){return inventarioAccess?.token||null}
+    function clearSensitiveViews(){
+      historicalClosingReport=null;lastMonthlyReportData=null;
+      document.querySelectorAll('input[type="password"]').forEach(node=>node.value='');
+      for(const id of ['entradaResponsable','modalProdResp','adminSaleResp','fixEntryReason','aiActionReason']){const node=document.getElementById(id);if(node)node.value=''}
+      for(const id of ['aiActionTitle','aiActionDescription']){const node=document.getElementById(id);if(node)node.textContent=''}
+      for(const id of ['aiModalBody','aiMovesTable','aiAuditEvents','aiRecent','aiClosingsTable','aiCountsHistory','ventasList','entradasTableBody']){const node=document.getElementById(id);if(node)node.innerHTML=''}
+      document.querySelectorAll('#monthlyReportCard tbody').forEach(node=>node.innerHTML='');
+      for(const id of ['aiModal','aiActionModal','modalSellConfirm','modalFixEntry','modalProduct','modalEditBoleta','modalDeleteSale'])document.getElementById(id)?.classList.add('hidden');
+      window.adminApp?.clearData?.();
+    }
+    function clearInventarioSession(revoke=true){
+      const token=inventarioToken();inventarioAccess=null;
+      try{sessionStorage.removeItem(INVENTARIO_ACCESS_KEY);localStorage.removeItem(ADMIN_PASS_KEY);localStorage.removeItem('inventario_admin_integral_v1')}catch{}
+      clearSensitiveViews();
+      const products=state.products,closed=state.closedShiftsByDay;
+      state=cloneDefaults();state.products=products;state.closedShiftsByDay=closed;state.activeTab='catalogo';
+      if(revoke&&token&&supabaseClient)void supabaseClient.rpc('inventario_operar',{p_token:token,p_operacion:'cerrar_sesion',p_argumentos:{}}).catch(()=>{});
+    }
+    async function inventarioRpc(operation,args={}){
+      if(!supabaseClient)throw Error('Conecta el sistema a Supabase para continuar.');
+      const token=inventarioToken();if(!token)throw Error('Ingresa nuevamente para continuar.');
+      const {data,error}=await supabaseClient.rpc('inventario_operar',{p_token:token,p_operacion:operation,p_argumentos:args});
+      if(token!==inventarioToken())throw Error('La sesión cambió.');
+      if(error){
+        if(error.code==='28000'){clearInventarioSession(false);saveState();renderAll()}
+        if(['PGRST202','42883','42P01'].includes(error.code))throw Error('Ejecuta el SQL actualizado de permisos en Supabase.');
+        throw Error(error.message||'No se pudo completar la operación.');
+      }
+      return data;
+    }
+    async function loginInventario(event){
+      event.preventDefault();const name=document.getElementById('loginResponsable').value.trim().toUpperCase();
+      if(!name)return showToast('Ingresa el nombre del responsable');
+      if(!supabaseClient)return showToast('Conecta el sistema a Supabase para ingresar.');
+      const pass=document.getElementById('loginAdminPass'),button=event.submitter;
+      if(button)button.disabled=true;
+      try{
+        const isAccount=loginRoleMode==='admin';
+        const {data,error}=await supabaseClient.rpc(isAccount?'inventario_login':'inventario_abrir_turno',isAccount?{p_usuario:name,p_clave:pass.value}:{p_responsable:name,p_turno:closingShiftNumber(selectedLoginShift)});
+        if(error)throw Error(['PGRST202','42883'].includes(error.code)?'Ejecuta el SQL actualizado de permisos en Supabase.':error.message);
+        if(!data?.ok)throw Error(data?.error||'Usuario o contraseña incorrectos.');
+        clearInventarioSession(true);inventarioAccess={token:data.token,session:data.session};
+        sessionStorage.setItem(INVENTARIO_ACCESS_KEY,JSON.stringify(inventarioAccess));
+        state.session={...data.session};pass.value='';
+        await window.adminApp.load(true);window.adminApp.refreshCounters();saveState();renderAll();
+        document.getElementById('loginAdminError').classList.add('hidden');showToast('Sesión iniciada');
+      }catch(error){
+        document.getElementById('loginAdminError').textContent=error.message;
+        document.getElementById('loginAdminError').classList.remove('hidden');showToast(error.message);
+      }finally{pass.value='';if(button)button.disabled=false}
+    }
+    async function cambiarClaveInventario(event){
+      event.preventDefault();const next=document.getElementById('adminNewPass').value,confirm=document.getElementById('adminConfirmPass').value;
+      if(next.length<6||next!==confirm)return showToast('La nueva contraseña debe coincidir y tener al menos 6 caracteres.');
+      try{await inventarioRpc('cambiar_clave',{p_actual:document.getElementById('adminCurrentPass').value,p_nueva:next});event.target.reset();showToast('Contraseña actualizada')}catch(error){showToast(error.message)}
+    }
+    async function resetClaveInventario(){
+      const field=document.getElementById('superNewAdminPass');if(!field.value||field.value.length<6)return showToast('Ingresa una nueva contraseña de al menos 6 caracteres.');
+      try{await inventarioRpc('cambiar_clave',{p_usuario:STANDARD_ADMIN_USER,p_nueva:field.value});field.value='';showToast('Contraseña actualizada')}catch(error){showToast(error.message)}
+    }
+
 (function(){
  'use strict';
  const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const isAdmin=()=>state.session.loggedIn&&['admin','superadmin'].includes(state.session.role), isSuper=()=>state.session.role==='superadmin';
- const names=['','Turno Mañana (1)','Turno Tarde (2)','Turno Noche (3)'], title={resumen:'Resumen del inventario',movimientos:'Movimientos por producto',conteos:'Conteo físico y cuadre',cierres:'Archivo de cierres',auditoria:'Auditoría de operaciones',reportes:'Reporte mensual',ajustes:'Configuración de perfil'};
+ const names=['','Turno Mañana (1)','Turno Tarde (2)','Turno Noche (3)'], title={resumen:'Resumen del inventario',movimientos:'Movimientos por producto',conteos:'Conteo físico y cuadre',cierres:'Archivo de cierres',reportes:'Reporte mensual',ajustes:'Configuración de perfil'};
  const key='inventario_admin_integral_v1';let local={base:null,movimientos:[],auditoria:[],cierres:[],conteos:[]};try{local={...local,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
  let data=null,loading=null,lastLoad=0,pane='resumen',movePage=0,auditPage=0,sessionKey='',action=null,busy=false,countDraft={},loadError='';
  const persist=()=>{saveState();try{localStorage.setItem(key,JSON.stringify(local))}catch(e){throw new Error('No se pudo guardar en este dispositivo. Exporta una copia y libera espacio.')}};
@@ -4545,8 +4036,19 @@ body.ai-admin-view #kpiStrip{display:none}
  function localSnapshot(){const r=localRaw();if(!local.base){local.base=JSON.parse(JSON.stringify(r));local.instalado_en=new Date().toISOString();persist()}return {...r,revision:local.auditoria.length,control:{instalado_en:local.instalado_en,base:local.base},movimientos:local.movimientos,auditoria:local.auditoria,cierres:local.cierres.map(c=>({...c,snapshot:undefined})),conteos:local.conteos,local:true};}
  function localAudit(tabla,id,accion,antes,despues,motivo){local.auditoria.unshift({id:(local.nextId=Math.max(Date.now(),local.nextId||0)+1),creado_en:new Date().toISOString(),tabla,registro_id:id,accion,responsable:state.session.responsable,rol:state.session.role,motivo,antes:JSON.parse(JSON.stringify(antes??null)),despues:JSON.parse(JSON.stringify(despues??null))});}
  function localMove(p,delta,tipo,ref,reason,amount=0,price=null,effective=null,turno=null){const old=p.stock,date=effective||new Date().toISOString();if(old+delta<0)throw Error('El stock quedaría negativo');p.stock+=delta;const m={id:(local.nextId=Math.max(Date.now(),local.nextId||0)+1),producto_id:p.id,registrado_en:new Date().toISOString(),fecha_efectiva:date,fecha_jornada:day(date),numero_turno:turno||closingShiftNumber(state.session.turno)||shiftAt(date),tipo,cantidad:delta,saldo_antes:old,saldo_despues:p.stock,importe:amount,precio_unitario:price,responsable:state.session.responsable,rol:state.session.role,motivo:reason,referencia_tabla:ref.tabla,referencia_id:ref.id};local.movimientos.push(m);localAudit('productos',p.id,'UPDATE',{stock:old},{stock:p.stock},reason);return m;}
- async function api(name,args={}){if(supabaseClient){const r=await supabaseClient.rpc(name,args);if(r.error){if(['PGRST202','42P01','42703','42883'].includes(r.error.code))throw Error('Ejecuta Configurar_Administracion_Integral_Supabase.sql para habilitar la administración integral.');throw Error(r.error.message||'No se pudo completar la operación')}return r.data}return localApi(name,args);}
- async function load(force=false){if(loading)return loading;if(!force&&data&&Date.now()-lastLoad<12000)return data;loading=(async()=>{await Promise.resolve();try{const d=supabaseClient?await api('admin_obtener_panel'):localSnapshot();if(!d?.control?.base)throw Error('No se encontró la configuración del panel');data=d;lastLoad=Date.now();loadError='';hydrate(d);return d}catch(e){loadError=e.message;throw e}finally{loading=null;render()}})();return loading;}
+ async function api(name,args={}){return inventarioRpc(name,args)}
+ async function load(force=false){
+  if(loading)return loading;if(!force&&data&&Date.now()-lastLoad<12000)return data;
+  const token=inventarioToken();
+  const pending=(async()=>{await Promise.resolve();try{
+   const d=await api('admin_obtener_panel');if(token!==inventarioToken())throw Error('La sesión cambió.');
+   if(!d?.control?.base)throw Error('Ejecuta el SQL actualizado de permisos en Supabase.');
+   data=d;lastLoad=Date.now();loadError='';
+   if(d.perfil){state.session={...state.session,...d.perfil};inventarioAccess.session=d.perfil;sessionStorage.setItem(INVENTARIO_ACCESS_KEY,JSON.stringify(inventarioAccess))}
+   hydrate(d);return d;
+  }catch(error){if(token===inventarioToken())loadError=error.message;throw error}finally{if(loading===pending)loading=null;render()}})();
+  loading=pending;return pending;
+ }
  function hydrate(d){const ps=new Map(d.productos.map(p=>[String(p.id),p]));state.products=d.productos.map(p=>({...p,id:Number(p.id),stock:Number(p.stock),precio:Number(p.precio),esOferta:!!(p.es_oferta_gratis??p.esOferta)}));state.ventas=d.ventas.filter(v=>!v.anulado_en).map(v=>({...v,rawDate:timestamp(v),fecha:timeLabel(timestamp(v)),turno:v.turno||d.turnos.find(t=>t.id===v.turno_id)?.nombre_turno||names[shiftAt(timestamp(v))],total:Number(v.total),boleta:String(v.cliente||'').includes('Boleta:')?v.cliente.split('Boleta:').pop().trim():'',items:d.detalles.filter(x=>x.venta_id===v.id).map(i=>({id:Number(i.producto_id),cd:ps.get(String(i.producto_id))?.cd||'',nombre:ps.get(String(i.producto_id))?.nombre||'',cantidad:Number(i.cantidad),precio:Number(i.precio_unitario)})),regalo:v.regalo_producto_id?`${ps.get(String(v.regalo_producto_id))?.cd} - ${ps.get(String(v.regalo_producto_id))?.nombre}`:v.regalo||null}));state.entradas=d.entradas.filter(e=>!e.anulado_en).map(e=>({...e,productoId:Number(e.producto_id),rawDate:timestamp(e),fecha:timeLabel(timestamp(e)),productoNombre:`${ps.get(String(e.producto_id))?.cd} — ${ps.get(String(e.producto_id))?.nombre}`,stockAntes:e.stock_antes??e.stockAntes,stockDespues:e.stock_despues??e.stockDespues,turno:e.turno||d.turnos.find(t=>t.id===e.turno_id)?.nombre_turno||names[shiftAt(timestamp(e))]}));refreshCurrentClosingReport();saveState();}
  function historicalMoves(){if(!data)return [];const b=data.control.base,out=[],turns=b.turnos||[];let seq=0;const push=(p,o,delta,type,ref,amount=0,price=null)=>{const fecha=timestamp(o),t=turns.find(t=>t.id===o.turno_id);out.push({id:`h-${++seq}`,producto_id:Number(p),fecha_efectiva:fecha,registrado_en:fecha,fecha_jornada:day(fecha),numero_turno:numTurn(t)||closingShiftNumber(o.turno)||shiftAt(fecha),tipo:type,cantidad:delta,importe:amount,precio_unitario:price,responsable:o.responsable||'NO CONSIGNADO',referencia_tabla:ref.tabla,referencia_id:ref.id,historico:true,motivo:'Registro anterior a la actualización; saldo reconstruido'})};
   (b.entradas||[]).forEach(e=>{if(!e.anulado_en)push(e.producto_id,e,Number(e.cantidad),'ENTRADA',{tabla:'entradas_stock',id:e.id})});
@@ -4554,6 +4056,7 @@ body.ai-admin-view #kpiStrip{display:none}
   for(const p of b.productos||[]){const list=out.filter(m=>m.producto_id===Number(p.id)).sort((a,b)=>new Date(a.fecha_efectiva)-new Date(b.fecha_efectiva)||String(a.id).localeCompare(String(b.id)));let stock=Number(p.stock)-list.reduce((n,m)=>n+m.cantidad,0);for(const m of list){m.saldo_antes=stock;stock+=m.cantidad;m.saldo_despues=stock;}}
   return out;
  }
+ function reportMoves(){return Array.isArray(data?.reporting)?data.reporting.map((m,i)=>({...m,id:'resumen-'+i,producto_id:Number(m.producto_id),numero_turno:Number(m.numero_turno),cantidad:Number(m.cantidad),importe:Number(m.importe),fecha_efectiva:m.fecha_jornada+'T12:00:00-05:00',registrado_en:m.fecha_jornada+'T12:00:00-05:00'})):closingReportMoves(moves())}
  function moves(){return data?[...historicalMoves(),...data.movimientos].map(m=>({...m,registrado_por:m.responsable,responsable:m.datos?.responsable_operacion||m.responsable,cantidad:Number(m.cantidad),importe:Number(m.importe),producto_id:Number(m.producto_id)})):[]}
  function within(m){const d=m.fecha_jornada||day(m.creado_en||m.created_at||m.registrado_en);return d>=$('aiFrom').value&&d<=$('aiTo').value}
  function filteredMoves(){const p=$('aiMoveProduct').value,t=$('aiMoveType').value,n=$('aiMoveShift').value,q=$('aiMoveSearch').value.toLowerCase();return moves().filter(m=>within(m)&&(!p||String(m.producto_id)===p)&&(!t||m.tipo===t)&&(!n||String(m.numero_turno)===n)&&(!q||`${m.responsable} ${m.registrado_por||''} ${m.motivo||''} ${refLabel(m)}`.toLowerCase().includes(q))).sort((a,b)=>new Date(b.fecha_efectiva)-new Date(a.fecha_efectiva)||String(b.id).localeCompare(String(a.id)));}
@@ -4563,25 +4066,23 @@ body.ai-admin-view #kpiStrip{display:none}
  function pager(id,total,page,type){$(id).innerHTML=`<span>${total} registros · Página ${page+1} de ${Math.max(1,Math.ceil(total/40))}</span><div><button class="ai-btn" data-ai-page="${type}" data-step="-1" ${page===0?'disabled':''}>Anterior</button><button class="ai-btn" data-ai-page="${type}" data-step="1" ${(page+1)*40>=total?'disabled':''}>Siguiente</button></div>`}
  function render(){if(!$('adminWorkspace'))return;$('aiPaneTitle').textContent=title[pane];$('aiError').textContent=loadError;$('aiError').classList.toggle('hidden',!loadError);$('aiSyncStatus').textContent=data?`${data.local?'Guardado en este dispositivo':'Supabase sincronizado'} · ${timeLabel(new Date(lastLoad).toISOString())}`:'Sin información cargada';$('aiSyncStatus').classList.toggle('ai-local',!!data?.local);$('aiPeriodLabel').textContent=`${dateLabel($('aiFrom').value)} – ${dateLabel($('aiTo').value)}`;if(!data){$('aiKpis').innerHTML='<div class="ai-empty">Actualiza los datos para consultar el panel.</div>';return;}
   const current=$('aiMoveProduct').value;$('aiMoveProduct').innerHTML='<option value="">Todos los productos</option>'+data.productos.map(p=>`<option value="${p.id}">${esc(p.cd+' — '+p.nombre)}</option>`).join('');$('aiMoveProduct').value=current;
-  renderSummary();renderMoves();renderCounts();renderClosings();renderEvents();
+  renderSummary();renderMoves();renderCounts();renderClosings();
  }
- function renderSummary(){const ms=moves().filter(within),net=ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo)).reduce((n,m)=>n+m.importe,0),entradas=ms.filter(m=>['ENTRADA','ANULACION_ENTRADA'].includes(m.tipo)).reduce((n,m)=>n+m.cantidad,0),units=ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo)).reduce((n,m)=>n-m.cantidad,0),free=ms.filter(m=>['CORTESIA','ANULACION_CORTESIA'].includes(m.tipo)).reduce((n,m)=>n-m.cantidad,0);
+ function renderSummary(){const ms=reportMoves().filter(within),net=ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo)).reduce((n,m)=>n+m.importe,0),entradas=ms.filter(m=>['ENTRADA','ANULACION_ENTRADA'].includes(m.tipo)).reduce((n,m)=>n+m.cantidad,0),units=ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo)).reduce((n,m)=>n-m.cantidad,0),free=ms.filter(m=>['CORTESIA','ANULACION_CORTESIA'].includes(m.tipo)).reduce((n,m)=>n-m.cantidad,0);
   $('aiKpis').innerHTML=[['Ventas netas',formatMoney(net),'VENTA','Importes reales del período'],['Reposiciones',entradas+' und.','ENTRADA','Entradas menos anulaciones'],['Unidades vendidas',units+' und.','VENTA','Ventas menos anulaciones'],['Cortesías',free+' und.','CORTESIA','Entregas menos anulaciones']].map(([a,b,c,d])=>`<button type="button" class="ai-kpi" data-ai-drill="${c}"><small>${a}</small><strong>${b}</strong><span>${d}</span></button>`).join('');
-  const daily={},payments={};for(const m of ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo))){daily[m.fecha_jornada]=(daily[m.fecha_jornada]||0)+m.importe;const v=data.ventas.find(v=>v.id===m.referencia_id),pm=payment(v);payments[pm]=(payments[pm]||0)+m.importe}
+  const daily={},payments={};for(const m of ms.filter(m=>['VENTA','ANULACION_VENTA'].includes(m.tipo))){daily[m.fecha_jornada]=(daily[m.fecha_jornada]||0)+m.importe;const v=data.ventas.find(v=>v.id===m.referencia_id),pm=m.medio_pago||payment(v);payments[pm]=(payments[pm]||0)+m.importe}
   const days=Object.keys(daily).sort().slice(-14),max=Math.max(1,...days.map(d=>Math.abs(daily[d])));$('aiChart').innerHTML=days.length?days.map(d=>`<div class="ai-chart-row"><span>${dateLabel(d)}</span><i><b style="width:${Math.abs(daily[d])/max*100}%;${daily[d]<0?'background:#b42334':''}"></b></i><strong>${formatMoney(daily[d])}</strong></div>`).join(''):'<p class="ai-empty">Sin ventas en el período.</p>';
   $('aiPayments').innerHTML=Object.entries(payments).map(([k,v])=>`<div class="ai-list-row"><span>${esc(k==='OTRO'?'OTROS MEDIOS':k)}${k==='NO INFORMADO'?'<small>El registro anterior no identifica el pago.</small>':''}</span><strong>${formatMoney(v)}</strong></div>`).join('')||'<p class="ai-empty">Sin cobros registrados.</p>';
   const zero=data.productos.filter(p=>Number(p.stock)===0),low=data.productos.filter(p=>p.stock>0&&p.stock_minimo>0&&p.stock<=p.stock_minimo),pending=data.ventas.filter(v=>!v.anulado_en&&!String(v.cliente||'').includes('Boleta:')),open=data.turnos.filter(t=>t.estado==='abierto');
   $('aiAlerts').innerHTML=[['agotado',zero.length,'Productos agotados','Existencias actuales'],['bajo',low.length,'Productos en mínimo','Límite configurado por producto'],['boletas',pending.length,'Boletas pendientes','Ventas activas; todo el historial'],['turnos',open.length,'Sesiones de turno abiertas','Incluye sesiones antiguas; revisar responsables']].map(([a,b,c,d])=>`<div class="ai-list-row"><div><strong>${b}</strong> ${c}<small>${d}</small></div><button class="ai-btn" data-ai-alert="${a}">Revisar</button></div>`).join('');
-  $('aiRecent').innerHTML=ms.sort((a,b)=>new Date(b.registrado_en)-new Date(a.registrado_en)).slice(0,7).map(m=>{const p=data.productos.find(p=>p.id===m.producto_id);return `<div class="ai-list-row"><div>${tag(m.tipo)} <strong>${esc(p?.cd||'')}</strong><small>${esc(m.responsable)} · ${timeLabel(m.fecha_efectiva)}</small></div><button class="ai-link" data-ai-move="${esc(m.id)}">${m.cantidad>0?'+':''}${m.cantidad}</button></div>`}).join('')||'<p class="ai-empty">Sin movimientos en el período.</p>';
+  $('aiRecent').innerHTML=moves().filter(within).sort((a,b)=>new Date(b.registrado_en)-new Date(a.registrado_en)).slice(0,7).map(m=>{const p=data.productos.find(p=>p.id===m.producto_id);return `<div class="ai-list-row"><div>${tag(m.tipo)} <strong>${esc(p?.cd||'')}</strong><small>${esc(m.responsable)} · ${timeLabel(m.fecha_efectiva)}</small></div><button class="ai-link" data-ai-move="${esc(m.id)}">${m.cantidad>0?'+':''}${m.cantidad}</button></div>`}).join('')||'<p class="ai-empty">Sin movimientos en el período.</p>';
  }
  function renderMoves(){const all=filteredMoves();movePage=Math.min(movePage,Math.max(0,Math.ceil(all.length/40)-1));$('aiMovesTable').innerHTML=table(['Fecha / turno','Producto','Movimiento','Entrada','Salida','Stock antes','Stock después','Responsable / referencia'],all.slice(movePage*40,movePage*40+40).map(m=>{const p=data.productos.find(p=>p.id===m.producto_id);return `<tr><td>${timeLabel(m.fecha_efectiva)}<small>Jornada ${dateLabel(m.fecha_jornada)} · T${m.numero_turno}</small></td><td><button class="ai-link" data-ai-product="${m.producto_id}">${esc(p?.cd)} — ${esc(p?.nombre)}</button></td><td>${tag(m.tipo)}${m.historico?'<small>Saldo reconstruido</small>':''}</td><td class="ai-num">${m.cantidad>0?'+'+m.cantidad:'—'}</td><td class="ai-num">${m.cantidad<0?m.cantidad:'—'}</td><td class="ai-num">${m.saldo_antes}</td><td class="ai-num">${m.saldo_despues}</td><td>${esc(m.responsable)}<small><button class="ai-link" data-ai-move="${esc(m.id)}">${esc(refLabel(m))}</button></small></td></tr>`}).join(''));pager('aiMovesPager',all.length,movePage,'moves')}
  function status(p){return Number(p.stock)===0?'agotado':p.stock_minimo>0&&p.stock<=p.stock_minimo?'bajo':'disponible'}
  function renderCounts(){const ps=data.productos;$('aiCountTable').innerHTML=table(['Producto','Stock al contar','Conteo físico','Diferencia'],ps.map(p=>{const d=countDraft[p.id],n=d?d.esperado:p.stock;return `<tr><td>${esc(p.cd+' — '+p.nombre)}</td><td class="ai-num">${n}${d&&p.stock!==d.esperado?'<small>El stock cambió: '+p.stock+'</small>':''}</td><td><input class="ai-count-input" data-ai-count="${p.id}" type="number" min="0" step="1" value="${d?.contado??''}" placeholder="—" aria-label="Conteo ${esc(p.cd)}"></td><td class="ai-num" id="aiDiff_${p.id}">${d?Number(d.contado)-n:'—'}</td></tr>`}).join(''));$('aiCountsHistory').innerHTML=table(['Fecha','Responsable / motivo','Estado','Productos','Acciones'],data.conteos.map(c=>`<tr><td>${timeLabel(c.creado_en)}</td><td>${esc(c.responsable)}<small>${esc(c.motivo)}</small></td><td>${tag(c.estado,c.estado==='APLICADO'?'ok':'bajo')}</td><td class="ai-num">${c.detalles.length}</td><td><button class="ai-link" data-ai-count-detail="${c.id}">Ver detalle</button> ${c.estado==='PENDIENTE'&&isSuper()?`<button class="ai-btn" data-ai-apply="${c.id}">Autorizar ajuste</button>`:''}</td></tr>`).join(''))}
  function renderClosings(){$('aiClosingsTable').innerHTML=table(['Jornada','Turno','Guardado por','Fecha de confirmación','Acciones'],data.cierres.filter(c=>within(c)).map(c=>`<tr><td>${dateLabel(c.fecha_jornada)}</td><td>${names[c.numero_turno]}</td><td>${esc(c.responsable)}</td><td>${timeLabel(c.creado_en)}</td><td><button class="ai-btn" data-ai-close-current="${c.id}">Resumen actualizado</button> <button class="ai-btn" data-ai-close-view="${c.id}">Copia original</button></td></tr>`).join(''))}
- function renderEvents(){const q=$('aiAuditSearch').value.toLowerCase(),t=$('aiAuditTable').value,all=events().filter(a=>within(a)&&(!t||a.tabla===t)&&(!q||`${a.responsable} ${a.accion} ${a.tabla} ${a.motivo||''}`.toLowerCase().includes(q))).sort((a,b)=>new Date(b.creado_en)-new Date(a.creado_en));auditPage=Math.min(auditPage,Math.max(0,Math.ceil(all.length/40)-1));$('aiAuditEvents').innerHTML=table(['Fecha','Registro','Acción','Responsable','Motivo','Detalle'],all.slice(auditPage*40,auditPage*40+40).map(a=>`<tr><td>${timeLabel(a.creado_en)}</td><td>${esc(a.tabla)} #${a.registro_id}</td><td>${tag(a.accion)}</td><td>${esc(a.responsable)}<small>${esc(a.rol||'No informado')}</small></td><td>${esc(a.motivo||'Sin motivo consignado')}</td><td><button class="ai-link" data-ai-event="${a.id}">Antes / después</button></td></tr>`).join(''));pager('aiAuditPager',all.length,auditPage,'audit')}
 
- function events(){return [...(data?.auditoria||[]),...(data?.control?.base?.auditoria||[]).map(a=>({id:'hist-'+a.id,creado_en:timestamp(a),tabla:'entradas_stock',registro_id:a.entrada_id||a.producto_id||a.id,accion:'CORRECCION_HISTORICA',responsable:a.modificado_por||a.modificadoPor||'NO IDENTIFICADO',rol:a.rol,motivo:a.motivo,antes:{cantidad:a.cantidad_anterior??a.cantidadAnterior},despues:{cantidad:a.cantidad_nueva??a.cantidadNueva,producto_id:a.producto_id||a.productoNombre}}))]}
- function go(next){if(!isAdmin())return;if(next==='productos'){setTab('catalogo');return}pane=next;setTab('admin');document.querySelectorAll('[data-ai-pane]').forEach(b=>b.setAttribute('aria-current',b.dataset.aiPane===pane?'page':'false'));document.querySelectorAll('.ai-pane').forEach(p=>p.classList.toggle('hidden',p.id!==`aiPane_${pane}`));$('aiPeriod').classList.toggle('hidden',['conteos','ajustes','reportes'].includes(pane));render();if(pane==='reportes')generateMonthlyReport();}
+ function go(next){if(!isAdmin())return;if(next==='productos'){setTab('catalogo');return}if(next==='auditoria')next='resumen';pane=next;setTab('admin');document.querySelectorAll('[data-ai-pane]').forEach(b=>b.setAttribute('aria-current',b.dataset.aiPane===pane?'page':'false'));document.querySelectorAll('.ai-pane').forEach(p=>p.classList.toggle('hidden',p.id!==`aiPane_${pane}`));$('aiPeriod').classList.toggle('hidden',['conteos','ajustes','reportes'].includes(pane));render();if(pane==='reportes')generateMonthlyReport();}
  function range(kind){let a=today(),b=a;if(kind==='ayer')a=b=new Date(new Date(a+'T12:00:00Z').getTime()-86400000).toISOString().slice(0,10);if(kind==='semana')a=new Date(new Date(a+'T12:00:00Z').getTime()-6*86400000).toISOString().slice(0,10);if(kind==='todo')a=moves().map(m=>m.fecha_jornada).sort()[0]||'2000-01-01';$('aiFrom').value=a;$('aiTo').value=b;movePage=auditPage=0;render();}
  function modal(name,body){$('aiModalTitle').textContent=name;$('aiModalBody').innerHTML=body;$('aiModal').classList.remove('hidden');$('aiModalClose').focus()}
  function detailMove(id){const m=moves().find(x=>String(x.id)===String(id));if(!m)return;const p=data.productos.find(p=>p.id===m.producto_id);modal(`${p?.cd} · ${p?.nombre}`,`<div class="ai-detail-grid"><div>Movimiento<strong>${esc(m.tipo.replaceAll('_',' '))}</strong></div><div>Stock antes / después<strong>${m.saldo_antes} → ${m.saldo_despues}</strong></div><div>Importe<strong>${formatMoney(m.importe)}</strong></div></div><p class="ai-help">Jornada ${dateLabel(m.fecha_jornada)}, turno ${m.numero_turno}. Registro: ${timeLabel(m.registrado_en)}. ${m.historico?'Saldo anterior a la actualización: reconstruido.':''}</p><p>Responsable de registro: <strong>${esc(m.registrado_por||m.responsable)}</strong></p><p>Responsable de operación: <strong>${esc(m.datos?.responsable_operacion||m.responsable)}</strong></p><p class="ai-help">${esc(refLabel(m))} · ${esc(m.motivo||'Sin motivo adicional')}</p>${['ventas','entradas_stock'].includes(m.referencia_tabla)&&isSuper()?`<button class="ai-btn ai-danger" data-ai-annul="${esc(m.referencia_tabla)}" data-id="${m.referencia_id}">Revisar anulación</button>`:''}`)}
@@ -4605,7 +4106,7 @@ body.ai-admin-view #kpiStrip{display:none}
  function currentClosingReport(date,shift){
   const report=buildReport(date,shift);
   const archived=data.cierres.find(c=>c.fecha_jornada===date&&Number(c.numero_turno)===Number(shift));
-  report.originalArchiveId=archived?.id||null;
+  report.originalArchiveId=archived?.id||((data.estado_cierres||[]).some(c=>c.date===date&&Number(c.shift)===Number(shift))?true:null);
   report.queryMode='registros_vigentes';
   report.status=archived?'Resumen actualizado; la copia original se conserva en Cierres guardados':'Resumen actualizado con registros vigentes';
   return report;
@@ -4616,11 +4117,11 @@ body.ai-admin-view #kpiStrip{display:none}
   try{historicalClosingReport=currentClosingReport(date,shift)}catch{historicalClosingReport=null}
  }
 
- function buildReport(date,shift,allowEmpty=false){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()||!names[shift])throw Error('Selecciona fecha y turno válidos');const recorded=moves(),all=closingReportMoves(recorded),target=`${date}::${shift}`,counters={};if(!allowEmpty&&!recorded.some(m=>m.fecha_jornada===date&&m.numero_turno===shift)&&!data.turnos.some(t=>day(t.fecha_inicio)===date&&numTurn(t)===shift)&&!data.cierres.some(c=>c.fecha_jornada===date&&Number(c.numero_turno)===Number(shift)))throw Error('No hay registros para esa jornada y turno');let total=0,operations=0;const people=new Set();for(const p of data.productos){const own=all.filter(m=>m.producto_id===p.id),sel=own.filter(m=>`${m.fecha_jornada}::${m.numero_turno}`===target),later=own.filter(m=>`${m.fecha_jornada}::${m.numero_turno}`>target);const c={reposicion:0,venta:0,oferta:0,ajuste:0,importe:0,final:Number(p.stock)-later.reduce((s,m)=>s+m.cantidad,0)};for(const m of sel){operations++;people.add(m.datos?.responsable_operacion||m.responsable);if(m.tipo==='ENTRADA')c.reposicion+=m.cantidad;else if(m.tipo==='VENTA')c.venta-=m.cantidad;else if(m.tipo==='CORTESIA')c.oferta-=m.cantidad;else c.ajuste+=m.cantidad;c.importe+=m.importe;total+=m.importe;}c.inicial=c.final-c.reposicion+c.venta+c.oferta-c.ajuste;c.importe=round(c.importe);if(!allowEmpty&&(c.inicial<0||c.final<0))throw Error(`Saldo de ${p.cd} no conciliado; revisa su Kardex`);counters[p.id]=c;}
+ function buildReport(date,shift,allowEmpty=false){if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()||!names[shift])throw Error('Selecciona fecha y turno válidos');const recorded=reportMoves(),all=recorded,target=`${date}::${shift}`,counters={};if(!allowEmpty&&!recorded.some(m=>m.fecha_jornada===date&&m.numero_turno===shift)&&!data.turnos.some(t=>day(t.fecha_inicio)===date&&numTurn(t)===shift)&&!data.cierres.some(c=>c.fecha_jornada===date&&Number(c.numero_turno)===Number(shift)))throw Error('No hay registros para esa jornada y turno');let total=0,operations=0;const people=new Set(data.turnos.filter(t=>day(t.fecha_inicio)===date&&numTurn(t)===shift).map(t=>t.responsable));for(const p of data.productos){const own=all.filter(m=>m.producto_id===p.id),sel=own.filter(m=>`${m.fecha_jornada}::${m.numero_turno}`===target),later=own.filter(m=>`${m.fecha_jornada}::${m.numero_turno}`>target);const c={reposicion:0,venta:0,oferta:0,ajuste:0,importe:0,final:Number(p.stock)-later.reduce((s,m)=>s+m.cantidad,0)};for(const m of sel){operations++;people.add(m.datos?.responsable_operacion||m.responsable);if(m.tipo==='ENTRADA')c.reposicion+=m.cantidad;else if(m.tipo==='VENTA')c.venta-=m.cantidad;else if(m.tipo==='CORTESIA')c.oferta-=m.cantidad;else c.ajuste+=m.cantidad;c.importe+=m.importe;total+=m.importe;}c.inicial=c.final-c.reposicion+c.venta+c.oferta-c.ajuste;c.importe=round(c.importe);if(!allowEmpty&&(c.inicial<0||c.final<0))throw Error(`Saldo de ${p.cd} no conciliado; revisa su Kardex`);counters[p.id]=c;}
   return {date,shift,products:JSON.parse(JSON.stringify(state.products)),counters,total:round(total),responsable:[...people].filter(p=>p&&!p.includes('NO CONSIGNADO')).join(' / ')||'No consignado',observations:'',operations,status:'Resumen de movimientos registrados',generatedAt:timeLabel(new Date().toISOString()),estimated:all.some(m=>m.fecha_jornada===date&&m.numero_turno===shift&&m.historico),local:!!data.local,adminRevision:data.revision};}
- function refreshCounters(){if(!data||!state.session.loggedIn)return;const date=getActiveShiftReportDayKey()||today();for(let n=1;n<=3;n++){const r=buildReport(date,n,true);state.shiftCountersByShift[`${date}::${names[n]}`]=Object.fromEntries(Object.entries(r.counters).map(([id,c])=>[id,{...c,importeVenta:c.importe}]))}const closed=data.turnos.filter(t=>t.estado==='cerrado'&&day(t.fecha_inicio)===today()&&t.observaciones!=='Regularización Admin').map(t=>t.nombre_turno);state.closedShiftsByDay[today()]=[...new Set(closed)];saveState()}
+ function refreshCounters(){if(!data||!state.session.loggedIn)return;const date=getActiveShiftReportDayKey()||today();for(let n=1;n<=3;n++){const r=buildReport(date,n,true);state.shiftCountersByShift[`${date}::${names[n]}`]=Object.fromEntries(Object.entries(r.counters).map(([id,c])=>[id,{...c,importeVenta:c.importe}]))}const closed=data.turnos.filter(t=>t.estado==='cerrado'&&day(t.fecha_inicio)===today()&&!/^Regularizaci[oó]n Admin$/i.test(t.observaciones||'')).map(t=>t.nombre_turno);state.closedShiftsByDay[today()]=[...new Set(closed)];saveState()}
  async function consultClosing(){await load(true);const date=$('closingDate').value,shift=Number($('closingShift').value);if(!date||!shift)throw Error('Selecciona fecha y turno');historicalClosingReport=currentClosingReport(date,shift);renderCierreSheet();$('historicalClosingStatus').textContent=historicalClosingReport.originalArchiveId?'Resumen actualizado con registros vigentes. Las operaciones anuladas o eliminadas están excluidas. La copia original sigue en Cierres guardados.':'Resumen actualizado con registros vigentes. Puedes imprimirlo o guardar su copia confirmada.';}
- async function viewClosing(id){const c=await api('admin_obtener_cierre',{p_id:Number(id)});if(!c)throw Error('Cierre no encontrado');historicalClosingReport=JSON.parse(JSON.stringify(c.snapshot));historicalClosingReport.status=`Cierre guardado #${c.id} · ${timeLabel(c.creado_en)} · ${c.responsable}`;historicalClosingReport.archivedId=c.id;$('closingDate').value=c.fecha_jornada;$('closingShift').value=String(c.numero_turno);setTab('cierre');renderCierreSheet();$('historicalClosingStatus').textContent='Copia guardada: los movimientos posteriores no cambian esta hoja.';}
+ async function viewClosing(id){const c=await api('admin_obtener_cierre',{p_id:Number(id)});if(!c?.snapshot){await consultClosing();return}historicalClosingReport=JSON.parse(JSON.stringify(c.snapshot));historicalClosingReport.status=`Cierre guardado #${c.id} · ${timeLabel(c.creado_en)} · ${c.responsable}`;historicalClosingReport.archivedId=c.id;$('closingDate').value=c.fecha_jornada;$('closingShift').value=String(c.numero_turno);setTab('cierre');renderCierreSheet();$('historicalClosingStatus').textContent='Copia guardada: los movimientos posteriores no cambian esta hoja.';}
  async function saveClosing(){if(!isAdmin())throw Error('Acceso de administrador requerido');if(!historicalClosingReport)throw Error('Consulta primero fecha y turno');if(historicalClosingReport.archivedId||historicalClosingReport.originalArchiveId)return showToast('La copia original ya está guardada. Puedes imprimir este resumen actualizado sin reemplazarla.');const r=historicalClosingReport,id=await api('admin_guardar_cierre',{p_fecha:r.date,p_turno:r.shift,p_actor:state.session.responsable,p_rol:state.session.role,p_snapshot:r,p_revision:r.adminRevision,p_observaciones:$('sheetObservaciones').value||null,p_turno_id:null});await load(true);await viewClosing(id);}
  function exportMoves(){const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"',rows=[['Fecha efectiva','Registrado en','Jornada','Turno','Producto','Tipo','Cantidad','Stock antes (registro)','Stock despues (registro)','Responsable','Referencia','Importe','Saldo reconstruido']];for(const m of filteredMoves()){const p=data.productos.find(p=>p.id===m.producto_id);rows.push([m.fecha_efectiva,m.registrado_en,m.fecha_jornada,m.numero_turno,p?.cd,m.tipo,m.cantidad,m.saldo_antes,m.saldo_despues,m.responsable,refLabel(m),m.importe,m.historico?'SI':'NO'])}const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download=`Kardex_${$('aiFrom').value}_${$('aiTo').value}.csv`;a.click();URL.revokeObjectURL(url)}
  async function localApi(name,a){localSnapshot();const product=id=>{const p=state.products.find(p=>p.id===Number(id));if(!p)throw Error('Producto no encontrado');return p},id=()=>{local.nextId=Math.max(Date.now(),local.nextId||0)+1;return local.nextId};
@@ -4651,7 +4152,7 @@ body.ai-admin-view #kpiStrip{display:none}
  async function entryFromForm(modal){await load();const id=Number($(modal?'modalProdSelect':'entradaProducto').value),qty=Number($(modal?'modalProdQty':'entradaCantidad').value),actor=$(modal?'modalProdResp':'entradaResponsable').value.trim().toUpperCase();if(!Number.isInteger(qty)||qty<=0||!actor)throw Error('Indica cantidad y responsable');await api('admin_registrar_entrada',{p_producto_id:id,p_cantidad:qty,p_responsable:actor,p_actor:state.session.responsable,p_rol:state.session.role,p_turno_id:state.session.turnoId,p_nota:modal?'Ingreso de stock':$('entradaNota').value.trim()||null});if(modal){$('modalProduct').classList.add('hidden');$('modalProdQty').value=''}else{$('entradaCantidad').value='';$('entradaNota').value=''}}
  async function fixEntry(){if(!isAdmin())throw Error('Acceso no permitido');await api('admin_corregir_entrada',{p_id:Number($('fixEntrySelect').value),p_cantidad:Number($('fixEntryNewQty').value),p_actor:state.session.responsable,p_rol:state.session.role,p_motivo:$('fixEntryReason').value.trim()});$('modalFixEntry').classList.add('hidden');$('fixEntryReason').value=''}
  async function updateReceipts(ids,value){await api('admin_actualizar_boletas',{p_ids:ids.map(Number),p_boleta:value.trim().toUpperCase(),p_actor:state.session.responsable,p_rol:state.session.role});}
- async function closeShift(){if(state.session.role!=='usuario')return;try{await ensureActiveShiftReportDate();await load(true);const date=getActiveShiftReportDayKey(),n=closingShiftNumber(state.session.turno),report=buildReport(date,n,true);report.observations=$('sheetObservaciones').value.trim();await api('admin_guardar_cierre',{p_fecha:date,p_turno:n,p_actor:state.session.responsable,p_rol:'usuario',p_snapshot:report,p_revision:data.revision,p_observaciones:report.observations||null,p_turno_id:state.session.turnoId});state.closedShiftsByDay[date]??=[];if(!state.closedShiftsByDay[date].includes(state.session.turno))state.closedShiftsByDay[date].push(state.session.turno);state.shiftSaleIds=[];state.session.loggedIn=false;state.session.responsable='';state.session.turnoId=null;$('loginResponsable').value='';saveState();renderAll();showToast('Cierre guardado; sesión de turno finalizada')}catch(e){showToast(e.message)}}
+ async function closeShift(){if(state.session.role!=='usuario')return;try{await ensureActiveShiftReportDate();await load(true);const date=getActiveShiftReportDayKey(),n=closingShiftNumber(state.session.turno),report=buildReport(date,n,true);report.observations=$('sheetObservaciones').value.trim();report.responsable=state.session.responsable;await api('admin_guardar_cierre',{p_fecha:date,p_turno:n,p_actor:state.session.responsable,p_rol:'usuario',p_snapshot:report,p_revision:data.revision,p_observaciones:report.observations||null,p_turno_id:state.session.turnoId});state.closedShiftsByDay[date]??=[];if(!state.closedShiftsByDay[date].includes(state.session.turno))state.closedShiftsByDay[date].push(state.session.turno);state.shiftSaleIds=[];clearInventarioSession(true);$('loginResponsable').value='';saveState();renderAll();showToast('Cierre guardado; sesión de turno finalizada')}catch(e){showToast(e.message)}}
  function paymentOptions(product,id){const el=$(id),prev=el.value;el.innerHTML='<option value="">Selecciona la forma de pago</option>'+[['YAPE','Yape'],['EFECTIVO','Efectivo'],['TARJETA','Tarjeta'],['OTRO','Otro medio']].map(([v,t])=>`<option value="${v}">${t}${isPaneton(product)?' — S/ '+(v==='YAPE'?'18.90':'19.90'):''}</option>`).join('');el.value=prev;}
  async function adminClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset;try{
   if(d.aiPane){go(d.aiPane);return}if(d.aiRange){range(d.aiRange);return}
@@ -4665,7 +4166,6 @@ body.ai-admin-view #kpiStrip{display:none}
   if(d.aiCloseView){await viewClosing(d.aiCloseView);return}
   if(d.aiApply){const c=data.conteos.find(c=>c.id===Number(d.aiApply));ask('Autorizar ajuste de inventario',`Conteo #${c.id}: ${c.detalles.filter(i=>i.diferencia!==0).length} producto(s) con diferencia. Se comprobará que el stock no haya cambiado.`,reason=>api('admin_aplicar_conteo',{p_id:c.id,p_actor:state.session.responsable,p_rol:state.session.role,p_motivo:reason}));return}
   if(d.aiCountDetail){const c=data.conteos.find(c=>c.id===Number(d.aiCountDetail));modal('Conteo #'+c.id,`<p class="ai-help">${esc(c.responsable)} · ${esc(c.motivo)} · ${c.estado}</p>`+table(['Producto','Sistema','Contado','Diferencia'],c.detalles.map(i=>`<tr><td>${esc(i.codigo+' — '+i.producto)}</td><td class="ai-num">${i.sistema}</td><td class="ai-num">${i.contado}</td><td class="ai-num">${i.diferencia>0?'+':''}${i.diferencia}</td></tr>`).join('')));return}
-  if(d.aiEvent){const a=events().find(a=>String(a.id)===d.aiEvent);modal(`Auditoría · ${a.tabla} #${a.registro_id}`,`<p class="ai-help">${esc(a.responsable)} · ${esc(a.motivo||'Sin motivo consignado')}</p><div class="ai-grid"><div><h3>Antes</h3><pre class="ai-json">${esc(JSON.stringify(a.antes,null,2))}</pre></div><div><h3>Después</h3><pre class="ai-json">${esc(JSON.stringify(a.despues,null,2))}</pre></div></div>`);return}
   if(d.aiAnnul){annul(d.aiAnnul,[Number(d.id)]);return}
   if(d.aiAlert){if(['agotado','bajo'].includes(d.aiAlert)){const rows=data.productos.filter(p=>status(p)===d.aiAlert);modal(d.aiAlert==='agotado'?'Productos agotados':'Productos en mínimo',table(['Producto','Stock actual','Ficha'],rows.map(p=>`<tr><td>${esc(p.cd+' - '+p.nombre)}</td><td class="ai-num">${p.stock}</td><td><button class="ai-link" data-ai-product="${p.id}">Ver ficha</button></td></tr>`).join('')))}else if(d.aiAlert==='boletas'){const rows=data.ventas.filter(v=>!v.anulado_en&&!String(v.cliente||'').includes('Boleta:'));modal('Boletas pendientes',table(['Fecha','Responsable','Importe','Ver jornada'],rows.map(v=>`<tr><td>${timeLabel(timestamp(v))}</td><td>${esc(v.responsable)}</td><td>${formatMoney(v.total)}</td><td><button class="ai-link" data-ai-sale-day="${day(timestamp(v))}">Ver historial</button></td></tr>`).join('')))}else{modal('Sesiones de turno abiertas',table(['Inicio','Turno','Responsable'],data.turnos.filter(t=>t.estado==='abierto').map(t=>`<tr><td>${timeLabel(t.fecha_inicio)}</td><td>${esc(t.nombre_turno)}</td><td>${esc(t.responsable)}</td></tr>`).join('')))}return}
   if(d.aiSaleDay){$('aiModal').classList.add('hidden');setTab('ventas');$('filterVentasFecha').value=d.aiSaleDay;renderVentas();return}
@@ -4678,7 +4178,7 @@ body.ai-admin-view #kpiStrip{display:none}
   $('aiRefresh').addEventListener('click',()=>transact(async()=>{},$('aiRefresh')));$('aiGoClosing').addEventListener('click',()=>$('btnOpenHistoricalClosing').click());$('aiExportMoves').addEventListener('click',exportMoves);$('aiModalClose').addEventListener('click',()=>$('aiModal').classList.add('hidden'));$('aiActionCancel').addEventListener('click',()=>{$('aiActionModal').classList.add('hidden');action=null});
   $('aiActionForm').addEventListener('submit',e=>{e.preventDefault();transact(async()=>{reasonCheck($('aiActionReason').value);await action?.($('aiActionReason').value.trim());$('aiActionModal').classList.add('hidden');action=null},$('aiActionConfirm'))});
   $('aiPeriod').addEventListener('submit',e=>{e.preventDefault();if(!$('aiFrom').value||!$('aiTo').value||$('aiFrom').value>$('aiTo').value||$('aiTo').value>today())return showToast('Selecciona un rango válido');movePage=auditPage=0;render()});
-  ['aiMoveProduct','aiMoveType','aiMoveShift','aiAuditTable'].forEach(id=>$(id).addEventListener('change',()=>{movePage=auditPage=0;render()}));['aiMoveSearch','aiAuditSearch'].forEach(id=>$(id).addEventListener('input',()=>{movePage=auditPage=0;render()}));
+  ['aiMoveProduct','aiMoveType','aiMoveShift'].forEach(id=>$(id).addEventListener('change',()=>{movePage=auditPage=0;render()}));['aiMoveSearch'].forEach(id=>$(id).addEventListener('input',()=>{movePage=auditPage=0;render()}));
   $('aiCountTable').addEventListener('input',e=>{const id=e.target.dataset.aiCount;if(!id)return;const p=data.productos.find(p=>String(p.id)===id);if(e.target.value==='')delete countDraft[id];else countDraft[id]={contado:Number(e.target.value),esperado:countDraft[id]?.esperado??p.stock};$('aiDiff_'+id).textContent=countDraft[id]?countDraft[id].contado-countDraft[id].esperado:'—'});
   $('aiCountForm').addEventListener('submit',e=>{e.preventDefault();transact(async()=>{const items=Object.entries(countDraft).map(([id,d])=>({producto_id:Number(id),...d}));if(!items.length)throw Error('Ingresa al menos un conteo físico');reasonCheck($('aiCountReason').value);await api('admin_guardar_conteo',{p_items:items,p_actor:state.session.responsable,p_rol:state.session.role,p_motivo:$('aiCountReason').value.trim()});countDraft={};$('aiCountReason').value=''},e.submitter)});
   document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action;if(b.id==='btnConfirmSellModal'){e.preventDefault();e.stopImmediatePropagation();transact(()=>saleFromForm(false),b)}else if(a==='delete-entry'||a==='delete-sale'){e.preventDefault();e.stopImmediatePropagation();load().then(()=>annul(a==='delete-sale'?'ventas':'entradas_stock',(b.dataset.groupIds||b.dataset.id).split(',').map(Number))).catch(err=>showToast(err.message))}else if(['btnZeroAllStock','btnSaveAllAdminStock'].includes(b.id)||a==='save-admin-stock'){e.preventDefault();e.stopImmediatePropagation();go('conteos');showToast('Utiliza el conteo físico con motivo para ajustar inventario')}else if(b.id==='btnAssignBulkBoleta'){e.preventDefault();e.stopImmediatePropagation();transact(async()=>{if(!isSuper()||!selectedSaleIdsForBoleta.size)throw Error('Selecciona ventas como superadministrador');if(!$('bulkBoletaInput').value.trim())throw Error('Indica la boleta');await updateReceipts([...selectedSaleIdsForBoleta],$('bulkBoletaInput').value);selectedSaleIdsForBoleta.clear();$('bulkBoletaInput').value=''},b)}},true);
@@ -4686,11 +4186,11 @@ body.ai-admin-view #kpiStrip{display:none}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('aiModal').classList.add('hidden');if(!busy)$('aiActionModal').classList.add('hidden')}});
   const oldOpen=openSellModal;openSellModal=function(p){oldOpen(p);paymentOptions(p,'sellModalPayment');updateSellModalUI()};
   renderAll=function(){baseRenderAll();const session=isAdmin()?state.session.responsable+'::'+state.session.role:'';if(session&&sessionKey!==session){sessionKey=session;go('resumen');void load(true).then(()=>{refreshCounters();baseRenderAll();render()}).catch(()=>render())}else if(!session){sessionKey=''}render()};
-  syncFromSupabase=async function(){if(!supabaseClient)return;try{await ensureActiveShiftReportDate();await load(true);refreshCounters();baseRenderAll();render()}catch(err){await baseSync();loadError=err.message;render();showToast(err.message)}};
+  syncFromSupabase=async function(){if(!supabaseClient||!inventarioToken())return;try{await ensureActiveShiftReportDate();await load(true);refreshCounters();baseRenderAll();render()}catch(err){loadError=err.message;render();if(inventarioToken())showToast(err.message)}};
   executeCloseShift=closeShift;
   getPendingShiftSales=function(){const ids=new Set(state.shiftSaleIds||[]),date=getActiveShiftReportDayKey();return state.ventas.filter(v=>!v.boleta&&(ids.has(v.id)||(data?.ventas.find(x=>x.id===v.id)?.turno_id&&data.ventas.find(x=>x.id===v.id).turno_id===state.session.turnoId)||(day(v.rawDate)===date&&v.turno===state.session.turno&&v.responsable===state.session.responsable)))};
  }
- window.adminApp={load,render,go,moves,buildReport,api,getData:()=>data,setPaymentOptions:paymentOptions,refreshCounters,consultClosing,saveClosing,viewClosing,isBusy:()=>busy,pending:()=>loading};document.body.appendChild($('aiModal'));document.body.appendChild($('aiActionModal'));mount();
+ window.adminApp={clearData(){data=null;loading=null;lastLoad=0;sessionKey='';loadError='';action=null;countDraft={};local={base:null,movimientos:[],auditoria:[],cierres:[],conteos:[]}},load,render,go,moves,buildReport,api,getData:()=>data,setPaymentOptions:paymentOptions,refreshCounters,consultClosing,saveClosing,viewClosing,isBusy:()=>busy,pending:()=>loading};document.body.appendChild($('aiModal'));document.body.appendChild($('aiActionModal'));mount();
 })();
 
     // Global navigation changes presentation only; original actions retain their handlers.
@@ -4702,11 +4202,11 @@ body.ai-admin-view #kpiStrip{display:none}
       const paneTitles = {
         resumen: 'Resumen', movimientos: 'Kardex de productos',
         conteos: 'Conteo y cuadre', cierres: 'Cierres guardados', reportes: 'Reportes',
-        auditoria: 'Auditoría', ajustes: 'Configuración', catalogo: 'Catálogo de productos',
+        ajustes: 'Configuración', catalogo: 'Catálogo de productos',
         entradas: 'Entradas y reposiciones', ventas: 'Historial de ventas',
         cierre: 'Consultar e imprimir cierre', vender: 'Productos y venta', 'mi-cierre': 'Cierre de mi turno'
       };
-      const paneRoutes = new Set(['resumen', 'movimientos', 'conteos', 'cierres', 'reportes', 'auditoria', 'ajustes']);
+      const paneRoutes = new Set(['resumen', 'movimientos', 'conteos', 'cierres', 'reportes', 'ajustes']);
       const compact = () => window.matchMedia ? window.matchMedia('(max-width:1050px)').matches : window.innerWidth <= 1050;
       let drawerOpen = false;
       let syncing = false;
@@ -4868,6 +4368,11 @@ body.ai-admin-view #kpiStrip{display:none}
     })();
 
     loadState();
+    clearSensitiveViews();
+    state.ventas=[];state.entradas=[];state.auditoria=[];
+    if(inventarioAccess)state.session={...inventarioAccess.session};else state.session={loggedIn:false,role:'usuario',responsable:'',turno:'',turnoId:null};
+    try{localStorage.removeItem(ADMIN_PASS_KEY);localStorage.removeItem('inventario_admin_integral_v1')}catch{}
+    saveState();
     renderAll();
     initSupabaseFromStorage();
 
@@ -4910,6 +4415,12 @@ function annualReport(year, result) {
       if(free){item.gifts+=qty;gifts+=qty}else{item.units+=qty;units+=qty;month.units+=qty;item.total+=Math.round(Number(line)*100)}
       products.set(code,item);
     }
+  }
+  if(result.summary){
+    const s=result.summary;count=Number(s.count);total=Math.round(Number(s.total)*100);units=Number(s.units);gifts=Number(s.gifts);voids=Number(s.voids);voidAmount=Math.round(Number(s.voidAmount)*100);
+    products.clear();for(const p of s.products)products.set(p.codigo,{code:p.codigo,name:p.nombre,units:Number(p.units),gifts:Number(p.gifts),total:Math.round(Number(p.total)*100)});
+    for(const m of s.months)Object.assign(months[m.mes-1],{seen:m.seen,count:Number(m.count),units:Number(m.units),total:Math.round(Number(m.total)*100)});
+    payments.clear();for(const m of result.payments||[])payments.set(m.pay,Math.round(Number(m.total)*100));
   }
   const fmtDate=d=>d.split('-').reverse().join('/');
   const dates=result.rows.map(v=>v.day).sort();
@@ -4961,8 +4472,7 @@ function annualReport(year, result) {
    try{
      if(!supabaseClient)throw Error('Conecta el sistema a Supabase para consultar y archivar el reporte anual.');
      status(confirming?'Archivando el reporte revisado…':'Consultando operaciones…');
-     const {data,error}=await supabaseClient.rpc('reporte_anual_grifo',args);
-     if(error)throw Error(error.code==='PGRST202'?'Ejecuta el SQL de instalación completa en Supabase para habilitar el reporte.':error.message);
+     const data=await window.adminApp.api('reporte_anual_grifo',args);
      if(ticket!==version||!dialog.open||!admin())return;
      report=data;approval.hidden=true;
      frame.srcdoc=annualReport(year,data);
