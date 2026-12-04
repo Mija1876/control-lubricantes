@@ -2772,38 +2772,7 @@ body.ai-admin-view #kpiStrip{display:none}
     });
     const modalPendingBoletas = document.getElementById('modalPendingBoletas');
 
-    async function executeCloseShift() {
-      try {
-        await ensureActiveShiftReportDate();
-      } catch (err) {
-        showToast('No se pudo recuperar la fecha del turno: ' + err.message);
-        return;
-      }
-      if (supabaseClient && state.session.turnoId) {
-        try {
-          const obs = document.getElementById('sheetObservaciones').value.trim();
-          await supabaseClient
-            .from('turnos')
-            .update({ estado: 'cerrado', fecha_cierre: new Date().toISOString(), observaciones: obs || null })
-            .eq('id', state.session.turnoId);
-        } catch (err) {}
-      }
-      if (state.session.role === 'usuario' && state.session.turno) {
-        const targetKey = getActiveShiftReportDayKey();
-        if (!state.closedShiftsByDay) state.closedShiftsByDay = {};
-        const arr = state.closedShiftsByDay[targetKey] || [];
-        if (!arr.includes(state.session.turno)) arr.push(state.session.turno);
-        state.closedShiftsByDay[targetKey] = arr;
-      }
-      state.shiftSaleIds = [];
-      state.session.loggedIn = false;
-      state.session.responsable = '';
-      state.session.turnoId = null;
-      document.getElementById('loginResponsable').value = '';
-      saveState();
-      renderAll();
-      showToast('Turno cerrado correctamente. Listo para el siguiente turno.');
-    }
+    async function executeCloseShift(){return window.adminApp.beginClosing()}
 
     function getPendingShiftSales() {
       const dayStartMs = new Date(getOperationalDayStartISO()).getTime();
@@ -2817,104 +2786,9 @@ body.ai-admin-view #kpiStrip{display:none}
       });
     }
 
-    document.getElementById('btnCloseShift').addEventListener('click', async () => {
-      if (state.session.role !== 'usuario') return;
-      if (supabaseClient) await syncFromSupabase();
-      const pending = getPendingShiftSales();
-      if (pending.length === 0) {
-        await executeCloseShift();
-        return;
-      }
-
-      const pendingOffers = pending.filter(v => Number(v.total) === 0);
-      const pendingPaid = pending.filter(v => Number(v.total) > 0);
-      const listEl = document.getElementById('pendingBoletasList');
-      let html = '';
-
-      if (pendingOffers.length > 0) {
-        const offerSummary = pendingOffers.map(o => o.cliente.replace('OFERTA GRATIS ', '')).join(', ');
-        html += `
-          <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-amber-900">Ofertas GRATIS del turno (S/ 0.00)</div>
-              <div class="text-[11px] text-amber-800 truncate">${offerSummary}</div>
-            </div>
-            <input type="text" required data-boleta-group="offers" placeholder="N° Boleta ofertas" class="w-full sm:w-44 shrink-0 px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs sm:text-sm uppercase focus:outline-none focus:ring-2 focus:ring-amber-500" />
-          </div>
-        `;
-      }
-
-      pendingPaid.forEach(v => {
-        const desc = (v.items || []).map(i => `${i.cd} ${i.nombre} x${i.cantidad}`).join(', ') || v.cliente;
-        html += `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-slate-900">${desc}</div>
-              <div class="text-[11px] font-semibold text-indigo-600">${formatMoney(v.total)}</div>
-            </div>
-            <input type="text" required data-boleta-sale-id="${v.id}" placeholder="N° Boleta" class="w-full sm:w-44 shrink-0 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        `;
-      });
-
-      listEl.innerHTML = html;
-      modalPendingBoletas.classList.remove('hidden');
-    });
-
-    document.getElementById('btnClosePendingBoletas').addEventListener('click', () => modalPendingBoletas.classList.add('hidden'));
-    document.getElementById('btnCancelPendingBoletas').addEventListener('click', () => modalPendingBoletas.classList.add('hidden'));
-
-    document.getElementById('formPendingBoletas').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pending = getPendingShiftSales();
-      const offerInput = document.querySelector('#pendingBoletasList input[data-boleta-group="offers"]');
-      const offerBoleta = offerInput ? offerInput.value.trim().toUpperCase() : '';
-      if (offerInput && !offerBoleta) {
-        showToast('Ingresa el N° de boleta para las ofertas');
-        return;
-      }
-      const paidCheck = Array.from(document.querySelectorAll('#pendingBoletasList input[data-boleta-sale-id]'));
-      if (paidCheck.some(inp => !inp.value.trim())) {
-        showToast('Completa todos los números de boleta antes de cerrar el turno');
-        return;
-      }
-
-      try {
-        if (offerInput && offerBoleta) {
-          const pendingOffers = pending.filter(v => Number(v.total) === 0);
-          for (const v of pendingOffers) {
-            const newCliente = `${v.cliente} | Boleta: ${offerBoleta}`;
-            if (supabaseClient) {
-              const { error } = await supabaseClient.from('ventas').update({ cliente: newCliente }).eq('id', v.id);
-              if (error) throw error;
-            }
-            v.cliente = newCliente;
-            v.boleta = offerBoleta;
-          }
-        }
-
-        const paidInputs = document.querySelectorAll('#pendingBoletasList input[data-boleta-sale-id]');
-        for (const inp of paidInputs) {
-          const saleId = Number(inp.dataset.boletaSaleId);
-          const boletaVal = inp.value.trim().toUpperCase();
-          const sale = state.ventas.find(v => v.id === saleId);
-          if (sale && boletaVal) {
-            const newCliente = `Boleta: ${boletaVal}`;
-            if (supabaseClient) {
-              const { error } = await supabaseClient.from('ventas').update({ cliente: newCliente }).eq('id', saleId);
-              if (error) throw error;
-            }
-            sale.cliente = newCliente;
-            sale.boleta = boletaVal;
-          }
-        }
-
-        modalPendingBoletas.classList.add('hidden');
-        await executeCloseShift();
-      } catch (err) {
-        showToast('Error al guardar boletas: ' + err.message);
-      }
-    });
+    document.getElementById('btnCloseShift').addEventListener('click',()=>window.adminApp.beginClosing());
+    for(const id of ['btnClosePendingBoletas','btnCancelPendingBoletas'])document.getElementById(id).addEventListener('click',()=>{if(!window.adminApp.isBusy())modalPendingBoletas.classList.add('hidden')});
+    document.getElementById('formPendingBoletas').addEventListener('submit',event=>window.adminApp.completeClosing(event));
 
     document.getElementById('searchProduct').addEventListener('input', renderProducts);
     document.getElementById('filterCategory').addEventListener('change', renderProducts);
@@ -4089,7 +3963,98 @@ body.ai-admin-view #kpiStrip{display:none}
  function detailProduct(id){const p=data.productos.find(p=>String(p.id)===String(id));if(!p)return;const ms=moves().filter(m=>m.producto_id===p.id).sort((a,b)=>new Date(b.registrado_en)-new Date(a.registrado_en));modal(`${p.cd} — ${p.nombre}`,`<div class="ai-detail-grid"><div>Stock actual<strong>${p.stock}</strong></div><div>Stock mínimo<strong>${p.stock_minimo||0}</strong></div><div>Precio<strong style="font-size:14px">${esc(productPriceLabel(p))}</strong></div></div><div class="ai-toolbar"><button class="ai-btn ai-primary" data-ai-product-moves="${p.id}">Ver Kardex completo</button><button class="ai-btn" data-ai-product-count="${p.id}">Registrar conteo</button><button class="ai-btn" data-ai-product-entry="${p.id}">Agregar reposición</button></div>${table(['Fecha','Tipo','Cantidad','Saldo'],ms.slice(0,8).map(m=>`<tr><td>${timeLabel(m.fecha_efectiva)}</td><td>${tag(m.tipo)}</td><td class="ai-num">${m.cantidad>0?'+':''}${m.cantidad}</td><td class="ai-num">${m.saldo_despues}${m.historico?'<small>Reconstruido</small>':''}</td></tr>`).join(''))}`)}
  function ask(name,description,fn){action=fn;$('aiActionTitle').textContent=name;$('aiActionDescription').textContent=description;$('aiActionReason').value='';$('aiActionModal').classList.remove('hidden');$('aiActionReason').focus()}
  function reasonCheck(s){if(String(s||'').trim().length<5)throw Error('Escribe un motivo de al menos cinco caracteres')}
- async function transact(fn,button){if(busy)return;busy=true;if(button)button.disabled=true;try{await fn();lastLoad=0;await load(true);refreshCounters();baseRenderAll();render();showToast('Operación guardada; movimientos actualizados')}catch(e){showToast(e.message)}finally{busy=false;if(button)button.disabled=false;render()}}
+ // One active write at a time; a completed sale cannot be submitted again.
+ let modalSaleConsumed=false,adminSaleConsumed=false;
+ function lockWriteControls(button){
+  const root=button?.id==='btnConfirmSellModal'?$('modalSellConfirm'):button?.closest('form');
+  const nodes=new Set([button,$('btnCloseShift'),$('btnSwitchShift'),$('btnConfirmSellModal')]);
+  for(const scope of [root,$('modalPendingBoletas')])if(scope)for(const el of scope.querySelectorAll('button,input,select,textarea'))nodes.add(el);
+  const saved=[...nodes].filter(Boolean).map(el=>({el,disabled:el.disabled}));
+  for(const {el} of saved)el.disabled=true;
+  const text=button?.textContent;
+  if(button){button.textContent='Guardando…';button.setAttribute('aria-busy','true')}
+  return ()=>{
+   for(const {el,disabled} of saved)el.disabled=disabled;
+   if(button){button.textContent=text;button.setAttribute('aria-busy','false')}
+   if(adminSaleConsumed){const submit=$('formAdminAddSale').querySelector('button[type="submit"]');if(submit)submit.disabled=true}
+   if(modalSaleConsumed)$('btnConfirmSellModal').disabled=true;
+  };
+ }
+ function resetSaleGuards(){
+  modalSaleConsumed=false;adminSaleConsumed=false;currentSellProd=null;
+  modalPendingBoletas.classList.add('hidden');$('pendingBoletasList').innerHTML='';
+  const submit=$('formAdminAddSale').querySelector('button[type="submit"]');if(submit)submit.disabled=false;
+ }
+ async function transact(fn,button){
+  if(busy)return false;
+  busy=true;const unlock=lockWriteControls(button);let saved=false;
+  try{
+   await fn();saved=true;lastLoad=0;await load(true);refreshCounters();baseRenderAll();render();
+   showToast('Operación guardada; movimientos actualizados');return true;
+  }catch(error){
+   showToast(saved?'La operación se guardó. No se pudo actualizar la vista; pulsa Actualizar datos.':error.message);
+   return false;
+  }finally{busy=false;unlock();render()}
+ }
+ function pendingReceiptsView(){
+  const previous=new Map([...$('pendingBoletasList').querySelectorAll('input[data-boleta-sale-id]')].map(el=>[el.dataset.boletaSaleId,el.value]));
+  const oldOffer=$('pendingBoletasList').querySelector('input[data-boleta-group="offers"]')?.value||'';
+  const pending=getPendingShiftSales(),offers=pending.filter(v=>Number(v.total)===0),paid=pending.filter(v=>Number(v.total)>0);
+  let html='';
+  if(offers.length)html+=`<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 space-y-2"><div class="text-xs font-bold text-amber-900">Ofertas GRATIS del turno (S/ 0.00)</div><div class="text-xs text-amber-800">${esc(offers.map(v=>v.cliente).join(', '))}</div><input type="text" required data-boleta-group="offers" value="${esc(oldOffer)}" placeholder="N° Boleta ofertas" class="w-full px-3 py-2 rounded-lg border border-amber-300 uppercase" /></div>`;
+  for(const v of paid){
+   const desc=(v.items||[]).map(i=>`${i.cd} ${i.nombre} x${i.cantidad}`).join(', ')||v.cliente;
+   html+=`<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2"><div class="text-xs font-bold text-slate-900">${esc(desc)}</div><div class="text-xs font-semibold text-indigo-600">${formatMoney(v.total)}</div><input type="text" required data-boleta-sale-id="${v.id}" value="${esc(previous.get(String(v.id))||'')}" placeholder="N° Boleta" class="w-full px-3 py-2 rounded-lg border border-slate-300 uppercase" /></div>`;
+  }
+  $('pendingBoletasList').innerHTML=html;
+  modalPendingBoletas.classList.remove('hidden');
+ }
+ async function closingTransaction(fn,button){
+  if(busy||!state.session.loggedIn||state.session.role!=='usuario')return false;
+  busy=true;const unlock=lockWriteControls(button||$('btnCloseShift'));
+  try{await fn();return true}catch(error){showToast(error.message);return false}
+  finally{busy=false;unlock();render()}
+ }
+ async function beginClosing(){
+  return closingTransaction(async()=>{
+   await load(true);
+   if(getPendingShiftSales().length){pendingReceiptsView();return}
+   await closeShift();
+  },$('btnCloseShift'));
+ }
+ async function completeClosing(event){
+  event.preventDefault();
+  return closingTransaction(async()=>{
+   await load(true);
+   const pending=getPendingShiftSales(),groups=new Map();
+   const offer=$('pendingBoletasList').querySelector('input[data-boleta-group="offers"]');
+   const paid=new Map([...$('pendingBoletasList').querySelectorAll('input[data-boleta-sale-id]')].map(el=>[Number(el.dataset.boletaSaleId),el]));
+   for(const sale of pending){
+    const input=Number(sale.total)===0?offer:paid.get(Number(sale.id));
+    const receipt=input?.value.trim().toUpperCase();
+    if(!receipt){pendingReceiptsView();throw Error('Completa todas las boletas pendientes antes de cerrar el turno.')}
+    if(!groups.has(receipt))groups.set(receipt,[]);
+    groups.get(receipt).push(Number(sale.id));
+   }
+   for(const [receipt,ids] of groups)await updateReceipts(ids,receipt);
+   await closeShift();
+  },event.submitter||$('formPendingBoletas').querySelector('button[type="submit"]'));
+ }
+ async function closeShift(){
+  await load(true);await ensureActiveShiftReportDate();
+  if(getPendingShiftSales().length){pendingReceiptsView();throw Error('Quedan boletas pendientes. Complétalas para cerrar el turno.')}
+  const date=getActiveShiftReportDayKey(),n=closingShiftNumber(state.session.turno),report=buildReport(date,n,true);
+  report.observations=$('sheetObservaciones').value.trim();report.responsable=state.session.responsable;
+  await api('admin_guardar_cierre',{p_fecha:date,p_turno:n,p_actor:state.session.responsable,p_rol:'usuario',p_snapshot:report,p_revision:data.revision,p_observaciones:report.observations||null,p_turno_id:state.session.turnoId});
+  state.closedShiftsByDay[date]??=[];
+  if(!state.closedShiftsByDay[date].includes(state.session.turno))state.closedShiftsByDay[date].push(state.session.turno);
+  state.shiftSaleIds=[];clearInventarioSession(true);
+  selectedLoginShift=names[n%3+1];setLoginRole('usuario');
+  $('loginResponsable').value='';$('pendingBoletasList').innerHTML='';modalPendingBoletas.classList.add('hidden');
+  setTab('catalogo');saveState();renderAll();
+  showToast('Turno cerrado. Ingresa el responsable del siguiente turno.');
+ }
+
  function annul(tabla,ids){if(!isSuper())return showToast('Solo el superadministrador puede anular');if(!data)return showToast('Actualiza los datos primero');if(!['ventas','entradas_stock'].includes(tabla))return;const rows=tabla==='ventas'?data.ventas:data.entradas,active=[...new Set(ids.map(Number))].filter(id=>rows.some(x=>x.id===id&&!x.anulado_en));if(!active.length)return showToast('No hay operaciones activas seleccionadas');ask('Anular operación',`Se conservarán ${active.length} registro(s), su motivo y la reversión de stock. La operación quedará en el Kardex y la auditoría.`,async reason=>{await api('admin_anular',{p_tabla:tabla,p_ids:active,p_motivo:reason,p_actor:state.session.responsable,p_rol:state.session.role});$('aiModal').classList.add('hidden');$('modalDeleteSale').classList.add('hidden')})}
  // The ledger retains original operations and reversals for audit. Closing reports
  // reflect the current operative records, without counting either side of a void.
@@ -4137,7 +4102,10 @@ body.ai-admin-view #kpiStrip{display:none}
   if(name==='admin_actualizar_boletas'){if(!isSuper())throw Error('Solo superadministrador');for(const id of a.p_ids){const v=state.ventas.find(v=>v.id===id);if(!v||v.anulado_en)continue;const before={...v};v.cliente=String(v.cliente||'').replace(/\s*\|?\s*Boleta:.*$/,'').trim()+(a.p_boleta?' | Boleta: '+a.p_boleta:'');v.boleta=a.p_boleta;localAudit('ventas',id,'UPDATE',before,v,'Corrección de boleta')}persist();return;}
   throw Error('Operación no disponible');
  }
- async function saleFromForm(admin){await load();const p=state.products.find(p=>p.id===Number(admin?$('adminSaleProduct').value:currentSellProd?.id));if(!p)throw Error('Selecciona un producto');const qty=Number(admin?$('adminSaleQty').value:$('sellModalQty').value),free=admin?$('adminSaleIsOffer').checked&&['O1','O2'].includes(p.cd):sellMode==='offer'&&['O1','O2'].includes(p.cd),pay=(admin?$('adminSalePayment'):$('sellModalPayment')).value,receipt=(admin?$('adminSaleBoleta'):$('sellModalBoleta')).value.trim().toUpperCase();if(!Number.isInteger(qty)||qty<1)throw Error('Cantidad no válida');if(!free&&!['YAPE','EFECTIVO','TARJETA','OTRO'].includes(pay))throw Error('Selecciona la forma de pago');const catalogAdmin = !admin && isAdmin();
+ async function saleFromForm(admin){
+ if(admin?adminSaleConsumed:modalSaleConsumed)throw Error('Esta venta ya se guardó. Inicia una nueva venta para continuar.');
+ if(!admin&&(!currentSellProd||$('modalSellConfirm').classList.contains('hidden')))throw Error('Abre una nueva venta desde el catálogo.');
+ await load();const p=state.products.find(p=>p.id===Number(admin?$('adminSaleProduct').value:currentSellProd?.id));if(!p)throw Error('Selecciona un producto');const qty=Number(admin?$('adminSaleQty').value:$('sellModalQty').value),free=admin?$('adminSaleIsOffer').checked&&['O1','O2'].includes(p.cd):sellMode==='offer'&&['O1','O2'].includes(p.cd),pay=(admin?$('adminSalePayment'):$('sellModalPayment')).value,receipt=(admin?$('adminSaleBoleta'):$('sellModalBoleta')).value.trim().toUpperCase();if(!Number.isInteger(qty)||qty<1)throw Error('Cantidad no válida');if(!free&&!['YAPE','EFECTIVO','TARJETA','OTRO'].includes(pay))throw Error('Selecciona la forma de pago');const catalogAdmin = !admin && isAdmin();
  const now = new Date().toISOString();
  const n = admin ? closingShiftNumber($('adminSaleShift').value)
    : catalogAdmin ? shiftAt(now) : closingShiftNumber(state.session.turno);
@@ -4147,12 +4115,11 @@ body.ai-admin-view #kpiStrip{display:none}
    const openShift = (data.turnos || []).find(t => t.estado === 'abierto' && numTurn(t) === n && day(t.fecha_inicio) === day(now));
    turnoId = openShift?.id ?? null;
  }
- if(admin&&(!isAdmin()||!dt||dt>today()))throw Error('Fecha o perfil no válido');const ref=await api('admin_registrar_venta',{p_producto_id:p.id,p_cantidad:qty,p_responsable:admin?$('adminSaleResp').value.trim().toUpperCase():state.session.responsable,p_actor:state.session.responsable,p_rol:state.session.role,p_turno_id:turnoId,p_cliente:receipt?'Boleta: '+receipt:null,p_medio_pago:free?'CORTESIA':pay,p_cortesia:free,p_fecha:dt,p_turno:n});if(!admin){if (!catalogAdmin) {state.shiftSaleIds??=[];state.shiftSaleIds.push(Number(ref));}$('modalSellConfirm').classList.add('hidden')}else{$('adminSaleQty').value='1';$('adminSaleBoleta').value='';}persistCore();}
+ if(admin&&(!isAdmin()||!dt||dt>today()))throw Error('Fecha o perfil no válido');const ref=await api('admin_registrar_venta',{p_producto_id:p.id,p_cantidad:qty,p_responsable:admin?$('adminSaleResp').value.trim().toUpperCase():state.session.responsable,p_actor:state.session.responsable,p_rol:state.session.role,p_turno_id:turnoId,p_cliente:receipt?'Boleta: '+receipt:null,p_medio_pago:free?'CORTESIA':pay,p_cortesia:free,p_fecha:dt,p_turno:n});if(admin)adminSaleConsumed=true;else{modalSaleConsumed=true;currentSellProd=null}if(!admin){if (!catalogAdmin) {state.shiftSaleIds??=[];state.shiftSaleIds.push(Number(ref));}$('modalSellConfirm').classList.add('hidden')}else{$('adminSaleQty').value='1';$('adminSaleBoleta').value='';}persistCore();}
  function persistCore(){saveState()}
  async function entryFromForm(modal){await load();const id=Number($(modal?'modalProdSelect':'entradaProducto').value),qty=Number($(modal?'modalProdQty':'entradaCantidad').value),actor=$(modal?'modalProdResp':'entradaResponsable').value.trim().toUpperCase();if(!Number.isInteger(qty)||qty<=0||!actor)throw Error('Indica cantidad y responsable');await api('admin_registrar_entrada',{p_producto_id:id,p_cantidad:qty,p_responsable:actor,p_actor:state.session.responsable,p_rol:state.session.role,p_turno_id:state.session.turnoId,p_nota:modal?'Ingreso de stock':$('entradaNota').value.trim()||null});if(modal){$('modalProduct').classList.add('hidden');$('modalProdQty').value=''}else{$('entradaCantidad').value='';$('entradaNota').value=''}}
  async function fixEntry(){if(!isAdmin())throw Error('Acceso no permitido');await api('admin_corregir_entrada',{p_id:Number($('fixEntrySelect').value),p_cantidad:Number($('fixEntryNewQty').value),p_actor:state.session.responsable,p_rol:state.session.role,p_motivo:$('fixEntryReason').value.trim()});$('modalFixEntry').classList.add('hidden');$('fixEntryReason').value=''}
  async function updateReceipts(ids,value){await api('admin_actualizar_boletas',{p_ids:ids.map(Number),p_boleta:value.trim().toUpperCase(),p_actor:state.session.responsable,p_rol:state.session.role});}
- async function closeShift(){if(state.session.role!=='usuario')return;try{await ensureActiveShiftReportDate();await load(true);const date=getActiveShiftReportDayKey(),n=closingShiftNumber(state.session.turno),report=buildReport(date,n,true);report.observations=$('sheetObservaciones').value.trim();report.responsable=state.session.responsable;await api('admin_guardar_cierre',{p_fecha:date,p_turno:n,p_actor:state.session.responsable,p_rol:'usuario',p_snapshot:report,p_revision:data.revision,p_observaciones:report.observations||null,p_turno_id:state.session.turnoId});state.closedShiftsByDay[date]??=[];if(!state.closedShiftsByDay[date].includes(state.session.turno))state.closedShiftsByDay[date].push(state.session.turno);state.shiftSaleIds=[];clearInventarioSession(true);$('loginResponsable').value='';saveState();renderAll();showToast('Cierre guardado; sesión de turno finalizada')}catch(e){showToast(e.message)}}
  function paymentOptions(product,id){const el=$(id),prev=el.value;el.innerHTML='<option value="">Selecciona la forma de pago</option>'+[['YAPE','Yape'],['EFECTIVO','Efectivo'],['TARJETA','Tarjeta'],['OTRO','Otro medio']].map(([v,t])=>`<option value="${v}">${t}${isPaneton(product)?' — S/ '+(v==='YAPE'?'18.90':'19.90'):''}</option>`).join('');el.value=prev;}
  async function adminClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset;try{
   if(d.aiPane){go(d.aiPane);return}if(d.aiRange){range(d.aiRange);return}
@@ -4182,15 +4149,16 @@ body.ai-admin-view #kpiStrip{display:none}
   $('aiCountTable').addEventListener('input',e=>{const id=e.target.dataset.aiCount;if(!id)return;const p=data.productos.find(p=>String(p.id)===id);if(e.target.value==='')delete countDraft[id];else countDraft[id]={contado:Number(e.target.value),esperado:countDraft[id]?.esperado??p.stock};$('aiDiff_'+id).textContent=countDraft[id]?countDraft[id].contado-countDraft[id].esperado:'—'});
   $('aiCountForm').addEventListener('submit',e=>{e.preventDefault();transact(async()=>{const items=Object.entries(countDraft).map(([id,d])=>({producto_id:Number(id),...d}));if(!items.length)throw Error('Ingresa al menos un conteo físico');reasonCheck($('aiCountReason').value);await api('admin_guardar_conteo',{p_items:items,p_actor:state.session.responsable,p_rol:state.session.role,p_motivo:$('aiCountReason').value.trim()});countDraft={};$('aiCountReason').value=''},e.submitter)});
   document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action;if(b.id==='btnConfirmSellModal'){e.preventDefault();e.stopImmediatePropagation();transact(()=>saleFromForm(false),b)}else if(a==='delete-entry'||a==='delete-sale'){e.preventDefault();e.stopImmediatePropagation();load().then(()=>annul(a==='delete-sale'?'ventas':'entradas_stock',(b.dataset.groupIds||b.dataset.id).split(',').map(Number))).catch(err=>showToast(err.message))}else if(['btnZeroAllStock','btnSaveAllAdminStock'].includes(b.id)||a==='save-admin-stock'){e.preventDefault();e.stopImmediatePropagation();go('conteos');showToast('Utiliza el conteo físico con motivo para ajustar inventario')}else if(b.id==='btnAssignBulkBoleta'){e.preventDefault();e.stopImmediatePropagation();transact(async()=>{if(!isSuper()||!selectedSaleIdsForBoleta.size)throw Error('Selecciona ventas como superadministrador');if(!$('bulkBoletaInput').value.trim())throw Error('Indica la boleta');await updateReceipts([...selectedSaleIdsForBoleta],$('bulkBoletaInput').value);selectedSaleIdsForBoleta.clear();$('bulkBoletaInput').value=''},b)}},true);
-  document.addEventListener('submit',e=>{const id=e.target.id,handlers={formAdminAddSale:()=>saleFromForm(true),formEntrada:()=>entryFromForm(false),formAddProduct:()=>entryFromForm(true),formFixEntry:fixEntry,formHistoricalClosing:consultClosing,formEditBoleta:async()=>{if(!isSuper())throw Error('Acceso no permitido');await updateReceipts(saleIdsEditingBoleta,$('editBoletaInput').value);$('modalEditBoleta').classList.add('hidden')}};if(!handlers[id])return;e.preventDefault();e.stopImmediatePropagation();transact(handlers[id],e.submitter)},true);
+  document.addEventListener('submit',e=>{const id=e.target.id,handlers={formAdminAddSale:()=>saleFromForm(true),formEntrada:()=>entryFromForm(false),formAddProduct:()=>entryFromForm(true),formFixEntry:fixEntry,formHistoricalClosing:consultClosing,formEditBoleta:async()=>{if(!isSuper())throw Error('Acceso no permitido');await updateReceipts(saleIdsEditingBoleta,$('editBoletaInput').value);$('modalEditBoleta').classList.add('hidden')}};if(!handlers[id])return;e.preventDefault();e.stopImmediatePropagation();transact(handlers[id],e.submitter||e.target.querySelector('button[type="submit"]'))},true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('aiModal').classList.add('hidden');if(!busy)$('aiActionModal').classList.add('hidden')}});
-  const oldOpen=openSellModal;openSellModal=function(p){oldOpen(p);paymentOptions(p,'sellModalPayment');updateSellModalUI()};
+  const oldOpen=openSellModal;openSellModal=function(p){if(busy)return;modalSaleConsumed=false;oldOpen(p);paymentOptions(p,'sellModalPayment');updateSellModalUI()};
   renderAll=function(){baseRenderAll();const session=isAdmin()?state.session.responsable+'::'+state.session.role:'';if(session&&sessionKey!==session){sessionKey=session;go('resumen');void load(true).then(()=>{refreshCounters();baseRenderAll();render()}).catch(()=>render())}else if(!session){sessionKey=''}render()};
   syncFromSupabase=async function(){if(!supabaseClient||!inventarioToken())return;try{await ensureActiveShiftReportDate();await load(true);refreshCounters();baseRenderAll();render()}catch(err){loadError=err.message;render();if(inventarioToken())showToast(err.message)}};
-  executeCloseShift=closeShift;
+  executeCloseShift=()=>closingTransaction(closeShift);
+  for(const type of ['input','change'])$('formAdminAddSale').addEventListener(type,()=>{if(!busy){adminSaleConsumed=false;$('formAdminAddSale').querySelector('button[type="submit"]').disabled=false}});
   getPendingShiftSales=function(){const ids=new Set(state.shiftSaleIds||[]),date=getActiveShiftReportDayKey();return state.ventas.filter(v=>!v.boleta&&(ids.has(v.id)||(data?.ventas.find(x=>x.id===v.id)?.turno_id&&data.ventas.find(x=>x.id===v.id).turno_id===state.session.turnoId)||(day(v.rawDate)===date&&v.turno===state.session.turno&&v.responsable===state.session.responsable)))};
  }
- window.adminApp={clearData(){data=null;loading=null;lastLoad=0;sessionKey='';loadError='';action=null;countDraft={};local={base:null,movimientos:[],auditoria:[],cierres:[],conteos:[]}},load,render,go,moves,buildReport,api,getData:()=>data,setPaymentOptions:paymentOptions,refreshCounters,consultClosing,saveClosing,viewClosing,isBusy:()=>busy,pending:()=>loading};document.body.appendChild($('aiModal'));document.body.appendChild($('aiActionModal'));mount();
+ window.adminApp={beginClosing,completeClosing,clearData(){resetSaleGuards();data=null;loading=null;lastLoad=0;sessionKey='';loadError='';action=null;countDraft={};local={base:null,movimientos:[],auditoria:[],cierres:[],conteos:[]}},load,render,go,moves,buildReport,api,getData:()=>data,setPaymentOptions:paymentOptions,refreshCounters,consultClosing,saveClosing,viewClosing,isBusy:()=>busy,pending:()=>loading};document.body.appendChild($('aiModal'));document.body.appendChild($('aiActionModal'));mount();
 })();
 
     // Global navigation changes presentation only; original actions retain their handlers.
