@@ -474,7 +474,7 @@ body.ai-admin-view #kpiStrip{display:none}
   <div id="aiError" class="ai-warning hidden" role="alert"></div>
   <form id="aiPeriod" class="ai-toolbar"><div><label for="aiFrom">Desde</label><input id="aiFrom" type="date" required></div><div><label for="aiTo">Hasta</label><input id="aiTo" type="date" required></div><button class="ai-btn ai-primary" type="submit">Consultar</button><div class="ai-quick"><button type="button" data-ai-range="hoy">Hoy</button><button type="button" data-ai-range="ayer">Ayer</button><button type="button" data-ai-range="semana">7 días</button><button type="button" data-ai-range="todo">Todo</button></div><span id="aiPeriodLabel"></span></form>
   <section id="aiPane_resumen" class="ai-pane"><div id="aiKpis" class="ai-kpis"></div><div class="ai-grid"><article class="ai-card"><div class="ai-card-title"><h3>Ventas por jornada</h3><span>Últimas 14 jornadas con ventas</span></div><div id="aiChart" class="ai-chart"></div></article><article class="ai-card"><div class="ai-card-title"><h3>Medios de pago</h3><span>Importes netos del período</span></div><div id="aiPayments"></div></article></div><div class="ai-grid"><article class="ai-card"><h3>Atención y pendientes</h3><div id="aiAlerts"></div></article><article class="ai-card"><h3>Últimos movimientos del período</h3><div id="aiRecent"></div></article></div></section>
-  <section id="aiPane_movimientos" class="ai-pane hidden"><div class="ai-card"><div class="ai-toolbar"><div class="ai-grow"><label for="aiMoveProduct">Producto</label><select id="aiMoveProduct"></select></div><div><label for="aiMoveType">Movimiento</label><select id="aiMoveType"><option value="">Todos</option><option>VENTA</option><option>CORTESIA</option><option>ENTRADA</option><option>AJUSTE_CONTEO</option><option>CORRECCION_ENTRADA</option><option>ANULACION_VENTA</option><option>ANULACION_CORTESIA</option><option>ANULACION_ENTRADA</option><option>AJUSTE_DIRECTO</option></select></div><div><label for="aiMoveShift">Turno</label><select id="aiMoveShift"><option value="">Todos</option><option value="1">Mañana</option><option value="2">Tarde</option><option value="3">Noche</option></select></div><div><label for="aiMoveSearch">Responsable o comprobante</label><input id="aiMoveSearch" placeholder="Buscar…"></div><button id="aiExportMoves" type="button" class="ai-btn">Exportar CSV</button></div><p class="ai-help">Stock antes/después corresponde al momento de registro. Los movimientos previos a esta actualización tienen saldos reconstruidos, no un conteo físico certificado.</p><div id="aiMovesTable"></div><div id="aiMovesPager" class="ai-pager"></div></div></section>
+  <section id="aiPane_movimientos" class="ai-pane hidden"><div class="ai-card"><div class="ai-toolbar"><div class="ai-grow"><label for="aiMoveProduct">Producto</label><select id="aiMoveProduct"></select></div><div><label for="aiMoveType">Movimiento</label><select id="aiMoveType"><option value="">Todos</option><option>VENTA</option><option>CORTESIA</option><option>ENTRADA</option><option>AJUSTE_CONTEO</option><option>CORRECCION_ENTRADA</option><option>ANULACION_VENTA</option><option>ANULACION_CORTESIA</option><option>ANULACION_ENTRADA</option><option>AJUSTE_DIRECTO</option></select></div><div><label for="aiMoveShift">Turno</label><select id="aiMoveShift"><option value="">Todos</option><option value="1">Mañana</option><option value="2">Tarde</option><option value="3">Noche</option></select></div><div><label for="aiMoveSearch">Responsable o comprobante</label><input id="aiMoveSearch" placeholder="Buscar…"></div><button id="aiExportMoves" type="button" class="ai-btn">Descargar Excel (.xlsx)</button></div><p class="ai-help">Stock antes/después corresponde al momento de registro. Los movimientos previos a esta actualización tienen saldos reconstruidos, no un conteo físico certificado.</p><div id="aiMovesTable"></div><div id="aiMovesPager" class="ai-pager"></div></div></section>
   <section id="aiPane_conteos" class="ai-pane hidden"><form id="aiCountForm" class="ai-card"><h3>Comparar inventario físico</h3><p class="ai-help">Ingresa solo los productos que contaste. Guardar crea un conteo pendiente para revisión y autorización. Si el stock cambia, se debe contar nuevamente.</p><div id="aiCountTable"></div><div class="ai-toolbar"><div class="ai-grow"><label for="aiCountReason">Motivo o referencia del conteo</label><input id="aiCountReason" required minlength="5" placeholder="Ej.: conteo al recibir el almacén"></div><button type="submit" class="ai-btn ai-primary">Guardar conteo pendiente</button></div></form><article class="ai-card"><h3>Conteos registrados</h3><div id="aiCountsHistory"></div></article></section>
   <section id="aiPane_cierres" class="ai-pane hidden"><article class="ai-card"><div class="ai-card-title"><div><h3>Archivo de cierres</h3><p class="ai-help">Cada cierre se conserva como fue confirmado. Las operaciones posteriores quedan en movimientos y auditoría.</p></div><button type="button" id="aiGoClosing" class="ai-btn ai-primary">Consultar fecha y turno</button></div><div id="aiClosingsTable"></div></article></section>
   
@@ -521,8 +521,8 @@ body.ai-admin-view #kpiStrip{display:none}
             <button id="btnLoadMonthlyReport" type="button" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
               Actualizar Reporte
             </button>
-            <button id="btnExportMonthlyCSV" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
-              Exportar Excel (CSV)
+            <button id="btnExportMonthlyExcel" type="button" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+              Descargar Excel (.xlsx)
             </button>
             <button id="btnPrintMonthlyReport" type="button" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
               Imprimir / Guardar PDF
@@ -3589,6 +3589,7 @@ body.ai-admin-view #kpiStrip{display:none}
     async function generateMonthlyReport(){
       const $=id=>document.getElementById(id),month=$('adminReportMonth').value;if(!month||!inventarioToken())return;
       try{
+        await window.adminApp.load(true);
         const response=await inventarioRpc('reporte_mensual',{p_mes:month}),summary=response.summary;
         const moves=(window.adminApp.getData()?.reporting||[]).filter(m=>m.fecha_jornada.startsWith(month));
         const names=['','Turno Mañana (1)','Turno Tarde (2)','Turno Noche (3)'];
@@ -3627,68 +3628,26 @@ body.ai-admin-view #kpiStrip{display:none}
         $('mrDailyTableBody').innerHTML=dailyList.map(d=>tableRow([d.fecha,d.ops,formatMoney(d.s1),formatMoney(d.s2),formatMoney(d.s3),d.units,d.offers,formatMoney(d.total)])).join('');
         const detail=$('mrBoletaDetailsBody')||$('mrBoletasTableBody');if(detail)detail.innerHTML=rows.map(v=>tableRow([v.day,names[v.shift],v.who||'No consignado',v.receipt||'Sin boleta',v.items.map(i=>i[0]+' x'+i[2]).join(', '),v.pay,formatMoney(v.total)])).join('');
         const groupedBoletas=rows.map(v=>({fecha:v.day,turno:names[v.shift],responsable:v.who||'',boleta:v.receipt||'',paidItems:v.items.filter(i=>!i[5]).map(i=>({cd:i[0],nombre:i[1],cantidad:i[2],precio:i[3],subtotal:i[4]})),offerItems:v.items.filter(i=>i[5]).map(i=>({cd:i[0],cantidad:i[2]})),total:Number(v.total)}));
-        lastMonthlyReportData={periodLabel:title,monthVal:month,totalSoles,lubSoles,offerCatSoles,totalUnits,totalEnteredUnits,totalOffers,totalOffersValorized,opsWithBoleta:summary.withReceipt,opsWithoutBoleta:summary.withoutReceipt,allProdArr:byProd,shiftOrder:names.slice(1),shiftStats,respRows,dailyList,groupedBoletas};
+        lastMonthlyReportData={periodLabel:title,monthVal:month,totalSoles,lubSoles,offerCatSoles,totalUnits,totalEnteredUnits,totalOffers,totalOffersValorized,opsWithBoleta:summary.withReceipt,opsWithoutBoleta:summary.withoutReceipt,allProdArr:byProd,shiftOrder:names.slice(1),shiftStats,respRows,dailyList,groupedBoletas,sourceSummary:summary,sourceRows:rows,generatedAt:new Date().toISOString()};
       }catch(error){showToast(error.message)}
     }
 
-    function exportMonthlyReportCSV() {
-      if (!lastMonthlyReportData) {
-        showToast('Primero genera el reporte del mes');
-        return;
-      }
-      const d = lastMonthlyReportData;
-      const lines = [];
-      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-
-      lines.push([esc(`REPORTE MENSUAL DETALLADO - ${d.periodLabel.toUpperCase()}`)].join(','));
-      lines.push([esc('Total Recaudado (S/)'), esc(d.totalSoles.toFixed(2)), esc('Unidades Vendidas'), esc(d.totalUnits), esc('Cortesias Gratis'), esc(d.totalOffers)].join(','));
-      lines.push([]);
-
-      lines.push([esc('1. RENDIMIENTO POR TURNO')].join(','));
-      lines.push(['Turno', 'Operaciones', 'Unid. Vendidas', 'Cortesias', 'Total S/'].map(esc).join(','));
-      d.shiftOrder.forEach(sh => {
-        const st = d.shiftStats[sh];
-        lines.push([sh, st.ops, st.units, st.offers, st.soles.toFixed(2)].map(esc).join(','));
-      });
-      lines.push([]);
-
-      lines.push([esc('2. RENDIMIENTO POR RESPONSABLE')].join(','));
-      lines.push(['Responsable', 'Operaciones', 'Unid. Vendidas', 'Cortesias', 'Total S/'].map(esc).join(','));
-      d.respRows.forEach(r => {
-        lines.push([r.responsable, r.ops, r.units, r.offers, r.soles.toFixed(2)].map(esc).join(','));
-      });
-      lines.push([]);
-
-      lines.push([esc('3. DETALLE DE LOS 35 PRODUCTOS')].join(','));
-      lines.push(['CD', 'Producto', 'Categoria', 'P. Unitario', 'Entradas Mes (+)', 'Unid. Vendidas', 'Ofertas Gratis', 'Stock Actual', 'Total S/'].map(esc).join(','));
-      d.allProdArr.forEach(p => {
-        lines.push([p.cd, p.nombre, p.categoria, recordedPriceLabel(p, true), p.entradas, p.units, p.offers, p.stockActual, p.soles.toFixed(2)].map(esc).join(','));
-      });
-      lines.push([]);
-
-      lines.push([esc('4. RESUMEN DIARIO DEL MES')].join(','));
-      lines.push(['Fecha', 'Operaciones', 'Turno 1 (S/)', 'Turno 2 (S/)', 'Turno 3 (S/)', 'Unid. Vendidas', 'Cortesias', 'Total Dia (S/)'].map(esc).join(','));
-      d.dailyList.forEach(day => {
-        lines.push([day.fecha, day.ops, day.s1.toFixed(2), day.s2.toFixed(2), day.s3.toFixed(2), day.units, day.offers, day.total.toFixed(2)].map(esc).join(','));
-      });
-
-      const csvContent = '\uFEFF' + lines.join('\r\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Reporte_Mensual_${d.monthVal}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Reporte exportado en formato Excel (CSV)');
+    async function exportMonthlyReportExcel(){
+      const button=document.getElementById('btnExportMonthlyExcel');
+      if(button.disabled||!state.session.loggedIn||!['admin','superadmin'].includes(state.session.role))return;
+      button.disabled=true;
+      try{
+        lastMonthlyReportData=null;await generateMonthlyReport();
+        if(!lastMonthlyReportData||lastMonthlyReportData.monthVal!==document.getElementById('adminReportMonth').value)throw Error('No se pudo generar el reporte. Revisa la conexión y vuelve a consultar el mes.');
+        window.InventoryExcel.save(window.InventoryExcel.monthly(lastMonthlyReportData,{by:state.session.responsable,productFilter:document.getElementById('mrProductFilter').value}));
+        showToast('Excel mensual descargado con resumen, filtros y hojas de detalle.');
+      }catch(error){showToast(error.message)}finally{button.disabled=false}
     }
 
     document.getElementById('btnLoadMonthlyReport').addEventListener('click', generateMonthlyReport);
     document.getElementById('adminReportMonth').addEventListener('change', generateMonthlyReport);
     document.getElementById('mrProductFilter').addEventListener('change', generateMonthlyReport);
-    document.getElementById('btnExportMonthlyCSV').addEventListener('click', exportMonthlyReportCSV);
+    document.getElementById('btnExportMonthlyExcel').addEventListener('click', exportMonthlyReportExcel);
     document.getElementById('btnPrintMonthlyReport').addEventListener('click', async () => {
       await generateMonthlyReport();
       document.body.classList.add('printing-monthly-report');
@@ -3825,6 +3784,184 @@ body.ai-admin-view #kpiStrip{display:none}
       showToast(`Operación regularizada (${shiftVal})`);
     });
 
+// Native XLSX export. All bytes are generated locally; no service or CDN receives records.
+window.InventoryExcel=(()=>{
+ 'use strict';
+ const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main',REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const enc=new TextEncoder(),xml=s=>String(s??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ const num=v=>Number.isFinite(Number(v))?Number(v):0,round=v=>Math.round((num(v)+Number.EPSILON)*100)/100;
+ const sum=(rows,key)=>round(rows.reduce((s,r)=>s+num(typeof key==='function'?key(r):r[key]),0));
+ const letter=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
+ const style={text:4,int:5,money:6,date:7,datetime:8,pct:9,signed:10};
+ const cell=(v,s=0,f)=>({v,s,f});
+ const serial=(v,onlyDate=false)=>{
+  if(!v)return null;
+  const t=onlyDate?Date.parse(String(v).slice(0,10)+'T00:00:00Z'):Date.parse(v)-5*3600000;
+  return Number.isFinite(t)?t/86400000+25569:null;
+ };
+ const peruDate=v=>new Date(v).toLocaleString('es-PE',{timeZone:'America/Lima',dateStyle:'short',timeStyle:'short'});
+ const crcTable=Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=i&1?0xedb88320^(i>>>1):i>>>1;return i>>>0});
+ const crc=bytes=>{let n=0xffffffff;for(const b of bytes)n=crcTable[(n^b)&255]^(n>>>8);return (n^0xffffffff)>>>0};
+ function zip(files){
+  const parts=[],central=[];let offset=0,centralSize=0;
+  const put=(view,offset,n,size)=>size===2?view.setUint16(offset,n,true):view.setUint32(offset,n,true);
+  for(const [path,text] of files){
+   const name=enc.encode(path),body=enc.encode(text),hash=crc(body),h=new Uint8Array(30+name.length),v=new DataView(h.buffer);
+   put(v,0,0x04034b50,4);put(v,4,20,2);put(v,6,0x800,2);put(v,12,33,2);put(v,14,hash,4);put(v,18,body.length,4);put(v,22,body.length,4);put(v,26,name.length,2);h.set(name,30);
+   const c=new Uint8Array(46+name.length),cv=new DataView(c.buffer);
+   put(cv,0,0x02014b50,4);put(cv,4,20,2);put(cv,6,20,2);put(cv,8,0x800,2);put(cv,14,33,2);put(cv,16,hash,4);put(cv,20,body.length,4);put(cv,24,body.length,4);put(cv,28,name.length,2);put(cv,42,offset,4);c.set(name,46);
+   parts.push(h,body);central.push(c);offset+=h.length+body.length;centralSize+=c.length;
+  }
+  if(offset+centralSize>0xffffffff)throw Error('El archivo excede el tamaño admitido. Selecciona un periodo menor.');
+  const end=new Uint8Array(22),v=new DataView(end.buffer);put(v,0,0x06054b50,4);put(v,8,files.length,2);put(v,10,files.length,2);put(v,12,centralSize,4);put(v,16,offset,4);
+  const result=new Uint8Array(offset+centralSize+22);let at=0;for(const part of [...parts,...central,end]){result.set(part,at);at+=part.length}return result;
+ }
+ function styles(){
+  const fonts=[['Calibri',10,'172B4D',false],['Calibri',10,'FFFFFF',true],['Calibri',22,'16324F',true],['Calibri',10,'52677E',false],['Calibri',10,'16324F',true]];
+  const fills=['none','gray125','16324F','E3F1F1','F3F6FA','DEE8F1'];
+  const xf=(font=0,fill=0,fmt=0,border=0,wrap=false)=>`<xf numFmtId="${fmt}" fontId="${font}" fillId="${fill}" borderId="${border}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"${wrap?' wrapText="1"':''}/></xf>`;
+  const formats=[[164,'"S/ "#,##0.00;[Red]("S/ "#,##0.00);"S/ "0.00'],[165,'dd/mm/yyyy'],[166,'dd/mm/yyyy hh:mm'],[167,'0.0%'],[168,'+#,##0;[Red]-#,##0;0']];
+  const xfs=[xf(),xf(2),xf(3,0,0,0,true),xf(1,2,0,0,true),xf(0,0,0,1,true),xf(0,0,3,1),xf(0,0,164,1),xf(0,0,165,1),xf(0,0,166,1),xf(0,0,167,1),xf(0,0,168,1),xf(4,5,0,1,true),xf(4,5,3,1),xf(4,5,164,1),xf(4,5,167,1),xf(4,3,0,0,true),xf(3),xf(2,3,164),xf(2,3,3)];
+  return `<styleSheet xmlns="${NS}"><numFmts count="${formats.length}">${formats.map(([i,f])=>`<numFmt numFmtId="${i}" formatCode="${xml(f)}"/>`).join('')}</numFmts><fonts count="${fonts.length}">${fonts.map(([name,size,color,b])=>`<font>${b?'<b/>':''}<sz val="${size}"/><color rgb="FF${color}"/><name val="${name}"/><family val="2"/></font>`).join('')}</fonts><fills count="${fills.length}">${fills.map((f,i)=>i<2?`<fill><patternFill patternType="${f}"/></fill>`:`<fill><patternFill patternType="solid"><fgColor rgb="FF${f}"/><bgColor indexed="64"/></patternFill></fill>`).join('')}</fills><borders count="2"><border/><border><left/><right/><top/><bottom style="hair"><color rgb="FFDCE4EE"/></bottom><diagonal/></border></borders><cellStyleXfs count="1">${xf()}</cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/></styleSheet>`;
+ }
+ const metaLines=meta=>`${meta.demo?'MUESTRA · DATOS FICTICIOS · ':''}Generado: ${peruDate(meta.at)} (Perú)  |  Responsable: ${meta.by||'Administración'}`;
+ function base(name,title,period,meta,widths){
+  const s={name,title,widths,rows:[],merges:[],links:[],freeze:8,left:0,landscape:true,repeat:8};
+  const add=(r,values,height=22)=>s.rows.push({r,values,height});
+  add(1,[cell(title,1)],34);add(2,[cell(period,2)],23);add(3,[cell(metaLines(meta),2)],24);
+  for(const r of [1,2,3])s.merges.push(`A${r}:${letter(widths.length-1)}${r}`);
+  s.add=add;return s;
+ }
+ function dataSheet(name,title,period,meta,cols,values,notes=[]){
+  if(values.length>1048559)throw Error('Demasiadas filas para una hoja de Excel. Reduce el periodo de consulta.');
+  const s=base(name,title,period,meta,cols.map(c=>c.width||18));s.cols=cols;s.left=cols.length>8?2:1;
+  s.add(5,[cell(notes[0]||'Filtra u ordena la tabla con los botones de los encabezados.',2)],30);
+  s.add(6,[cell(notes[1]||`${values.length.toLocaleString('es-PE')} registro(s). Los totales se recalculan al aplicar filtros.`,2)],28);
+  for(const r of [5,6])s.merges.push(`A${r}:${letter(cols.length-1)}${r}`);
+  s.add(8,cols.map(c=>cell(c.label,3)),38);
+  for(let i=0;i<values.length;i++)s.add(i+9,cols.map((c,j)=>cell(c.type==='date'||c.type==='datetime'?serial(values[i][j],c.type==='date'):values[i][j],style[c.type]??4)),30);
+  s.dataEnd=8+values.length;
+  if(values.length){
+   const total=s.dataEnd+1;s.total=total;
+   s.add(total,cols.map((c,j)=>j===0?cell('TOTAL VISIBLE',11):c.total?cell(c.type==='pct'?values.reduce((a,r)=>a+num(r[j]),0):sum(values,r=>r[j]),c.type==='money'?13:c.type==='pct'?14:12,`SUBTOTAL(109,${letter(j)}9:${letter(j)}${s.dataEnd})`):cell('',11)),28);
+  }else{
+   s.add(9,[cell('No hay registros para este periodo y estos filtros.',2)],32);s.merges.push(`A9:${letter(cols.length-1)}9`);
+  }
+  s.paper=cols.length>8?8:9;return s;
+ }
+ function summarySheet(title,period,meta,kpis,notes,links){
+  const s=base('Resumen',title,period,meta,[17,12,12,17,12,12,17,12,12]);s.freeze=4;s.repeat=3;s.fitHeight=1;
+  s.add(5,[cell('INDICADORES DEL PERIODO',15)],24);s.merges.push('A5:I5');
+  for(let i=0;i<kpis.length;i++){
+   const r=6+Math.floor(i/3)*4,c=(i%3)*3;
+   for(const [row,value,sty,height] of [[r,kpis[i][0],16,26],[r+1,kpis[i][1],kpis[i][2]==='money'?17:18,40]]){
+    let rr=s.rows.find(x=>x.r===row);if(!rr){rr={r:row,values:[],height};s.rows.push(rr)}
+    rr.values[c]=cell(value,sty);s.merges.push(`${letter(c)}${row}:${letter(c+2)}${row}`);
+   }
+  }
+  let row=6+Math.ceil(kpis.length/3)*4;
+  s.add(row,[cell('LECTURA DEL REPORTE',15)],24);s.merges.push(`A${row}:I${row}`);row++;
+  for(const note of notes){s.add(row,[cell(note,2)],32);s.merges.push(`A${row}:I${row}`);row++}
+  row++;s.add(row,[cell('HOJAS DEL ARCHIVO · PULSA PARA ABRIR',15)],24);s.merges.push(`A${row}:I${row}`);row++;
+  for(const [name,description] of links){s.add(row,[cell(name,4),null,null,cell(description,2)],25);s.merges.push(`A${row}:C${row}`,`D${row}:I${row}`);s.links.push({ref:'A'+row,location:`'${name.replaceAll("'","''")}'!A1`});row++}
+  return s;
+ }
+ function makeWorkbook(sheets,meta){
+  const files=[],head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';let tableId=0;
+  const overrides=[['/xl/workbook.xml','sheet.main'],['/xl/styles.xml','styles']];
+  const names=new Set();
+  for(let i=0;i<sheets.length;i++){
+   const s=sheets[i];if(!s.name||s.name.length>31||names.has(s.name)||/[\[\]:*?\\/]/.test(s.name))throw Error('Nombre de hoja no válido.');names.add(s.name);
+   s.rows.sort((a,b)=>a.r-b.r);const max=s.rows.at(-1)?.r||1,end=letter(s.widths.length-1);
+   const rowXml=s.rows.map(r=>`<row r="${r.r}" ht="${r.height||22}" customHeight="1">${r.values.map((c,j)=>{
+    if(!c||c.v==null)return '';
+    const ref=letter(j)+r.r,a=`r="${ref}" s="${c.s||0}"`;
+    if(c.f)return `<c ${a}><f>${xml(c.f)}</f><v>${num(c.v)}</v></c>`;
+    if(typeof c.v==='number')return `<c ${a}><v>${num(c.v)}</v></c>`;
+    return `<c ${a} t="inlineStr"><is><t xml:space="preserve">${xml(String(c.v).slice(0,32767).replace(/_x[0-9a-f]{4}_/gi,t=>'_x005F_'+t.slice(1)))}</t></is></c>`;
+   }).join('')}</row>`).join('');
+   let table='';
+   if(s.cols&&s.dataEnd>8){
+    const id=++tableId,ref=`A8:${end}${s.total}`,name='Datos_'+id;
+    files.push([`xl/tables/table${id}.xml`,head+`<table xmlns="${NS}" id="${id}" name="${name}" displayName="${name}" ref="${ref}" totalsRowCount="1"><autoFilter ref="A8:${end}${s.dataEnd}"/><tableColumns count="${s.cols.length}">${s.cols.map((c,j)=>`<tableColumn id="${j+1}" name="${xml(c.label)}"${j===0?' totalsRowLabel="TOTAL VISIBLE"':c.total?' totalsRowFunction="sum"':''}/>`).join('')}</tableColumns><tableStyleInfo name="TableStyleMedium2" showFirstColumn="0" showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>`]);
+    files.push([`xl/worksheets/_rels/sheet${i+1}.xml.rels`,head+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rTable" Type="${REL}/table" Target="../tables/table${id}.xml"/></Relationships>`]);
+    overrides.push([`/xl/tables/table${id}.xml`,'table']);table='<tableParts count="1"><tablePart r:id="rTable"/></tableParts>';
+   }
+   const freeze=s.freeze?`<pane xSplit="${s.left||0}" ySplit="${s.freeze}" topLeftCell="${letter(s.left||0)}${s.freeze+1}" activePane="${s.left?'bottomRight':'bottomLeft'}" state="frozen"/><selection pane="${s.left?'bottomRight':'bottomLeft'}" activeCell="${letter(s.left||0)}${s.freeze+1}" sqref="${letter(s.left||0)}${s.freeze+1}"/>`:'';
+   const dataBar=s.cols?.findIndex(c=>c.bar)??-1;
+   files.push([`xl/worksheets/sheet${i+1}.xml`,head+`<worksheet xmlns="${NS}" xmlns:r="${REL}"><sheetPr><tabColor rgb="FF${i?'147D85':'16324F'}"/><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${end}${max}"/><sheetViews><sheetView showGridLines="0" workbookViewId="0" zoomScale="85">${freeze}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="22"/><cols>${s.widths.map((w,j)=>`<col min="${j+1}" max="${j+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rowXml}</sheetData>${s.merges.length?`<mergeCells count="${s.merges.length}">${s.merges.map(ref=>`<mergeCell ref="${ref}"/>`).join('')}</mergeCells>`:''}${dataBar>=0&&s.dataEnd>8?`<conditionalFormatting sqref="${letter(dataBar)}9:${letter(dataBar)}${s.dataEnd}"><cfRule type="dataBar" priority="1"><dataBar><cfvo type="min"/><cfvo type="max"/><color rgb="FF7EBAC2"/></dataBar></cfRule></conditionalFormatting>`:''}${s.links.length?`<hyperlinks>${s.links.map(l=>`<hyperlink ref="${l.ref}" location="${xml(l.location)}" display="Abrir hoja"/>`).join('')}</hyperlinks>`:''}<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.45" bottom="0.45" header="0.2" footer="0.2"/><pageSetup paperSize="${s.paper||9}" orientation="landscape" fitToWidth="1" fitToHeight="${s.fitHeight||0}"/><headerFooter><oddHeader>&amp;L${xml('CONTROL DE INVENTARIO Y CAJA')}&amp;R${xml(s.name)}</oddHeader><oddFooter>&amp;L${xml('Importes en soles · Fechas de Perú')}&amp;RPágina &amp;P de &amp;N</oddFooter></headerFooter>${table}</worksheet>`]);
+   overrides.push([`/xl/worksheets/sheet${i+1}.xml`,'worksheet']);
+  }
+  const at=new Date(meta.at).toISOString(),workbook=head+`<workbook xmlns="${NS}" xmlns:r="${REL}"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${xml(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><definedNames>${sheets.map((s,i)=>`<definedName name="_xlnm.Print_Area" localSheetId="${i}">'${xml(s.name.replaceAll("'","''"))}'!$A$1:$${letter(s.widths.length-1)}$${s.rows.at(-1).r}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${xml(s.name.replaceAll("'","''"))}'!$1:$${s.repeat||8}</definedName>`).join('')}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`;
+  files.push(['xl/workbook.xml',workbook],['xl/styles.xml',head+styles()],['xl/_rels/workbook.xml.rels',head+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${REL}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rStyles" Type="${REL}/styles" Target="styles.xml"/></Relationships>`]);
+  files.push(['docProps/core.xml',head+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xml(meta.title)}</dc:title><dc:creator>Control de inventario y caja</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${at}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${at}</dcterms:modified></cp:coreProperties>`]);
+  files.push(['docProps/app.xml',head+'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Control de inventario y caja</Application></Properties>']);
+  files.push(['_rels/.rels',head+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rWorkbook" Type="${REL}/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rCore" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rApp" Type="${REL}/extended-properties" Target="docProps/app.xml"/></Relationships>`]);
+  files.push(['[Content_Types].xml',head+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${overrides.map(([p,t])=>`<Override PartName="${p}" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.${t}+xml"/>`).join('')}<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>`]);
+  return zip(files);
+ }
+ const C=(label,type='text',width=18,total=false,bar=false)=>({label,type,width,total,bar});
+ const scope='Los desgloses por responsable y comprobantes corresponden a los registros disponibles para este perfil.';
+ const meta=(options,title)=>({at:options.at||new Date().toISOString(),by:options.by||'Administración',demo:!!options.demo,title});
+ const output=(sheets,m,name)=>({bytes:makeWorkbook(sheets,m),name});
+ const byDay=(a,b)=>String(a.day||a.fecha||'').localeCompare(String(b.day||b.fecha||''))||String(a.id||'').localeCompare(String(b.id||''));
+ function salesSheets(rows,period,m){
+  const ops=[],lines=[];
+  for(const v of [...rows].sort(byDay)){
+   const items=v.items||[],valid=!v.void;
+   ops.push([v.day,v.time,v.shift,String(v.id??''),v.receipt||'Sin boleta',v.who||'No consignado',v.pay||'No informado',valid?'Vigente':'Anulada',num(v.total),valid?num(v.total):0]);
+   for(let i=0;i<items.length;i++){const [code,name,qty,price,total,free]=items[i];lines.push([v.day,String(v.id??''),i+1,v.receipt||'Sin boleta',String(code??''),name,num(qty),num(price),num(total),v.pay||'No informado',v.who||'No consignado',free?'Cortesía':'Venta',valid?'Vigente':'Anulada',valid?num(total):0])}
+  }
+  return [dataSheet('Comprobantes','REGISTRO DE OPERACIONES',period,m,[C('Jornada','date',15),C('Registrado (Perú)','datetime',22),C('Turno','int',10),C('Operación','text',15),C('Boleta','text',23),C('Responsable','text',25),C('Medio de pago','text',20),C('Estado','text',14),C('Importe registrado','money',22),C('Importe vigente','money',22,true,true)],ops,[scope,'Una fila por operación. Importe vigente excluye las anulaciones; las cortesías no generan cobro.']),dataSheet('Detalle','DETALLE DE PRODUCTOS POR OPERACIÓN',period,m,[C('Jornada','date',15),C('Operación','text',15),C('Línea','int',9),C('Boleta','text',22),C('Código','text',12),C('Producto','text',47),C('Cantidad','int',13),C('Precio unitario','money',20),C('Importe línea','money',20),C('Medio de pago','text',18),C('Responsable','text',24),C('Tipo','text',14),C('Estado','text',14),C('Importe vigente','money',22,true)],lines,['Una fila por producto de cada operación. Las cortesías aparecen con precio e importe cero.','El total corresponde a líneas vigentes visibles. No repite el total de la boleta en cada producto.'])];
+ }
+ function monthly(d,options={}){
+  const s=d.sourceSummary||{},m=meta({...options,at:d.generatedAt||options.at},'Reporte mensual de ventas'),period='Periodo: '+d.periodLabel;
+  const products=(d.allProdArr||[]).filter(p=>options.productFilter!=='active'||p.entradas||p.units||p.offers||p.soles).sort((a,b)=>String(a.cd).localeCompare(String(b.cd),undefined,{numeric:true}));
+  const shifts=s.shifts||d.shiftOrder.map((name,i)=>({turno:i+1,...d.shiftStats[name]}));
+  const days=[...(s.days||d.dailyList.map(x=>({fecha:x.fecha,ops:x.ops,total:x.total})))],sources=d.sourceRows||[];
+  const total=num(d.totalSoles),pct=n=>total?num(n)/total:0;
+  const sheets=[summarySheet('REPORTE MENSUAL DE VENTAS',period,m,[['TOTAL VENDIDO',total,'money'],['UNIDADES VENDIDAS',num(d.totalUnits)],['CORTESÍAS',num(d.totalOffers)],['OPERACIONES',num(s.operations??(d.opsWithBoleta+d.opsWithoutBoleta))],['REPOSICIONES DEL MES',num(d.totalEnteredUnits)],['SIN BOLETA',num(d.opsWithoutBoleta)]],[scope,'Los stocks corresponden al momento de consulta; no representan el stock de cierre del mes.'],[['Productos','Ventas, cortesías, reposiciones y existencias consultadas'],['Turnos','Rendimiento consolidado por turno'],['Responsables','Operaciones disponibles por responsable'],['Diario','Importes consolidados por jornada'],['Comprobantes','Una fila por operación'],['Detalle','Una fila por producto vendido o entregado']])];
+  sheets.push(dataSheet('Productos','RESULTADOS POR PRODUCTO',period,m,[C('Código','text',12),C('Producto','text',42),C('Categoría','text',18),C('Precios registrados','text',24),C('Reposiciones','int',15,true),C('Vendidas','int',12,true),C('Cortesías','int',12,true),C('Stock al consultar','int',18),C('Importe vendido','money',22,true,true),C('Participación','pct',17,true)],products.map(p=>[String(p.cd),p.nombre,p.categoria,p.salePrices?.length?p.salePrices.map(v=>'S/ '+num(v).toFixed(2)).join(' / '):'Sin ventas en el mes',num(p.entradas),num(p.units),num(p.offers),num(p.stockActual),num(p.soles),pct(p.soles)]),['Productos: '+(options.productFilter==='active'?'solo con movimientos durante el mes.':'catálogo completo.'),'Los precios corresponden a las ventas del periodo. Stock al consultar es la existencia actual.']));
+  sheets.push(dataSheet('Turnos','VENTAS POR TURNO',period,m,[C('Turno','text',28),C('Operaciones','int',18,true),C('Vendidas','int',16,true),C('Cortesías','int',16,true),C('Importe vendido','money',25,true,true),C('Participación','pct',20,true)],shifts.map(x=>[['','1 · Mañana','2 · Tarde','3 · Noche'][Number(x.turno)]||String(x.turno),num(x.ops),num(x.units),num(x.offers),num(x.soles),pct(x.soles)])));
+  sheets.push(dataSheet('Responsables','RESULTADOS POR RESPONSABLE',period,m,[C('Responsable','text',34),C('Operaciones','int',18,true),C('Vendidas','int',16,true),C('Cortesías','int',16,true),C('Importe vendido','money',25,true,true),C('Participación del mes','pct',23,true)],(d.respRows||[]).map(x=>[x.responsable,num(x.ops),num(x.units),num(x.offers),num(x.soles),pct(x.soles)]),[scope,'La participación se calcula respecto al total consolidado del mes.']));
+  sheets.push(dataSheet('Diario','VENTAS POR JORNADA',period,m,[C('Jornada','date',22),C('Operaciones','int',24,true),C('Importe vendido','money',30,true,true),C('Participación del mes','pct',28,true)],days.sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(x=>[x.fecha,num(x.ops),num(x.total),pct(x.total)]),['La jornada del turno nocturno conserva su fecha de apertura.','Consolidado del mes; las operaciones anuladas no incrementan el importe vendido.']));
+  sheets.push(...salesSheets(sources,period,m));return output(sheets,m,`Reporte_Mensual_${d.monthVal}.xlsx`);
+ }
+ const typeName=t=>({VENTA:'Venta',CORTESIA:'Cortesía',ENTRADA:'Reposición',AJUSTE_CONTEO:'Ajuste por conteo',CORRECCION_ENTRADA:'Corrección de reposición',ANULACION_VENTA:'Anulación de venta',ANULACION_CORTESIA:'Anulación de cortesía',ANULACION_ENTRADA:'Anulación de reposición',AJUSTE_DIRECTO:'Ajuste de inventario'}[t]||String(t||'').replaceAll('_',' '));
+ function kardex(moves,products,filters={},options={}){
+  const m=meta(options,'Kardex de productos'),period=`Periodo: ${filters.from||'Inicio'} a ${filters.to||'Hoy'}`;
+  const list=[...moves].sort((a,b)=>String(a.fecha_efectiva).localeCompare(String(b.fecha_efectiva))||String(a.registrado_en).localeCompare(String(b.registrado_en))||String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
+  const prods=new Map(products.map(p=>[Number(p.id),p])),group=new Map(),types=new Map();
+  for(const x of list){
+   const id=Number(x.producto_id),p=prods.get(id)||{},g=group.get(id)||{p,ops:0,in:0,out:0,net:0,total:0};g.ops++;g.in+=Math.max(0,num(x.cantidad));g.out+=Math.max(0,-num(x.cantidad));g.net+=num(x.cantidad);g.total=round(g.total+num(x.importe));group.set(id,g);
+   const t=types.get(x.tipo)||{ops:0,in:0,out:0,net:0,total:0};t.ops++;t.in+=Math.max(0,num(x.cantidad));t.out+=Math.max(0,-num(x.cantidad));t.net+=num(x.cantidad);t.total=round(t.total+num(x.importe));types.set(x.tipo,t);
+  }
+  const note=`Filtros: producto ${filters.product||'Todos'} · movimiento ${filters.type||'Todos'} · turno ${filters.shift||'Todos'} · búsqueda ${filters.search||'Sin búsqueda'}.`;
+  const sheets=[summarySheet('KARDEX DE PRODUCTOS',period,m,[['MOVIMIENTOS',list.length],['UNIDADES INGRESADAS',sum(list,x=>Math.max(0,num(x.cantidad)))],['UNIDADES RETIRADAS',sum(list,x=>Math.max(0,-num(x.cantidad)))],['VARIACIÓN NETA',sum(list,'cantidad')],['IMPORTE MOVIMIENTOS',sum(list,'importe'),'money'],['PRODUCTOS',group.size]],[note,'Resumen de los movimientos seleccionados. Los saldos son del momento de registro; un saldo reconstruido no equivale a un conteo físico.'],[['Movimientos','Detalle cronológico completo de la selección'],['Por producto','Entradas, salidas y variación por producto'],['Por movimiento','Unidades e importes agrupados por movimiento']])];
+  const rows=list.map(x=>{const p=prods.get(Number(x.producto_id))||{};return [x.fecha_jornada,x.fecha_efectiva,x.registrado_en,x.numero_turno,String(p.cd||''),p.nombre||'Producto no disponible',typeName(x.tipo),num(x.cantidad),x.saldo_antes==null?null:num(x.saldo_antes),x.saldo_despues==null?null:num(x.saldo_despues),x.responsable||'No consignado',x.referenceLabel||'',num(x.importe),x.historico?'Reconstruido':'Registrado']});
+  sheets.push(dataSheet('Movimientos','DETALLE DE MOVIMIENTOS',period,m,[C('Jornada','date',13),C('Fecha efectiva (Perú)','datetime',20),C('Registrado (Perú)','datetime',20),C('Turno','int',8),C('Código','text',10),C('Producto','text',40),C('Movimiento','text',24),C('Variación unidades','signed',15,true),C('Stock antes (registro)','int',17),C('Stock después (registro)','int',17),C('Responsable','text',22),C('Referencia / boleta','text',22),C('Importe movimiento','money',20,true),C('Origen del saldo','text',17)],rows,[note,'Orden cronológico por fecha efectiva. El stock antes/después corresponde al registro, incluso en regularizaciones históricas.']));
+  sheets.push(dataSheet('Por producto','RESUMEN POR PRODUCTO',period,m,[C('Código','text',12),C('Producto','text',48),C('Movimientos','int',18,true),C('Ingresos','int',16,true),C('Salidas','int',16,true),C('Variación neta','signed',18,true),C('Importe movimientos','money',25,true),C('Stock al consultar','int',21)],[...group.values()].map(g=>[String(g.p.cd||''),g.p.nombre,g.ops,g.in,g.out,g.net,g.total,num(g.p.stock)]),[note,'Ingresos y salidas incluyen reposiciones, ventas, cortesías y ajustes seleccionados. El stock actual no se suma.']));
+  sheets.push(dataSheet('Por movimiento','RESUMEN POR MOVIMIENTO',period,m,[C('Movimiento','text',34),C('Movimientos','int',18,true),C('Ingresos','int',16,true),C('Salidas','int',16,true),C('Variación neta','signed',18,true),C('Importe movimientos','money',25,true)],[...types].map(([type,g])=>[typeName(type),g.ops,g.in,g.out,g.net,g.total])));
+  return output(sheets,m,`Kardex_${filters.from||'inicio'}_${filters.to||'hoy'}.xlsx`);
+ }
+ function annual(year,result,options={}){
+  const m=meta({...options,at:result.at||options.at,demo:result.demo||options.demo},'Reporte anual de ventas'),s=result.summary;
+  if(!s)throw Error('Vuelve a consultar el reporte anual para obtener su resumen completo.');
+  const period=`Ejercicio: ${year} · ${result.archived?'Cierre archivado':'Avance del ejercicio'}`;
+  const sheets=[summarySheet('REPORTE ANUAL DE VENTAS',period,m,[['TOTAL VENDIDO',num(s.total),'money'],['VENTAS VIGENTES',num(s.count)],['UNIDADES VENDIDAS',num(s.units)],['CORTESÍAS',num(s.gifts)],['OPERACIONES ANULADAS',num(s.voids)],['IMPORTE ANULADO',num(s.voidAmount),'money']],[scope,'Los importes anulados están excluidos del total vendido. Exportar este archivo no confirma el cierre anual.'],[['Meses','Evolución mensual del ejercicio'],['Productos','Venta y cortesías por producto'],['Medios de pago','Importes consolidados por medio de pago'],['Comprobantes','Operaciones disponibles, con estado vigente o anulado'],['Detalle','Líneas por producto de cada operación']])];
+  const total=num(s.total),pct=v=>total?num(v)/total:0;
+  sheets.push(dataSheet('Meses','VENTAS MENSUALES DEL EJERCICIO',period,m,[C('Mes','date',24),C('Ventas vigentes','int',24,true),C('Unidades vendidas','int',25,true),C('Importe vendido','money',28,true,true)],(s.months||[]).map(x=>[`${year}-${String(x.mes).padStart(2,'0')}-01`,num(x.count),num(x.units),num(x.total)])));
+  sheets.push(dataSheet('Productos','VENTAS ANUALES POR PRODUCTO',period,m,[C('Código','text',13),C('Producto','text',48),C('Vendidas','int',18,true),C('Cortesías','int',18,true),C('Importe vendido','money',25,true,true),C('Participación','pct',20,true)],(s.products||[]).map(x=>[String(x.codigo),x.nombre,num(x.units),num(x.gifts),num(x.total),pct(x.total)])));
+  sheets.push(dataSheet('Medios de pago','VENTAS POR MEDIO DE PAGO',period,m,[C('Medio de pago','text',37),C('Importe vendido','money',34,true,true),C('Participación','pct',30,true)],(result.payments||s.payments||[]).map(x=>[x.name||x.pay||'No informado',num(x.total),pct(x.total)])));
+  sheets.push(...salesSheets(result.rows||[],period,m));return output(sheets,m,`Reporte_Anual_${year}.xlsx`);
+ }
+ function save(result){
+  const blob=new Blob([result.bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=result.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+ return {monthly,kardex,annual,save};
+})();
+
     // Account identity is validated by Supabase; browser state grants no privileges.
     const INVENTARIO_ACCESS_KEY='inventario_session_v2';
     let inventarioAccess=null;
@@ -3841,12 +3978,13 @@ body.ai-admin-view #kpiStrip{display:none}
       window.adminApp?.clearData?.();
     }
     function clearInventarioSession(revoke=true){
-      const token=inventarioToken();inventarioAccess=null;
+      const token=inventarioToken(),client=supabaseClient;inventarioAccess=null;
       try{sessionStorage.removeItem(INVENTARIO_ACCESS_KEY);localStorage.removeItem(ADMIN_PASS_KEY);localStorage.removeItem('inventario_admin_integral_v1')}catch{}
       clearSensitiveViews();
       const products=state.products,closed=state.closedShiftsByDay;
       state=cloneDefaults();state.products=products;state.closedShiftsByDay=closed;state.activeTab='catalogo';
-      if(revoke&&token&&supabaseClient)void supabaseClient.rpc('inventario_operar',{p_token:token,p_operacion:'cerrar_sesion',p_argumentos:{}}).catch(()=>{});
+      // Supabase RPC returns a PromiseLike builder, not a Promise with .catch().
+      if(revoke&&token&&client)void Promise.resolve().then(()=>client.rpc('inventario_operar',{p_token:token,p_operacion:'cerrar_sesion',p_argumentos:{}})).catch(()=>{});
     }
     async function inventarioRpc(operation,args={}){
       if(!supabaseClient)throw Error('Conecta el sistema a Supabase para continuar.');
@@ -4088,7 +4226,16 @@ body.ai-admin-view #kpiStrip{display:none}
  async function consultClosing(){await load(true);const date=$('closingDate').value,shift=Number($('closingShift').value);if(!date||!shift)throw Error('Selecciona fecha y turno');historicalClosingReport=currentClosingReport(date,shift);renderCierreSheet();$('historicalClosingStatus').textContent=historicalClosingReport.originalArchiveId?'Resumen actualizado con registros vigentes. Las operaciones anuladas o eliminadas están excluidas. La copia original sigue en Cierres guardados.':'Resumen actualizado con registros vigentes. Puedes imprimirlo o guardar su copia confirmada.';}
  async function viewClosing(id){const c=await api('admin_obtener_cierre',{p_id:Number(id)});if(!c?.snapshot){await consultClosing();return}historicalClosingReport=JSON.parse(JSON.stringify(c.snapshot));historicalClosingReport.status=`Cierre guardado #${c.id} · ${timeLabel(c.creado_en)} · ${c.responsable}`;historicalClosingReport.archivedId=c.id;$('closingDate').value=c.fecha_jornada;$('closingShift').value=String(c.numero_turno);setTab('cierre');renderCierreSheet();$('historicalClosingStatus').textContent='Copia guardada: los movimientos posteriores no cambian esta hoja.';}
  async function saveClosing(){if(!isAdmin())throw Error('Acceso de administrador requerido');if(!historicalClosingReport)throw Error('Consulta primero fecha y turno');if(historicalClosingReport.archivedId||historicalClosingReport.originalArchiveId)return showToast('La copia original ya está guardada. Puedes imprimir este resumen actualizado sin reemplazarla.');const r=historicalClosingReport,id=await api('admin_guardar_cierre',{p_fecha:r.date,p_turno:r.shift,p_actor:state.session.responsable,p_rol:state.session.role,p_snapshot:r,p_revision:r.adminRevision,p_observaciones:$('sheetObservaciones').value||null,p_turno_id:null});await load(true);await viewClosing(id);}
- function exportMoves(){const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"',rows=[['Fecha efectiva','Registrado en','Jornada','Turno','Producto','Tipo','Cantidad','Stock antes (registro)','Stock despues (registro)','Responsable','Referencia','Importe','Saldo reconstruido']];for(const m of filteredMoves()){const p=data.productos.find(p=>p.id===m.producto_id);rows.push([m.fecha_efectiva,m.registrado_en,m.fecha_jornada,m.numero_turno,p?.cd,m.tipo,m.cantidad,m.saldo_antes,m.saldo_despues,m.responsable,refLabel(m),m.importe,m.historico?'SI':'NO'])}const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\uFEFF'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download=`Kardex_${$('aiFrom').value}_${$('aiTo').value}.csv`;a.click();URL.revokeObjectURL(url)}
+ async function exportMoves(){
+  const button=$('aiExportMoves');if(button.disabled||!isAdmin())return;button.disabled=true;
+  try{
+   await load(true);
+   const selected=data.productos.find(p=>String(p.id)===$('aiMoveProduct').value);
+   const filters={from:$('aiFrom').value,to:$('aiTo').value,product:selected?selected.cd+' · '+selected.nombre:'Todos',type:$('aiMoveType').value.replaceAll('_',' '),shift:$('aiMoveShift').value,search:$('aiMoveSearch').value.trim()};
+   window.InventoryExcel.save(window.InventoryExcel.kardex(filteredMoves().map(m=>({...m,referenceLabel:refLabel(m)})),data.productos,filters,{by:state.session.responsable}));
+   showToast('Excel del kardex descargado con los filtros de la consulta.');
+  }catch(error){showToast(error.message)}finally{button.disabled=false}
+ }
  async function localApi(name,a){localSnapshot();const product=id=>{const p=state.products.find(p=>p.id===Number(id));if(!p)throw Error('Producto no encontrado');return p},id=()=>{local.nextId=Math.max(Date.now(),local.nextId||0)+1;return local.nextId};
   if(name==='admin_obtener_panel')return localSnapshot();if(name==='admin_obtener_cierre')return local.cierres.find(c=>c.id===a.p_id);
   if(name==='admin_registrar_venta'){const p=product(a.p_producto_id),qty=Number(a.p_cantidad),free=!!a.p_cortesia;if(!Number.isInteger(qty)||qty<=0||qty>p.stock)throw Error('Cantidad o stock no válido');if(free&&!['O1','O2'].includes(p.cd))throw Error('Producto no elegible para cortesía');if(!free&&!['YAPE','EFECTIVO','TARJETA','OTRO'].includes(a.p_medio_pago))throw Error('Selecciona el medio de pago');const price=free?0:(isPaneton(p)?(a.p_medio_pago==='YAPE'?18.9:19.9):p.precio),ref=id(),n=a.p_turno||closingShiftNumber(state.session.turno)||shiftAt(new Date().toISOString()),date=a.p_fecha?`${a.p_fecha}T${({1:'06',2:'14',3:'22'})[n]}:00:00-05:00`:new Date().toISOString(),label=free?`OFERTA GRATIS (${p.cd} x${qty})`:`Pago: ${{YAPE:'Yape',EFECTIVO:'Efectivo',TARJETA:'Tarjeta',OTRO:'Otro medio'}[a.p_medio_pago]}`,v={id:ref,rawDate:date,fecha:timeLabel(date),responsable:a.p_responsable,turno:names[n],cliente:label+(a.p_cliente?' | '+a.p_cliente:''),boleta:a.p_cliente?.match(/Boleta:\s*(.*)/)?.[1]||'',medio_pago:free?'CORTESIA':a.p_medio_pago,total:round(qty*price),items:free?[]:[{id:p.id,cd:p.cd,nombre:p.nombre,cantidad:qty,precio:price}],regalo:null};state.ventas.unshift(v);const m=localMove(p,-qty,free?'CORTESIA':'VENTA',{tabla:'ventas',id:ref},a.p_fecha?'Regularización histórica':'Venta registrada',v.total,price,date,n);m.datos={responsable_operacion:a.p_responsable};localAudit('ventas',ref,'INSERT',null,v,'Registro de venta');persist();return ref;}
@@ -4360,7 +4507,7 @@ body.ai-admin-view #kpiStrip{display:none}
 <dialog id="annualDialog" aria-labelledby="annualTitle" style="width:min(1050px,96vw);height:94vh;max-height:94vh;margin:auto;padding:16px;border:1px solid #999;border-radius:10px">
 <style>#annualDialog[open]{display:flex;flex-direction:column;gap:10px}#annualDialog::backdrop{background:#1119}#annualDialog button,#annualDialog input{padding:6px 10px;border:1px solid #aaa;border-radius:5px;background:white}#annualDialog button:disabled{opacity:.45}#annualDialog .annualBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#annualDialog iframe{flex:1;width:100%;min-height:180px;border:1px solid #ccc}</style>
 <div class="annualBar"><h2 id="annualTitle" style="font-size:21px;font-weight:700;margin-right:auto">Cierre anual de ventas</h2><button id="annualExit" type="button">Volver</button></div>
-<div class="annualBar"><label>Año <input id="annualYear" type="number" min="2000" step="1" style="width:90px"></label><label>Clave privada <input id="annualKey" type="password" autocomplete="off" placeholder="Clave del reporte anual" style="width:220px" aria-describedby="annualAccessHelp"></label><button id="annualView">Ver reporte</button><button id="annualPrint" disabled>Imprimir / guardar PDF</button><button id="annualExcel" disabled>Detalle para Excel</button><button id="annualBackup" disabled>Descargar datos del reporte</button><button id="annualClose" disabled>Confirmar cierre…</button></div>
+<div class="annualBar"><label>Año <input id="annualYear" type="number" min="2000" step="1" style="width:90px"></label><label>Clave privada <input id="annualKey" type="password" autocomplete="off" placeholder="Clave del reporte anual" style="width:220px" aria-describedby="annualAccessHelp"></label><button id="annualView">Ver reporte</button><button id="annualPrint" disabled>Imprimir / guardar PDF</button><button id="annualExcel" disabled>Descargar Excel (.xlsx)</button><button id="annualBackup" disabled>Descargar datos del reporte</button><button id="annualClose" disabled>Confirmar cierre…</button></div>
 <p id="annualStatus" role="status" style="font-size:13px"></p>
 <p id="annualAccessHelp" style="font-size:12px;color:#64748b">La clave privada se muestra al ejecutar el SQL de instalación. Se usa para consultar y confirmar el cierre anual.</p><form id="annualApproval" hidden><p style="font-size:13px;margin-bottom:8px">Se archivará una copia del reporte revisado para este ejercicio. Confirma después de comprobar sus cifras.</p><button>Archivar el reporte de este año</button> <button id="annualCancel" type="button">Cancelar</button></form>
 <iframe title="Vista previa del reporte anual en A4" id="annualPreview"></iframe></dialog>
@@ -4416,15 +4563,8 @@ function annualReport(year, result) {
  }
  function download(blob,name){const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
  function detail(){
-   const headers=['Jornada','Fecha y hora (Perú)','Turno','Operación','Boleta','Producto','Descripción','Cantidad','Precio unitario S/','Importe línea S/','Medio de pago','Responsable','Estado','Tipo'];
-   const rows=[headers];
-   for(const v of report.rows){
-     const items=v.items.length?v.items:[['','Sin detalle disponible',null,null,null,false]];
-     for(const [code,name,qty,price,sum,free] of items)rows.push([v.day,new Date(v.time).toLocaleString('es-PE',{timeZone:'America/Lima'}),v.shift,v.id,v.receipt,code,name,qty,price,sum,v.pay,v.who,v.void?'Anulada':'Vigente',free?'Cortesía':'Venta']);
-   }
-   const esc=v=>String(v??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-   const xml=rows.map(r=>'<Row>'+r.map(v=>'<Cell><Data ss:Type="'+(typeof v==='number'?'Number':'String')+'">'+esc(v)+'</Data></Cell>').join('')+'</Row>').join('');
-   download(new Blob(['<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Ventas"><Table>'+xml+'</Table></Worksheet></Workbook>'],{type:'application/xml'}),'Ventas_'+input.value+'_Excel.xml')
+  try{window.InventoryExcel.save(window.InventoryExcel.annual(Number(input.value),report,{by:state.session.responsable}));status('Excel anual descargado con resumen, filtros y hojas de detalle.')}
+  catch(error){status(error.message)}
  }
  async function request(confirming=false){
    if(!admin()||saving)return;
